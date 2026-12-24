@@ -1,0 +1,23 @@
+{
+  "name": "tobera",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Diseño, simulación y optimización de cohetes sonda: supersónico, propulsión líquida y TVC",
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "validate": "node validation/run.ts",
+    "build": "node tools/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "deploy": "npm run build && node tools/deploy.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "esbuild": "0.28.2",
+    "thrustcurve-db": "^4.0.8",
+    "typescript": "5.9.3"
+  },
+  "author": "Pablo Urioste",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://pablourioste.github.io/tobera/"
+}

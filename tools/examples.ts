@@ -1,0 +1,6 @@
+/** Genera los cohetes de ejemplo de la pantalla de inicio (web/src/examples.json). */
+import { readFileSync, writeFileSync } from 'node:fs'; import { fromMission, toSolid, type Mission, type MotorRow } from '../src/index.ts';
+const rows = (JSON.parse(readFileSync('src/data/motors.json', 'utf8')).motores as MotorRow[]).map(toSolid);
+const L: [string, Partial<Mission>][] = [['Primer vuelo, 1 km', { kind: 'comercial', target: 1000, payload: .5, payLen: .12, payDia: .06, stages: 1 }], ['N2O y etanol, 5 km', { kind: 'N2O/Etanol', target: 5000, payload: 2, payLen: .25, payDia: .1, stages: 1 }], ['Grano propio en dos etapas, 10 km', { kind: 'grano', target: 10000, payload: 3, payLen: .3, payDia: .09, stages: 2 }], ['LOX y queroseno, 30 km', { kind: 'LOX/RP-1', target: 30000, payload: 5, payLen: .4, payDia: .12, stages: 1 }]];
+const r3 = (_: string, v: unknown) => typeof v === 'number' ? +v.toPrecision(5) : v;
+writeFileSync('web/src/examples.json', JSON.stringify(L.map(([name, m]) => { const q = { alt: 100, wind: 4, ...m } as Mission, r = fromMission(q, rows, 2500, 3); r.best.design.name = name; console.log(name, r.best.ok, r.best.m0.toFixed(1), r.best.apogee.toFixed(0), r.best.miss); return { name, target: q.target, design: r.best.design }; }), r3));

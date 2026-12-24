@@ -1,0 +1,13 @@
+/** Nuestro optimizador contra la búsqueda multidireccional de OpenRocket/Roketo: mismos problemas, mismo simulador, mismo presupuesto. */
+import { writeFileSync } from 'node:fs';
+import { autoBounds, cmaes, CONS, defaultVars, encode, makeEval, mds, refs, steps, type Goal, type Problem } from '../src/core/optimize.ts';
+import { base, boosterDefault, demoSolid } from '../src/core/presets.ts'; import { grainDefault } from '../src/core/grain.ts'; import { rng } from '../src/core/math.ts'; import type { Design } from '../src/core/types.ts';
+const solid = base({ prop: { ...demoSolid, F: demoSolid.F.map(f => f * 1.6) } }), liq = base(), two = base({ prop: grainDefault() }); two.booster = boosterDefault(.15, grainDefault()); for (const d of [solid, liq, two]) { d.body.auto = true; if (d.booster) d.booster.body.auto = true; }
+const z = (km: number) => ({ m: 'apogee', min: km * 1000, on: true }), up: Goal[] = [{ m: 'apogee', dir: 'max', w: 1 }], lo: Goal[] = [{ m: 'm0', dir: 'min', w: 1 }];
+const P: [string, Design, Goal[], any[]][] = [['Sólido comercial, máximo apogeo', solid, up, CONS], ['Líquido, mínima masa para 5 km', liq, lo, [...CONS, z(5)]], ['Líquido, máximo apogeo', liq, up, CONS], ['Dos etapas de grano propio, mínima masa para 5 km', two, lo, [...CONS, z(5)]]], N = 8, out: any[] = [];
+for (const [name, d, goals, cons] of P) {
+  const ids = defaultVars(d), p: Problem = { d0: d, bounds: autoBounds(d, ids, .7), spec: { goals, cons } }; p.ref = refs(p); const f = makeEval(p), st = steps(p), X0 = encode(p), cap = ids.length > 8 ? 1500 : 800, row: any = { name: `${name} (${ids.length} variables)`, unit: goals[0].dir === 'max' ? 'km' : 'kg', mds: [], mdsR: [], cma: [] }, un = (o: number) => goals[0].dir === 'max' ? -o * p.ref!.apogee / 1000 : o * p.ref!.m0;
+  for (let k = 0; k < N; k++) { const R = rng(100 + k), x0 = k ? X0.map(() => .1 + .8 * R.u()) : X0, a = mds(f, x0, { budget: cap }), b = cmaes(f, x0, { budget: cap, seed: k + 1, steps: st }); let e = a.evals, t = a; row.mds.push([un(a.obj), a.viol <= 1e-6]); while (e < cap) { const r = mds(f, x0.map(() => R.u()), { budget: cap - e }); if (!r.evals) break; e += r.evals; if (r.viol <= 1e-6 && (t.viol > 1e-6 || r.obj < t.obj)) t = r; } row.mdsR.push([un(t.obj), t.viol <= 1e-6]); row.cma.push([un(b.obj), b.viol <= 1e-6]); }
+  const S = (a: [number, boolean][]) => { const g = a.filter(x => x[1]).map(x => x[0]).sort((x, y) => x - y); return `${g.length}/${N} válidos, mediana ${g.length ? g[g.length >> 1].toFixed(2) : '–'} ${row.unit}`; }; console.log(row.name, '\n  un arranque   ', S(row.mds), '\n  con reinicios ', S(row.mdsR), '\n  CMA-ES        ', S(row.cma)); out.push(row);
+}
+writeFileSync('validation/data/bench_opt.json', JSON.stringify(out));
