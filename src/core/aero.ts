@@ -103,7 +103,7 @@ export function finNormal(f: Fins, r: number, M: number, after = 0): FinAero {
   return { cna, xcp: xm + xc * mac, kwb, kbw, xb };
 }
 /** Entre Mach 0,95 y 1,2 ninguna de las dos teorías lineales vale: se unen con una recta en lugar de dejar un diente en Mach 1. */
-function finBlend(f: Fins, r: number, M: number, after: number): FinAero { if (M <= .95 || M >= 1.2) return finNormal(f, r, M, after); const a = finNormal(f, r, .95, after), b = finNormal(f, r, 1.2, after), u = (M - .95) / .25, l = (k: keyof FinAero) => a[k] + (b[k] - a[k]) * u; return { cna: l('cna'), xcp: l('xcp'), kwb: l('kwb'), kbw: l('kbw'), xb: l('xb') }; }
+export function finBlend(f: Fins, r: number, M: number, after: number): FinAero { if (M <= .95 || M >= 1.2) return finNormal(f, r, M, after); const a = finNormal(f, r, .95, after), b = finNormal(f, r, 1.2, after), u = (M - .95) / .25, l = (k: keyof FinAero) => a[k] + (b[k] - a[k]) * u; return { cna: l('cna'), xcp: l('xcp'), kwb: l('kwb'), kbw: l('kbw'), xb: l('xb') }; }
 /** Fricción de placa plana media, turbulenta o con transición, con compresibilidad y rugosidad. */
 export function cf(Re: number, M: number, kL: number, trip = false): number {
   if (Re < 1e4) Re = 1e4;

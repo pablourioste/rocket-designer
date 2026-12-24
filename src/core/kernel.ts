@@ -8,7 +8,9 @@ import { flutterConst } from './aero.ts';
 import { MATERIALS, heatDepth } from './types.ts';
 import type { Vehicle, Phase } from './vehicle.ts';
 /** Salidas por vuelo. El orden es el del vector de resultados. */
-export const OUT = ['apogee', 'vmax', 'mmax', 'amax', 'qmax', 'vrail', 'tw0', 'tApo', 'minMargin', 'maxMargin', 'minMarginMach', 'marginRail', 'marginM1', 'flutter', 'Tstag', 'dampMin', 'dampMax', 'wnRail', 'aoaRail', 'rollSep', 'vApo', 'xApo', 'yApo', 'range', 'vland', 'tFlight', 'zSep', 'vSep', 'vIgn', 'dragLoss', 'tilt', 'marginQ', 'Tnose', 'Tfin', 'heat'] as const;
+export const OUT = ['apogee', 'vmax', 'mmax', 'amax', 'qmax', 'vrail', 'tw0', 'tApo', 'minMargin', 'maxMargin', 'minMarginMach', 'marginRail', 'marginM1', 'flutter', 'Tstag', 'dampMin', 'dampMax', 'wnRail', 'aoaRail', 'rollSep', 'vApo', 'xApo', 'yApo', 'range', 'vland', 'tFlight', 'zSep', 'vSep', 'vIgn', 'dragLoss', 'tilt', 'marginQ', 'Tnose', 'Tfin', 'heat', 'aPh', 'aT', 'aM', 'aQ', 'aF', 'aD', 'aAl', 'bPh', 'bT', 'bM', 'bQ', 'bF', 'bD', 'bAl', 'xImp', 'yImp'] as const;
+/** Salidas con sentido para el usuario; las siguientes guardan los dos instantes de carga máxima: q·α (a) y aceleración (b). */
+export const NOUT = 35;
 export type OutKey = typeof OUT[number];
 export const IX = Object.fromEntries(OUT.map((k, i) => [k, i])) as Record<OutKey, number>;
 export type Flight = Record<OutKey, number>;
@@ -23,7 +25,7 @@ function atm(dT: number) {
   let a = atmCache.get(dT); if (a) return a; if (atmCache.size > 8) atmCache.clear(); a = Array.from({ length: 6 }, () => new Float64Array(NZ + 1));
   for (let i = 0; i <= NZ; i++) { const z = i * DZ, q = atmosphere(z, dT); a[0][i] = q.rho; a[1][i] = 1 / q.a; a[2][i] = q.p; a[3][i] = gravity(z); a[4][i] = q.T; a[5][i] = Math.min(2, (Math.max(z, 1) / 10) ** .14); } atmCache.set(dT, a); return a;
 }
-export interface Pert { thrust: number; mass: number; cdSub: number; cdTr: number; cdSup: number; cp: number; wind: number; windDir: number; angle: number; heading: number; cds: number; rho: number }
+export interface Pert { thrust: number; mass: number; cdSub: number; cdTr: number; cdSup: number; cp: number; wind: number; windDir: number; angle: number; heading: number; cds: number; rho: number; /** No se abre ningún paracaídas: caída balística. */ fail?: boolean }
 export const P0: Pert = { thrust: 1, mass: 1, cdSub: 1, cdTr: 1, cdSup: 1, cp: 0, wind: 0, windDir: 0, angle: 0, heading: 0, cds: 1, rho: 1 };
 export class Kernel {
   tabs: Tab[]; V: Vehicle; a: Float64Array[]; pg: number; out = new Float64Array(OUT.length); private mDry: number; private Adry: number;
@@ -63,10 +65,11 @@ export class Kernel {
     let f = (F - D) / m; if (rail) { f -= g * nz; if (f < 0 && !lifted) f = 0; S[0] = f * nx; S[1] = f * ny; S[2] = f * nz; S[20] = 0; return; }
     const N = q * k.A * (k.n0[iM] + (k.n0[iM + 1] - k.n0[iM]) * fM) / m; S[20] = N; S[0] = f * nx + N * (nx - S[17]); S[1] = f * ny + N * (ny - S[18]); S[2] = f * nz + N * (nz - S[19]) - g;
   }
+  private mark(i: number, ip: number, tp: number, nx: number, ny: number, nz: number, Wg: number) { const S = this.S, o = this.out; o[i] = ip; o[i + 1] = tp; o[i + 2] = S[3]; o[i + 3] = S[5]; o[i + 4] = S[7]; o[i + 5] = S[8]; o[i + 6] = Math.min(.35, Math.hypot(nx - S[17], ny - S[18], nz - S[19]) + Wg / Math.max(1, S[4])); }
   /** Vuela una vez. Devuelve this.out (se reutiliza en cada llamada). track recibe [t, z, x, y, v, M, F, D, margen, ω, ζ, giro, q, fase]. */
   fly(P: Pert = P0, track?: (r: number[]) => void): Float64Array {
     const o = this.out, S = this.S, L = this.V.d.launch, D2R = Math.PI / 180, aR = this.a[0], aP = this.a[2], aT = this.a[4], aW = this.a[5], z0 = L.alt, th = (L.angle + P.angle) * D2R, hd = (L.heading + P.heading) * D2R, wd = (L.windDir + P.windDir) * D2R, W = Math.max(0, L.wind + P.wind), wx = W > 0 ? -W * Math.sin(wd) : 0, wy = W > 0 ? -W * Math.cos(wd) : 0;
-    const sk = this.skins, Tw = this.Ts, sT = [0, 0, 0]; Tw.fill(aT[Math.min(NZ, z0 / DZ) | 0]); let nx = Math.sin(th) * Math.sin(hd), ny = Math.sin(th) * Math.cos(hd), nz = Math.cos(th), rx = 0, ry = 0, rz = 0; o.fill(0); let minMg = 1e9, maxMg = -1e9, mgM = 0, fl = 1e9, dmin = 1e9, dmax = -1e9, sep = 9, qmax = 0, vmax = 0, mmax = 0, amax = 0, Tst = 0, loss = 0, mgQ = 0, t = 0, tp = 0, ip = 0, k = this.tabs[0], Tamb = 288, Mh = 0, x = 0, y = 0, z = 0, vx = 0, vy = 0, vz = 0, s = 0, rail = true, lifted = false, m1seen = false;
+    const sk = this.skins, Tw = this.Ts, sT = [0, 0, 0]; Tw.fill(aT[Math.min(NZ, z0 / DZ) | 0]); let nx = Math.sin(th) * Math.sin(hd), ny = Math.sin(th) * Math.cos(hd), nz = Math.cos(th), rx = 0, ry = 0, rz = 0; o.fill(0); let minMg = 1e9, maxMg = -1e9, mgM = 0, fl = 1e9, dmin = 1e9, dmax = -1e9, sep = 9, qmax = 0, vmax = 0, mmax = 0, amax = 0, Tst = 0, loss = 0, mgQ = 0, t = 0, tp = 0, ip = 0, k = this.tabs[0], Tamb = 288, Mh = 0, x = 0, y = 0, z = 0, vx = 0, vy = 0, vz = 0, s = 0, rail = true, lifted = false, m1seen = false, ja = 0; const Wg = this.V.d.launch.gust ?? 8;
     const m0 = k.m[0] * P.mass; let tw = 0; for (let i = 0; i <= 6; i++) { const u = Math.min(NT, i * .06 / Math.max(k.T, 1e-9) * NT) | 0; tw = Math.max(tw, k.F[u * NP + NP - 1]); } o[6] = tw * P.thrust / m0 / 9.80665;
     for (let guard = 0; guard < 20000; guard++) {
       this.rhs(k, P, rail, lifted, tp, z, vx, vy, vz, nx, ny, nz, wx, wy, z0); const ax = S[0], ay = S[1], az = S[2], M = S[3], vr = S[4], q = S[5], m = S[6], iM = S[12] | 0, fM = S[13], it = S[14] | 0, ft = S[15], on = S[16] > 0, v = Math.sqrt(vx * vx + vy * vy + vz * vz); let wn2 = 0, dmp = 0;
@@ -78,7 +81,7 @@ export class Kernel {
         if (q > qmax) { qmax = q; mgQ = mg; } if (M > mmax) mmax = M; if (!m1seen && M >= 1) { m1seen = true; o[12] = mg; } const hh = Math.min(NZ, (z0 + z) / DZ | 0); if (vr > 30) { const f = k.flut / Math.sqrt(aP[hh] * P.rho) / S[10] / vr; if (f < fl) fl = f; } const Ts = aT[hh] * (1 + .17 * M * M); if (Ts > Tst) Tst = Ts; Tamb = aT[hh]; Mh = M;
         if (track) track([t, z, x, y, v, M, S[7], S[8], mg, wn, ze, k.cant * vr / (k.finR || 1), q, ip]);
       } else if (track) track([t, z, x, y, v, M, S[7], S[8], NaN, 0, NaN, 0, q, ip]);
-      if (v > vmax) vmax = v; const aa = Math.sqrt(ax * ax + ay * ay + (az + (rail ? 0 : S[11])) ** 2); if (aa > amax && lifted) amax = aa;
+      if (v > vmax) vmax = v; const aa = Math.sqrt(ax * ax + ay * ay + (az + (rail ? 0 : S[11])) ** 2); if (aa > amax && lifted) { amax = aa; if (!rail) this.mark(42, ip, tp, nx, ny, nz, Wg); } if (!rail && q > 80 && vr > 15) { const e = Math.hypot(nx - S[17], ny - S[18], nz - S[19]) + Wg / vr, j = q * Math.min(.35, e); if (j > ja) { ja = j; this.mark(35, ip, tp, nx, ny, nz, Wg); } }
       const tb = k.ign + k.T; let h = tp < tb + .05 ? .05 : v > 60 ? .2 : .1; if (rail) h = v > 10 ? .02 : .04; if (tp + h > k.dur) h = Math.max(1e-4, k.dur - tp); if (tp < tb && tp + h > tb) h = tb - tp + 1e-6; if (tp < k.ign && tp + h > k.ign) h = k.ign - tp + 1e-6;
       // Calentamiento de la piel: placa plana turbulenta con temperatura de referencia de Eckert
       if (Mh > .8) { const Taw = Tamb * (1 + .178 * Mh * Mh), Tr = Tamb * (1 + .1 * Mh * Mh), c0 = .0296 * 1.25 * S[9] * vr * 1005 * Math.sqrt(Math.sqrt(Tamb / Tr)) * Math.sqrt(Tamb / Tr); for (let i = 0; i < sk.length; i++) { const w = sk[i]; if (ip > w[3]) continue; const Re = S[9] * vr * w[2] / 1.6e-5, H = c0 * Re ** -.2; Tw[i] = Taw + (Tw[i] - Taw) * Math.exp(-H * h / w[1]); if (Tw[i] > sT[i]) sT[i] = Tw[i]; } }
@@ -99,9 +102,11 @@ export class Kernel {
       if (!lifted && t > this.tabs[0].T + .5) break; if (lifted && rail && vz < 0) break; if (z < -5) break;
     }
     const zA = lifted ? Math.max(0, z) : 0; o[0] = zA; o[1] = vmax; o[2] = mmax; o[3] = amax / 9.80665; o[4] = qmax; o[7] = t; o[8] = minMg > 1e8 ? 0 : minMg; o[9] = maxMg < -1e8 ? 0 : maxMg; o[10] = mgM; if (!m1seen) o[12] = o[8]; o[13] = fl > 1e8 ? 99 : fl; o[14] = Tst; o[15] = dmin > 1e8 ? 0 : dmin; o[16] = dmax < 0 ? 0 : dmax; o[19] = sep; o[20] = Math.sqrt(vx * vx + vy * vy); o[21] = x; o[22] = y; o[29] = loss; o[31] = mgQ; { let q = 1e9; for (let i = 0; i < sk.length; i++) if (sk[i][3] >= 0) q = Math.min(q, sk[i][0] - (sT[i] || Tw[i])); o[32] = sT[0] || Tw[0]; o[33] = Math.max(sT[1] || Tw[1], sT[2]); o[34] = q > 1e8 ? 500 : q; }
+    if (P.fail && zA > 0) { // caída balística: masa puntual con el eje alineado con el viento relativo
+      vz = 0; z = zA; for (let g = 0; g < 20000 && z > 0; g++) { const h = .1, W2 = z < DZ ? W0[Math.min(100, z / 2) | 0] : aW[Math.min(NZ, z / DZ) | 0], ux = vx - wx * W2, uy = vy - wy * W2, n = 1 / Math.max(1e-6, Math.sqrt(ux * ux + uy * uy + vz * vz)); this.rhs(k, P, false, true, k.ign + k.T + 1, z, vx, vy, vz, ux * n, uy * n, vz * n, wx, wy, z0); const f = -vz * h > z && vz < 0 ? z / -vz : h; vx += S[0] * f; vy += S[1] * f; vz += S[2] * f; x += vx * f; y += vy * f; z += vz * f; t += f; if (f < h) break; } o[24] = Math.sqrt(vx * vx + vy * vy + vz * vz); o[23] = Math.sqrt(x * x + y * y); o[49] = x; o[50] = y; o[25] = t; return o; }
     // Descenso a velocidad límite, por capas
     const R = this.V.d.rec, w = this.mDry * P.mass * 9.80665; let zd = zA; while (zd > 0) { const main = zd <= R.mainAlt, dz = Math.min(zd, main ? 100 : Math.min(DZ, Math.max(1, zd - R.mainAlt))), zm = zd - dz / 2, ih = Math.min(NZ - 1, (z0 + zm) / DZ | 0), cds = (R.drogueCdS + (main ? R.mainCdS : 0)) * P.cds + this.Adry * .8, vt = Math.sqrt(2 * w / (aR[ih] * P.rho * cds)), dt = dz / vt, wq = zm < DZ ? W0[Math.min(100, zm / 2) | 0] : aW[Math.min(NZ, zm / DZ) | 0]; x += wx * wq * dt; y += wy * wq * dt; t += dt; zd -= dz; o[24] = vt; }
-    o[23] = Math.sqrt(x * x + y * y); o[25] = t; return o;
+    o[23] = Math.sqrt(x * x + y * y); o[49] = x; o[50] = y; o[25] = t; return o;
   }
   flight(P?: Pert): Flight { const r = this.fly(P); return Object.fromEntries(OUT.map((k, i) => [k, r[i]])) as Flight; }
 }

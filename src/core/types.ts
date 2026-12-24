@@ -32,16 +32,16 @@ export interface Design {
   rec: { drogueCdS: number; mainCdS: number; mainAlt: number };
   prop: Prop;
   booster?: Booster;
-  launch: { alt: number; rail: number; angle: number; heading: number; wind: number; windDir: number; dT: number };
+  launch: { alt: number; rail: number; angle: number; heading: number; wind: number; windDir: number; dT: number; /** Ráfaga de diseño para las cargas [m/s]. */ gust?: number; /** Lugar de lanzamiento. */ site?: string; lat?: number; lon?: number; /** Radio de la zona de seguridad [m]. */ zone?: number };
   rough: number; tvc: TVC;
 }
-export const MATERIALS: Record<string, { name: string; rho: number; G: number; yield: number; Tmax: number; /** Calor específico [J/kgK] y conductividad [W/mK] a través del espesor. */ c: number; k: number }> = {
-  fibra: { name: 'Fibra de vidrio (G10)', rho: 1850, G: 4.1e9, yield: 260e6, Tmax: 410, c: 900, k: 0.3 },
-  carbono: { name: 'Fibra de carbono', rho: 1600, G: 5e9, yield: 500e6, Tmax: 420, c: 900, k: 0.8 },
-  aluminio: { name: 'Aluminio 6061-T6', rho: 2700, G: 26e9, yield: 276e6, Tmax: 480, c: 900, k: 167 },
-  acero: { name: 'Acero inox. 304', rho: 8000, G: 77e9, yield: 215e6, Tmax: 1100, c: 500, k: 16 },
-  carton: { name: 'Cartón fenólico', rho: 950, G: .5e9, yield: 40e6, Tmax: 390, c: 1400, k: 0.2 },
-  contrachapado: { name: 'Contrachapado de abedul', rho: 680, G: .62e9, yield: 40e6, Tmax: 400, c: 1500, k: 0.15 },
+export const MATERIALS: Record<string, { name: string; rho: number; G: number; /** Módulo elástico en el plano [Pa]. */ E: number; yield: number; Tmax: number; /** Calor específico [J/kgK] y conductividad [W/mK] a través del espesor. */ c: number; k: number }> = {
+  fibra: { name: 'Fibra de vidrio (G10)', rho: 1850, G: 4.1e9, E: 18e9, yield: 260e6, Tmax: 410, c: 900, k: 0.3 },
+  carbono: { name: 'Fibra de carbono', rho: 1600, G: 5e9, E: 50e9, yield: 500e6, Tmax: 420, c: 900, k: 0.8 },
+  aluminio: { name: 'Aluminio 6061-T6', rho: 2700, G: 26e9, E: 69e9, yield: 276e6, Tmax: 480, c: 900, k: 167 },
+  acero: { name: 'Acero inox. 304', rho: 8000, G: 77e9, E: 193e9, yield: 215e6, Tmax: 1100, c: 500, k: 16 },
+  carton: { name: 'Cartón fenólico', rho: 950, G: .5e9, E: 5e9, yield: 40e6, Tmax: 390, c: 1400, k: 0.2 },
+  contrachapado: { name: 'Contrachapado de abedul', rho: 680, G: .62e9, E: 9e9, yield: 40e6, Tmax: 400, c: 1500, k: 0.15 },
 };
 
 /** Espesor que se calienta de verdad en unos 10 s: todo en un metal fino, solo la superficie en un aislante. */
