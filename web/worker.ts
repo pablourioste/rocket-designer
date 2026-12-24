@@ -14,7 +14,7 @@ const H: Record<string, (a: any) => unknown> = {
   guide: ({ d, spec, only }) => T.guide(d, spec, 3, only),
   loads: ({ d, ser, sum, Ts, gust, fs, tvc }) => { const V = new T.Vehicle(d), r = T.loadStudy(V, ser, sum, Ts, gust, fs, tvc), J = d.joints ?? T.sizeJoints(V, r, ser, gust), two = V.phases.length > 1, last = V.phases[V.phases.length - 1]; return { ...r, J, js: T.jointStudy(V, r, ser, gust, J), f1: [T.bending(V, 0, 0).f, T.bending(V, two ? 1 : 0, last.burnEnd).f] }; },
   sizej: ({ d, ls, ser, gust, fs }) => T.sizeJoints(new T.Vehicle(d), ls, ser, gust, fs, d.joints),
-  window: ({ d, H, n, disp, lead }) => T.launchWindow(d, H, n, disp, lead),
+  window: ({ d, H, n, disp, lead, fail }) => T.launchWindow(d, H, n, disp, lead, fail),
   fitcd: ({ d, apogee }) => T.fitCd(d, apogee),
   flexfix: ({ d, m, A }) => T.suggestFlex(d, m, A),
   sens: ({ d, ids, ms }) => T.sensitivity(d, ids, ms),
