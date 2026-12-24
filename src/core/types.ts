@@ -36,8 +36,10 @@ export interface Design {
   /** Corrección del Cd medida con vuelos propios. */
   cal?: { cd: number; note?: string };
   joints?: import('./joints.ts').Joints;
-  rough: number; tvc: TVC;
+  rough: number; /** Resistencia añadida por guías, tornillos, juntas y antenas, como fracción de la del cohete limpio sin la base. Por defecto, MISC. */ misc?: number; tvc: TVC;
 }
+/** Lo que les faltaba de media a 13 vuelos reales (validation/flights.ts). */
+export const MISC = .13;
 export const MATERIALS: Record<string, { name: string; rho: number; G: number; /** Módulo elástico en el plano [Pa]. */ E: number; yield: number; Tmax: number; /** Calor específico [J/kgK] y conductividad [W/mK] a través del espesor. */ c: number; k: number }> = {
   fibra: { name: 'Fibra de vidrio (G10)', rho: 1850, G: 4.1e9, E: 18e9, yield: 260e6, Tmax: 410, c: 900, k: 0.3 },
   carbono: { name: 'Fibra de carbono', rho: 1600, G: 5e9, E: 50e9, yield: 500e6, Tmax: 420, c: 900, k: 0.8 },

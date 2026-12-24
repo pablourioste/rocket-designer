@@ -39,3 +39,34 @@ export function flexLoop(a: number, b: number, c: number, kp: number, kd: number
   for (const w of W) { const [r, i] = L(w, true), [r0, i0] = L(w, false), ph = Math.atan2(i, 1 + r) - Math.atan2(i0, 1 + r0); if (!Number.isNaN(last)) { let d = ph - last; d -= 2 * Math.PI * Math.round(d / (2 * Math.PI)); turn += d; } last = ph; if (Math.abs(w / wf - 1) < .15) peak = Math.max(peak, 20 * Math.log10(Math.hypot(r, i))); }
   return { stable: Math.abs(turn) < Math.PI, peak };
 }
+/** Giro total de una fase al recorrer las frecuencias W. Donde salta mucho se parte el intervalo: con poco amortiguamiento los polos quedan casi sobre el eje. */
+function winding(pha: (w: number) => number, W: number[]): number {
+  const dif = (p: number, q: number) => { const d = q - p; return d - 2 * Math.PI * Math.round(d / (2 * Math.PI)); }, seg = (w0: number, p0: number, w1: number, p1: number, k: number): number => { const d = dif(p0, p1); if (Math.abs(d) < .6 || k > 24) return d; const w = (w0 + w1) / 2, p = pha(w); return seg(w0, p0, w, p, k + 1) + seg(w, p, w1, p1, k + 1); };
+  let turn = 0, p0 = pha(W[0]); for (let i = 1; i < W.length; i++) { const p1 = pha(W[i]); turn += seg(W[i - 1], p0, W[i], p1, 0); p0 = p1; } return turn;
+}
+/** ¿Es estable el lazo del cohete rígido? Argumento de (s² + c·s − a)(1 + kδ·G) + b·G(kθ + kω·s), con G = actuador y retardo, frente a (s + 10)². */
+export function rigidStable(a: number, b: number, c: number, kp: number, kd: number, ka: number, tau: number, Td: number): boolean {
+  if (b * kp - a * (1 + ka) <= 0) return false; const W = Array.from({ length: 241 }, (_, i) => 10 ** (-2 + 5 * i / 240));
+  return Math.abs(winding(w => { const m = 1 / Math.hypot(1, tau * w), p = -Math.atan(tau * w) - w * Td, gr = m * Math.cos(p), gi = m * Math.sin(p), r0 = -w * w - a, i0 = c * w, r1 = 1 + ka * gr, i1 = ka * gi; return Math.atan2(r0 * i1 + i0 * r1 + b * (gi * kp + gr * kd * w), r0 * r1 - i0 * i1 + b * (gr * kp - gi * kd * w)) - 2 * Math.atan2(w, 10); }, W)) < Math.PI / 2;
+}
+export interface Slosh { name: string; /** Masa que se mueve [kg]. */ m: number; /** Posición de esa masa desde la punta [m]. */ x: number; /** Frecuencia natural [rad/s]. */ w: number; /** Amortiguamiento de un depósito liso. */ z: number }
+/** Primer modo de chapoteo en un cilindro (Abramson, NASA SP-106): m líquido con altura h, radio R, superficie en xs y aceleración longitudinal acc. nu = viscosidad cinemática. */
+export function slosh(name: string, m: number, h: number, R: number, xs: number, acc: number, nu: number): Slosh {
+  const k = 1.8412, th = Math.tanh(k * h / R); return { name, m: m * R / (2.2 * h) * th, x: xs + 2 * R / k * Math.tanh(k * h / (2 * R)), w: Math.sqrt(Math.max(.1, acc) * k / R * th), z: .79 / Math.sqrt(Math.sqrt(Math.max(.1, acc) * R ** 3) / nu) };
+}
+/**
+ * ¿Estabiliza el control el cohete con el líquido suelto? Cabeceo + desplazamiento lateral + una masa con muelle por depósito.
+ * Se cuentan los polos inestables con el argumento del cociente entre el determinante completo y el del cohete rígido (que ya es estable).
+ * T/m = acc; S[i].x − cg = brazo. El signo de θ y δ es el del resto del módulo.
+ */
+export function sloshLoop(a: number, b: number, c: number, kp: number, kd: number, ka: number, tau: number, Td: number, acc: number, mTot: number, Iyy: number, cg: number, S: Slosh[], zeta?: number, F?: Filter): boolean {
+  type C = [number, number]; const mul = (p: C, q: C): C => [p[0] * q[0] - p[1] * q[1], p[0] * q[1] + p[1] * q[0]], div = (p: C, q: C): C => { const d = q[0] * q[0] + q[1] * q[1]; return [(p[0] * q[0] + p[1] * q[1]) / d, (p[1] * q[0] - p[0] * q[1]) / d]; }, n = S.length;
+  const ratio = (w: number): C => {
+    const w2 = w * w, m = 1 / Math.hypot(1, tau * w), ph = -Math.atan(tau * w) - w * Td, act: C = [m * Math.cos(ph), m * Math.sin(ph)], H = div(mul(act, mul([kp, kd * w], filterAt(F, w))), [1 + ka * act[0], ka * act[1]]), R0: C = [-w2 - a + b * H[0], c * w + b * H[1]];
+    const M: C[][] = [[R0, ...S.map((q): C => [q.m / Iyy * (-(cg - q.x) * w2 - acc), 0])], ...S.map((q, i): C[] => [[-(cg - q.x) * w2 + acc * H[0], acc * H[1]], ...S.map((p, j): C => i === j ? [-(1 - p.m / mTot) * w2 + p.w * p.w, 2 * (zeta ?? p.z) * p.w * w] : [p.m / mTot * w2, 0])])];
+    let r: C = [1, 0]; const dg = M.map((q, i) => q[i]); // eliminación de Gauss; el cociente con la diagonal evita desbordar
+    for (let i = 0; i <= n; i++) { let p = i; for (let k = i + 1; k <= n; k++) if (Math.hypot(...M[k][i]) > Math.hypot(...M[p][i])) p = k; if (p !== i) { [M[i], M[p]] = [M[p], M[i]]; r = [-r[0], -r[1]]; } r = mul(r, div(M[i][i], dg[i])); for (let k = i + 1; k <= n; k++) { const f = div(M[k][i], M[i][i]); for (let j = i; j <= n; j++) { const q = mul(f, M[i][j]); M[k][j] = [M[k][j][0] - q[0], M[k][j][1] - q[1]]; } } } return r;
+  };
+  const W: number[] = []; for (let i = 0; i <= 200; i++) W.push(10 ** (-2 + 5 * i / 200)); for (const q of S) { const w0 = q.w / Math.sqrt(1 - q.m / mTot); for (const f of [q.w, w0]) for (let i = -60; i <= 60; i++) W.push(f * (1 + .35 * Math.sign(i) * (Math.abs(i) / 60) ** 3)); } W.sort((p, q) => p - q);
+  return Math.abs(winding(w => { const r = ratio(w); return Math.atan2(r[1], r[0]); }, W)) < Math.PI;
+}

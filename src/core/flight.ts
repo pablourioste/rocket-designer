@@ -14,6 +14,16 @@ export interface Control { ref?: (t: number) => number; kp?: (t: number) => numb
 export interface FlyOpts { dt?: number; log?: boolean; pert?: Pert6; descent?: boolean; cdOverride?: (M: number, on: boolean) => number; ctl?: Control; every?: number; /** Atmósfera medida: altura sobre el raíl a propiedades. */ air?: (z: number) => ReturnType<typeof atmosphere> }
 type V3 = [number, number, number];
 const rot = (w: number, a: number, b: number, c: number, x: number, y: number, z: number): V3 => { const tx = 2 * (b * z - c * y), ty = 2 * (c * x - a * z), tz = 2 * (a * y - b * x); return [x + w * tx + b * tz - c * ty, y + w * ty + c * tx - a * tz, z + w * tz + a * ty - b * tx]; };
+/** Resistencia del cuerpo colgando o dando tumbos bajo el paracaídas, sobre su área frontal: 3,2 a 3,6 en dos vuelos sin paracaídas (validation/caidas.ts). */
+export const TUMBLE = 3.4;
+/** Bajada con paracaídas: masa puntual que el viento arrastra, con despliegue progresivo. st = [x, y, z, vx, vy, vz]; lag = retardo de apertura [s]. */
+export function descend(st: number[], t0: number, m: number, A: number, rec: { drogueCdS: number; mainCdS: number; mainAlt: number }, airAt: (z: number) => ReturnType<typeof atmosphere>, wind: (z: number, t: number) => V3, alt: number, kc = 1, cb?: (t: number, y: number[], v: number, D: number, m: number, air: ReturnType<typeof atmosphere>, ev?: string) => void, lag = 0): { t: number; v: number } {
+  const y = [...st]; let t = t0, main = false, tm = 0, vl = 0; while (y[2] > 0 && t < 9000) {
+    const air = airAt(y[2]), W = wind(y[2], t); let ev: string | undefined; if (!main && y[2] < rec.mainAlt) { main = true; tm = t; ev = 'Paracaídas principal'; }
+    const cds = (rec.drogueCdS * clamp(t - t0 - lag, 0, 1) + (main ? rec.mainCdS * clamp((t - tm - lag) / 1.5, 0, 1) : 0)) * kc + A * TUMBLE, rx = y[3] - W[0], ry = y[4] - W[1], rz = y[5], v = Math.hypot(rx, ry, rz), b = .5 * air.rho * cds / m, h = Math.min(.1, .3 / Math.max(.1, b * v)), den = 1 + b * v * h;
+    y[3] = W[0] + rx / den; y[4] = W[1] + ry / den; y[5] = (rz - gravity(alt + y[2]) * h) / den; y[0] += y[3] * h; y[1] += y[4] * h; y[2] += y[5] * h; t += h; vl = v; cb?.(t, y, v, b * v * v * m, m, air, ev);
+  } return { t, v: vl };
+}
 export function fly(V: Vehicle, o: FlyOpts = {}): { sum: Summary; ser: Series; events: { t: number; z: number; name: string }[] } {
   const d = V.d, P = o.pert ?? NOPERT, C = o.ctl ?? {}, dt0 = o.dt ?? .01, deg = Math.PI / 180, th = (d.launch.angle + P.angle) * deg, hd = (d.launch.heading + P.heading) * deg, wd = (d.launch.windDir + P.windDir) * deg, W10 = Math.max(0, d.launch.wind + P.wind);
   const gustAt = (t: number) => { const g = C.gust; if (!g || t < g.t0 || t > g.t0 + g.dur) return 0; return g.v / 2 * (1 - Math.cos(2 * Math.PI * (t - g.t0) / g.dur)); };
@@ -48,14 +58,14 @@ export function fly(V: Vehicle, o: FlyOpts = {}): { sum: Summary; ser: Series; e
     if (info.v > 5 && info.q > 60) { S.minMargin = Math.min(S.minMargin, mg); S.maxMargin = Math.max(S.maxMargin, mg); } if (info.v > 30) S.flutter = Math.min(S.flutter, flut[ip] * air.a / Math.sqrt(air.p) / info.v);
     if (!rail && info.v > 25) S.maxAoA = Math.max(S.maxAoA, info.aoa / deg); if (!rail && info.q > 200 && info.ze > 0 && y[2] < 3000) S.dampMin = Math.min(S.dampMin, info.ze); if (!rail && on) { S.maxTilt = Math.max(S.maxTilt, tilt); S.maxErr = Math.max(S.maxErr, err); S.endTilt = tilt; S.driftBurn = Math.hypot(y[0], y[1]); burnEnd = t; }
     if (o.log !== false && step % (o.every ?? 5) === 0) push(ip * 2, mg, tilt, tr / deg);
-    let h = dt0; if (!rail) h = clamp(.3 / Math.max(info.wn, 1e-3), .002, on ? dt0 : 2 * dt0); if (tp + h > ph.dur) h = Math.max(1e-4, ph.dur - tp);
+    let h = dt0; if (rail) h = Math.min(dt0, Math.max(1e-4, (d.launch.rail - Math.hypot(y[0], y[1], y[2])) / Math.max(1, info.v + info.a * dt0 / 2))); /* cae justo en la punta del raíl */ else h = clamp(.3 / Math.max(info.wn, 1e-3), .002, on ? dt0 : 2 * dt0); if (tp + h > ph.dur) h = Math.max(1e-4, ph.dur - tp);
     if (d.tvc.on && on && !rail) { // error de actitud en ejes de cuerpo: ex × des
       const b = rot(y[6], -y[7], -y[8], -y[9], ...des), lim = d.tvc.max * deg, sg = ph.engineX > ms.cg ? -1 : 1, r = d.tvc.rate * deg * h, k3a = ka(t), cy = clamp(sg * (kp(t) * b[1] - kd(t) * y[12]) - k3a * gy, -lim, lim), cz = clamp(sg * (kp(t) * b[2] + kd(t) * y[11]) - k3a * gz, -lim, lim), f = 1 - Math.exp(-h / tau), dy = clamp((cy - gy) * f, -r, r), dz = clamp((cz - gz) * f, -r, r);
       gy += dy; gz += dz; S.maxRate = Math.max(S.maxRate, Math.hypot(dy, dz) / h / deg); S.maxGimbal = Math.max(S.maxGimbal, Math.max(Math.abs(gy), Math.abs(gz)) / deg); ctT += h; if (Math.max(Math.abs(cy), Math.abs(cz)) >= lim * .999) satT += h;
     } else if (!on) gy = gz = 0;
     const k2 = deriv(tp + h / 2, add(y, k1, h / 2), false, t + h / 2), k3 = deriv(tp + h / 2, add(y, k2, h / 2), false, t + h / 2), k4 = deriv(tp + h, add(y, k3, h), false, t + h);
     for (let i = 0; i < 13; i++) y[i] += h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]); const n = Math.hypot(y[6], y[7], y[8], y[9]); for (let i = 6; i < 10; i++) y[i] /= n; const wasOn = tp < ph.burnEnd && tp >= ph.ign, pre = tp < ph.ign; t += h; tp += h; step++;
-    if (rail && Math.hypot(y[0], y[1], y[2]) >= d.launch.rail) { rail = false; S.vrail = Math.hypot(y[3], y[4], y[5]); events.push({ t, z: y[2], name: 'Salida del raíl' }); }
+    if (rail && Math.hypot(y[0], y[1], y[2]) >= d.launch.rail - 1e-4) { rail = false; S.vrail = Math.hypot(y[3], y[4], y[5]); events.push({ t, z: y[2], name: 'Salida del raíl' }); }
     if (pre && tp >= ph.ign && ip > 0) events.push({ t, z: y[2], name: 'Encendido de la 2.ª etapa' }); if (wasOn && tp >= ph.burnEnd) events.push({ t, z: y[2], name: V.phases.length > 1 ? `Fin de combustión (${ph.name})` : 'Fin de combustión' });
     if (tp >= ph.dur && ip < V.phases.length - 1) { ph = V.phases[++ip]; tp = 0; events.push({ t, z: y[2], name: 'Separación' }); }
     S.apogee = Math.max(S.apogee, y[2]); if (C.until && t >= C.until) break;
@@ -63,12 +73,9 @@ export function fly(V: Vehicle, o: FlyOpts = {}): { sum: Summary; ser: Series; e
   }
   S.tApo = t; S.vdep = Math.hypot(y[3], y[4]); if (S.minMargin > 1e8) S.minMargin = S.maxMargin = 0; if (S.flutter > 1e8) S.flutter = 99; if (S.dampMin > 1e8) S.dampMin = 0; S.satFrac = ctT ? satT / ctT : 0; void burnEnd;
   let vland = Math.hypot(y[3], y[4], y[5]);
-  if (o.descent !== false && y[2] > 1) { // masa puntual con despliegue progresivo
-    const m = V.dry.m * P.mass, A = ph.aero.A, tA = t; let main = false, k = 0, tm = 0; info.F = 0; while (y[2] > 0 && t < 6000) {
-      const air = atmosphere(d.launch.alt + y[2], d.launch.dT), W = wind(y[2], t); if (!main && y[2] < d.rec.mainAlt) { main = true; tm = t; events.push({ t, z: y[2], name: 'Paracaídas principal' }); }
-      const cds = (d.rec.drogueCdS * Math.min(1, t - tA) + (main ? d.rec.mainCdS * Math.min(1, (t - tm) / 1.5) : 0)) * P.cds + A * .8, rx = y[3] - W[0], ry = y[4] - W[1], rz = y[5], v = Math.hypot(rx, ry, rz), b = .5 * air.rho * cds / m, h = Math.min(.1, .3 / Math.max(.1, b * v)), g = gravity(d.launch.alt + y[2]), den = 1 + b * v * h;
-      y[3] = W[0] + rx / den; y[4] = W[1] + ry / den; y[5] = (rz - g * h) / den; y[0] += y[3] * h; y[1] += y[4] * h; y[2] += y[5] * h; t += h; info.v = v; info.M = v / air.a; info.a = b * v * v; info.D = b * v * v * m; info.aoa = info.wn = info.ze = 0; info.q = .5 * air.rho * v * v; y[10] = 0; if (o.log !== false && k++ % 10 === 0) push(9, NaN, NaN, NaN); vland = v;
-    } events.push({ t, z: 0, name: 'Aterrizaje' });
+  if (o.descent !== false && y[2] > 1) {
+    info.F = 0; let k = 0; const e = descend([y[0], y[1], y[2], y[3], y[4], y[5]], t, V.dry.m * P.mass, ph.aero.A, d.rec, airAt, wind, d.launch.alt, P.cds, (t1, q, v, D, m, air, ev) => { t = t1; for (let i = 0; i < 6; i++) y[i] = q[i]; if (ev) events.push({ t, z: y[2], name: ev }); info.v = v; info.M = v / air.a; info.a = D / m; info.D = D; info.aoa = info.wn = info.ze = 0; info.q = .5 * air.rho * v * v; y[10] = 0; if (o.log !== false && k++ % 10 === 0) push(9, NaN, NaN, NaN); }); vland = e.v; t = e.t;
+    events.push({ t, z: 0, name: 'Aterrizaje' });
   }
   S.vland = vland; S.tFlight = t; S.drift = Math.hypot(y[0], y[1]); return { sum: S, ser, events };
 }

@@ -6,6 +6,7 @@
 import { atmosphere, gravity } from './atmosphere.ts';
 import { flutterConst } from './aero.ts';
 import { windAt } from './wind.ts';
+import { TUMBLE } from './flight.ts';
 import { MATERIALS, heatDepth } from './types.ts';
 import type { Vehicle, Phase } from './vehicle.ts';
 /** Salidas por vuelo. El orden es el del vector de resultados. */
@@ -19,7 +20,7 @@ const DM = .05, NMa = 161, NZc = 6, DZ = 200, NZ = 601, NT = 48, NP = 4;
 /** Perfil de viento fino en los primeros 200 m (paso de 2 m). */
 const W0 = Float64Array.from({ length: 101 }, (_, i) => Math.min(2, (Math.max(i * 2, 1) / 10) ** .14));
 const ZC = [0, 2500, 6000, 12000, 22000, 45000];
-interface Tab { A: number; dref: number; dia: number; cd: Float64Array; cdOn: Float64Array; n0: Float64Array; n1: Float64Array; n2: Float64Array; T: number; F: Float64Array; m: Float64Array; cg: Float64Array; I: Float64Array; ign: number; dur: number; mdotT: number; xe: number; len: number; flut: number; cant: number; finR: number }
+interface Tab { A: number; dref: number; dia: number; cd: Float64Array; cdOn: Float64Array; n0: Float64Array; n1: Float64Array; n2: Float64Array; T: number; F: Float64Array; m: Float64Array; cg: Float64Array; I: Float64Array; ign: number; dur: number; mdotT: number; xe: number; len: number; flut: number; cant: number; finR: number; /** Empuje viscoso transversal del cuerpo: 1,1·(área en planta)/A y su centro. */ cx: number; xplan: number }
 /** Tabla de atmósfera compartida por temperatura del lugar. */
 const atmCache = new Map<number, Float64Array[]>();
 function atm(dT: number) {
@@ -49,7 +50,7 @@ export class Kernel {
     // Curvas sólidas con picos: conserva el impulso exacto en la tabla.
     if (p.motor.q.type === 'solido') { let J = 0; for (let i = 1; i <= NT; i++) J += (Ft[i * NP] + Ft[(i - 1) * NP]) / 2 * T / NT; const k = p.motor.Itot / J; for (let i = 0; i < Ft.length; i++) Ft[i] *= k; }
     let flut = Infinity, cant = 0, finR = 0; for (const { f, r } of ae.g.fins) { flut = Math.min(flut, flutterConst(f, MATERIALS[f.mat].G)); if (Math.abs(f.cant) > 0) { cant = Math.abs(f.cant) * Math.PI / 180; finR = r + f.span * .45; } }
-    return { A: ae.A, dref: ae.g.dref, dia: d.body.dia, cd, cdOn, n0: N[0], n1: N[1], n2: N[2], T, F: Ft, m, cg, I, ign: p.ign, dur: p.dur, mdotT: T > 0 ? p.motor.propMass / T : 0, xe: p.engineX, len: p.len, flut, cant, finR };
+    return { A: ae.A, dref: ae.g.dref, dia: d.body.dia, cd, cdOn, n0: N[0], n1: N[1], n2: N[2], T, F: Ft, m, cg, I, ign: p.ign, dur: p.dur, mdotT: T > 0 ? p.motor.propMass / T : 0, xe: p.engineX, len: p.len, flut, cant, finR, cx: 1.1 * ae.plan / ae.A, xplan: ae.xplan };
   }
   /** Pieles vigiladas: [temperatura límite, ρ·c·espesor, x característico, última fase]. */
   private skins: [number, number, number, number][] = []; private Ts = new Float64Array(3);
@@ -74,21 +75,21 @@ export class Kernel {
     let c = M / DM; if (c > NMa - 1.001) c = NMa - 1.001; const iM = c | 0, fM = c - iM; let j = 0; while (j < NZc - 2 && zz > ZC[j + 1]) j++; let fz = (zz - ZC[j]) / (ZC[j + 1] - ZC[j]); if (fz < 0) fz = 0; if (fz > 1) fz = 1;
     const C = on ? k.cdOn : k.cd, e = iM * NZc + j, c0 = C[e] + (C[e + 1] - C[e]) * fz, c1 = C[e + NZc] + (C[e + NZc + 1] - C[e + NZc]) * fz, bl = M < .75 ? P.cdSub : M < .85 ? P.cdSub + (P.cdTr - P.cdSub) * (M - .75) * 10 : M < 1.15 ? P.cdTr : M < 1.3 ? P.cdTr + (P.cdSup - P.cdTr) * (M - 1.15) / .15 : P.cdSup, q = .5 * rho * vr * vr, D = q * k.A * (c0 + (c1 - c0) * fM) * bl, iv = vr > .1 ? 1 / vr : 0;
     S[3] = M; S[4] = vr; S[5] = q; S[6] = m; S[7] = F; S[8] = D; S[9] = rho; S[10] = inva; S[11] = g; S[12] = iM; S[13] = fM; S[14] = it; S[15] = ft; S[16] = on ? 1 : 0; S[17] = rx * iv; S[18] = ry * iv; S[19] = vz * iv;
-    let f = (F - D) / m; if (rail) { f -= g * nz; if (f < 0 && !lifted) f = 0; S[0] = f * nx; S[1] = f * ny; S[2] = f * nz; S[20] = 0; return; }
-    const N = q * k.A * (k.n0[iM] + (k.n0[iM + 1] - k.n0[iM]) * fM) / m; S[20] = N; S[0] = f * nx + N * (nx - S[17]); S[1] = f * ny + N * (ny - S[18]); S[2] = f * nz + N * (nz - S[19]) - g;
+    let f = (F - D) / m; if (rail) { f -= g * nz; if (f < 0 && !lifted) f = 0; S[0] = f * nx; S[1] = f * ny; S[2] = f * nz; S[20] = S[21] = 0; return; }
+    const ex = nx - S[17], ey = ny - S[18], ez = nz - S[19], sa = Math.sqrt(ex * ex + ey * ey + ez * ez), N = q * k.A * ((k.n0[iM] + (k.n0[iM + 1] - k.n0[iM]) * fM) * (sa > .3 ? .3 + .21 / sa : 1) + k.cx * sa) / m; S[20] = N; S[21] = sa; S[0] = f * nx + N * ex; S[1] = f * ny + N * ey; S[2] = f * nz + N * ez - g;
   }
   private mark(i: number, ip: number, tp: number, nx: number, ny: number, nz: number, Wg: number) { const S = this.S, o = this.out; o[i] = ip; o[i + 1] = tp; o[i + 2] = S[3]; o[i + 3] = S[5]; o[i + 4] = S[7]; o[i + 5] = S[8]; o[i + 6] = Math.min(.35, Math.hypot(nx - S[17], ny - S[18], nz - S[19]) + Wg / Math.max(1, S[4])); }
   /** Vuela una vez. Devuelve this.out (se reutiliza en cada llamada). track recibe [t, z, x, y, v, M, F, D, margen, ω, ζ, giro, q, fase]. */
   fly(P: Pert = P0, track?: (r: number[]) => void): Float64Array {
     const o = this.out, S = this.S, L = this.V.d.launch, D2R = Math.PI / 180, aR = this.a[0], aP = this.a[2], aT = this.a[4], z0 = L.alt, th = (L.angle + P.angle) * D2R, hd = (L.heading + P.heading) * D2R, W = this.wind(P), { wx, wy, fx, fy } = this;
-    const sk = this.skins, Tw = this.Ts, sT = [0, 0, 0]; Tw.fill(aT[Math.min(NZ, z0 / DZ) | 0]); let nx = Math.sin(th) * Math.sin(hd), ny = Math.sin(th) * Math.cos(hd), nz = Math.cos(th), rx = 0, ry = 0, rz = 0; o.fill(0); let minMg = 1e9, maxMg = -1e9, mgM = 0, fl = 1e9, dmin = 1e9, dmax = -1e9, sep = 9, qmax = 0, vmax = 0, mmax = 0, amax = 0, Tst = 0, loss = 0, mgQ = 0, t = 0, tp = 0, ip = 0, k = this.tabs[0], Tamb = 288, Mh = 0, x = 0, y = 0, z = 0, vx = 0, vy = 0, vz = 0, s = 0, rail = true, lifted = false, m1seen = false, ja = 0; const Wg = this.V.d.launch.gust ?? 8;
+    const sk = this.skins, Tw = this.Ts, sT = [0, 0, 0]; Tw.fill(aT[Math.min(NZ, z0 / DZ) | 0]); let nx = Math.sin(th) * Math.sin(hd), ny = Math.sin(th) * Math.cos(hd), nz = Math.cos(th), rx = 0, ry = 0, rz = 0; o.fill(0); let minMg = 1e9, maxMg = -1e9, mgM = 0, fl = 1e9, dmin = 1e9, dmax = -1e9, sep = 9, qmax = 0, vmax = 0, mmax = 0, amax = 0, Tst = 0, loss = 0, mgQ = 0, t = 0, tp = 0, ip = 0, k = this.tabs[0], Tamb = 288, Mh = 0, x = 0, y = 0, z = 0, vx = 0, vy = 0, vz = 0, s = 0, rail = true, lifted = false, m1seen = false, ja = 0, hp = 0, qx = 0, qy = 0, qz = 0; const Wg = this.V.d.launch.gust ?? 8;
     const m0 = k.m[0] * P.mass; let tw = 0; for (let i = 0; i <= 6; i++) { const u = Math.min(NT, i * .06 / Math.max(k.T, 1e-9) * NT) | 0; tw = Math.max(tw, k.F[u * NP + NP - 1]); } o[6] = tw * P.thrust / m0 / 9.80665;
     for (let guard = 0; guard < 20000; guard++) {
       this.rhs(k, P, rail, lifted, tp, z, vx, vy, vz, nx, ny, nz, z0); const ax = S[0], ay = S[1], az = S[2], M = S[3], vr = S[4], q = S[5], m = S[6], iM = S[12] | 0, fM = S[13], it = S[14] | 0, ft = S[15], on = S[16] > 0, v = Math.sqrt(vx * vx + vy * vy + vz * vz); let wn2 = 0, dmp = 0;
       if (vr > 4) {
         const n0 = k.n0[iM] + (k.n0[iM + 1] - k.n0[iM]) * fM, n1 = k.n1[iM] + (k.n1[iM + 1] - k.n1[iM]) * fM, n2 = k.n2[iM] + (k.n2[iM + 1] - k.n2[iM]) * fM, cg = k.cg[it] + (k.cg[it + 1] - k.cg[it]) * ft, I = (k.I[it] + (k.I[it + 1] - k.I[it]) * ft) * P.mass, mg = (n1 / (n0 || 1e-9) + P.cp * k.len - cg) / k.dref; let wn = 0, ze = 0;
         if (q > 60) { if (mg < minMg) { minMg = mg; mgM = M; } if (mg > maxMg) maxMg = mg; }
-        const arm = k.len - cg; wn2 = q * k.A * n0 * mg * k.dref / I; dmp = (.5 * S[9] * vr * k.A * Math.max(0, n2 - 2 * cg * n1 + cg * cg * n0) + (on ? k.mdotT * arm * arm : 0)) / I;
+        const arm = k.len - cg; const sa = S[21]; wn2 = q * k.A * (n0 * mg * k.dref * (sa > .3 ? .3 + .21 / sa : 1) + k.cx * sa * (k.xplan - cg)) / I; dmp = (.5 * S[9] * vr * k.A * Math.max(0, n2 - 2 * cg * n1 + cg * cg * n0) + (on ? k.mdotT * arm * arm : 0)) / I;
         if (wn2 > 0) { wn = Math.sqrt(wn2); ze = (dmp + q * k.A * n0 / (m * vr)) / (2 * wn); if (!rail && q > 200 && z < 3000) { if (ze < dmin) dmin = ze; if (ze > dmax) dmax = ze; } if (k.cant > 0 && !rail && q > 500) { const r = Math.abs(k.cant * vr / k.finR / wn - 1); if (r < sep) sep = r; } }
         if (q > qmax) { qmax = q; mgQ = mg; } if (M > mmax) mmax = M; if (!m1seen && M >= 1) { m1seen = true; o[12] = mg; } const hh = Math.min(NZ, (z0 + z) / DZ | 0); if (vr > 30) { const f = k.flut / Math.sqrt(aP[hh] * P.rho) / S[10] / vr; if (f < fl) fl = f; } const Ts = aT[hh] * (1 + .17 * M * M); if (Ts > Tst) Tst = Ts; Tamb = aT[hh]; Mh = M;
         if (track) track([t, z, x, y, v, M, S[7], S[8], mg, wn, ze, k.cant * vr / (k.finR || 1), q, ip]);
@@ -97,12 +98,14 @@ export class Kernel {
       const tb = k.ign + k.T; let h = tp < tb + .05 ? .05 : v > 60 ? .2 : .1; if (rail) h = v > 10 ? .02 : .04; if (tp + h > k.dur) h = Math.max(1e-4, k.dur - tp); if (tp < tb && tp + h > tb) h = tb - tp + 1e-6; if (tp < k.ign && tp + h > k.ign) h = k.ign - tp + 1e-6;
       // Calentamiento de la piel: placa plana turbulenta con temperatura de referencia de Eckert
       if (Mh > .8) { const Taw = Tamb * (1 + .178 * Mh * Mh), Tr = Tamb * (1 + .1 * Mh * Mh), c0 = .0296 * 1.25 * S[9] * vr * 1005 * Math.sqrt(Math.sqrt(Tamb / Tr)) * Math.sqrt(Tamb / Tr); for (let i = 0; i < sk.length; i++) { const w = sk[i]; if (ip > w[3]) continue; const Re = S[9] * vr * w[2] / 1.6e-5, H = c0 * Re ** -.2; Tw[i] = Taw + (Tw[i] - Taw) * Math.exp(-H * h / w[1]); if (Tw[i] > sT[i]) sT[i] = Tw[i]; } }
-      // Cabeceo: solución exacta del oscilador amortiguado en el paso, con el viento relativo congelado
-      let mx_ = nx, my_ = ny, mz_ = nz;
+      // Cabeceo: solución exacta del oscilador amortiguado en el paso, con el viento relativo extrapolado a la mitad (segundo orden)
+      let mx_ = nx, my_ = ny, mz_ = nz, med = false;
       if (!rail && vr > 4) {
-        const ex = nx - S[17], ey = ny - S[18], ez = nz - S[19]; let ax1 = nx, ay1 = ny, az1 = nz; if (ex * ex + ey * ey + ez * ez > 1e-9 || rx * rx + ry * ry + rz * rz > 1e-9) { const a = dmp / 2, d2 = wn2 - a * a; let c0 = 1, c1 = h, d0 = 0, d1 = 1; if (d2 > 1e-6) { const w = Math.sqrt(d2), E = Math.exp(-a * h), C = Math.cos(w * h) * E, Z = Math.sin(w * h) * E / w; c0 = C + a * Z; c1 = Z; d0 = -wn2 * Z; d1 = C - a * Z; } else { const w = Math.sqrt(Math.max(1e-9, -d2)), wh = Math.min(3, w * h), E = Math.exp(-a * h), C = Math.cosh(wh) * E, Z = Math.sinh(wh) * E / w; c0 = C + a * Z; c1 = Z; d0 = -wn2 * Z; d1 = C - a * Z; }
-          ax1 = S[17] + c0 * ex + c1 * rx; ay1 = S[18] + c0 * ey + c1 * ry; az1 = S[19] + c0 * ez + c1 * rz; const b = rx, c = ry, e = rz; rx = d0 * ex + d1 * b; ry = d0 * ey + d1 * c; rz = d0 * ez + d1 * e; const n = 1 / Math.sqrt(ax1 * ax1 + ay1 * ay1 + az1 * az1); ax1 *= n; ay1 *= n; az1 *= n; }
-        mx_ = (nx + ax1) / 2; my_ = (ny + ay1) / 2; mz_ = (nz + az1) / 2; nx = ax1; ny = ay1; nz = az1;
+        const u = hp > 0 ? h / 2 / hp : 0, gx = S[17] + (S[17] - qx) * u, gy = S[18] + (S[18] - qy) * u, gz = S[19] + (S[19] - qz) * u, ex = nx - gx, ey = ny - gy, ez = nz - gz; hp = h; qx = S[17]; qy = S[18]; qz = S[19]; let ax1 = nx, ay1 = ny, az1 = nz; if (ex * ex + ey * ey + ez * ez > 1e-9 || rx * rx + ry * ry + rz * rz > 1e-9) { const a = dmp / 2, d2 = wn2 - a * a; let c0 = 1, c1 = h, d0 = 0, d1 = 1; if (d2 > 1e-6) { const w = Math.sqrt(d2), E = Math.exp(-a * h), C = Math.cos(w * h) * E, Z = Math.sin(w * h) * E / w; c0 = C + a * Z; c1 = Z; d0 = -wn2 * Z; d1 = C - a * Z; } else { const w = Math.sqrt(Math.max(1e-9, -d2)), wh = Math.min(3, w * h), E = Math.exp(-a * h), C = Math.cosh(wh) * E, Z = Math.sinh(wh) * E / w; c0 = C + a * Z; c1 = Z; d0 = -wn2 * Z; d1 = C - a * Z; }
+          ax1 = gx + c0 * ex + c1 * rx; ay1 = gy + c0 * ey + c1 * ry; az1 = gz + c0 * ez + c1 * rz; const b = rx, c = ry, e = rz; rx = d0 * ex + d1 * b; ry = d0 * ey + d1 * c; rz = d0 * ez + d1 * e; if (wn2 * h * h > .02) { // media exacta de la actitud en el paso: de x″ + d·x′ + ω²·x = 0, ∫x = −(Δx′ + d·Δx)/ω²
+            const w = -1 / (wn2 * h); mx_ = gx + w * (rx - b + dmp * (ax1 - gx - ex)); my_ = gy + w * (ry - c + dmp * (ay1 - gy - ey)); mz_ = gz + w * (rz - e + dmp * (az1 - gz - ez)); const n = 1 / Math.sqrt(mx_ * mx_ + my_ * my_ + mz_ * mz_); mx_ *= n; my_ *= n; mz_ *= n; med = true; }
+          const n = 1 / Math.sqrt(ax1 * ax1 + ay1 * ay1 + az1 * az1); ax1 *= n; ay1 *= n; az1 *= n; }
+        if (!med) { mx_ = (nx + ax1) / 2; my_ = (ny + ay1) / 2; mz_ = (nz + az1) / 2; } nx = ax1; ny = ay1; nz = az1;
       }
       const px = vx + ax * h / 2, py = vy + ay * h / 2, pz = vz + az * h / 2; this.rhs(k, P, rail, lifted, tp + h / 2, z + vz * h / 2, px, py, pz, mx_, my_, mz_, z0); loss += S[8] / S[6] * h; const s0 = s, z1 = z, vz1 = vz;
       x += px * h; y += py * h; z += pz * h; s += Math.sqrt(px * px + py * py + pz * pz) * h; vx += S[0] * h; vy += S[1] * h; vz += S[2] * h; t += h; tp += h; if (vz > .1) lifted = true;
@@ -117,7 +120,10 @@ export class Kernel {
     if (P.fail && zA > 0) { // caída balística: masa puntual con el eje alineado con el viento relativo
       vz = 0; z = zA; for (let g = 0; g < 20000 && z > 0; g++) { const h = .1, lo = z < DZ, wi = lo ? Math.min(100, Math.max(0, z / 2)) | 0 : Math.min(NZ, z / DZ) | 0, ux = vx - (lo ? fx : wx)[wi], uy = vy - (lo ? fy : wy)[wi], n = 1 / Math.max(1e-6, Math.sqrt(ux * ux + uy * uy + vz * vz)); this.rhs(k, P, false, true, k.ign + k.T + 1, z, vx, vy, vz, ux * n, uy * n, vz * n, z0); const f = -vz * h > z && vz < 0 ? z / -vz : h; vx += S[0] * f; vy += S[1] * f; vz += S[2] * f; x += vx * f; y += vy * f; z += vz * f; t += f; if (f < h) break; } o[24] = Math.sqrt(vx * vx + vy * vy + vz * vz); o[23] = Math.sqrt(x * x + y * y); o[49] = x; o[50] = y; o[25] = t; return o; }
     // Descenso a velocidad límite, por capas
-    const R = this.V.d.rec, w = this.mDry * P.mass * 9.80665; let zd = zA; while (zd > 0) { const main = zd <= R.mainAlt, dz = Math.min(zd, main ? 100 : Math.min(DZ, Math.max(1, zd - R.mainAlt))), zm = zd - dz / 2, ih = Math.min(NZ - 1, (z0 + zm) / DZ | 0), cds = (R.drogueCdS + (main ? R.mainCdS : 0)) * P.cds + this.Adry * .8, vt = Math.sqrt(2 * w / (aR[ih] * P.rho * cds)), dt = dz / vt, lo = zm < DZ, wi = lo ? Math.min(100, zm / 2) | 0 : Math.min(NZ, zm / DZ) | 0; x += (lo ? fx : wx)[wi] * dt; y += (lo ? fy : wy)[wi] * dt; t += dt; zd -= dz; o[24] = vt; }
+    const R = this.V.d.rec, w = this.mDry * P.mass * 9.80665; let zd = zA;
+    // La velocidad horizontal del apogeo tarda unos segundos en igualarse al viento: se integra hasta que el paracaídas manda.
+    { let uz = 0; for (let g = 0; g < 32 && zd > 0; g++) { const h = .25, ih = Math.min(NZ - 1, (z0 + zd) / DZ | 0), main = zd <= R.mainAlt, cds = (R.drogueCdS + (main ? R.mainCdS : 0)) * Math.min(1, g * h + .125) * P.cds + this.Adry * TUMBLE, lo = zd < DZ, wi = lo ? Math.min(100, zd / 2) | 0 : Math.min(NZ, zd / DZ) | 0, WX = (lo ? fx : wx)[wi], WY = (lo ? fy : wy)[wi], rx = vx - WX, ry = vy - WY, b = aR[ih] * P.rho * cds / (2 * this.mDry * P.mass), den = 1 + b * Math.sqrt(rx * rx + ry * ry + uz * uz) * h; vx = WX + rx / den; vy = WY + ry / den; uz = (uz - 9.80665 * h) / den; x += vx * h; y += vy * h; zd += uz * h; t += h; o[24] = -uz; } if (zd < 0) zd = 0; }
+    while (zd > 0) { const main = zd <= R.mainAlt, dz = Math.min(zd, main ? 100 : Math.min(DZ, Math.max(1, zd - R.mainAlt))), zm = zd - dz / 2, ih = Math.min(NZ - 1, (z0 + zm) / DZ | 0), cds = (R.drogueCdS + (main ? R.mainCdS : 0)) * P.cds + this.Adry * TUMBLE, vt = Math.sqrt(2 * w / (aR[ih] * P.rho * cds)), dt = dz / vt, lo = zm < DZ, wi = lo ? Math.min(100, zm / 2) | 0 : Math.min(NZ, zm / DZ) | 0; x += (lo ? fx : wx)[wi] * dt; y += (lo ? fy : wy)[wi] * dt; t += dt; zd -= dz; o[24] = vt; }
     o[23] = Math.sqrt(x * x + y * y); o[49] = x; o[50] = y; o[25] = t; return o;
   }
   flight(P?: Pert): Flight { const r = this.fly(P); return Object.fromEntries(OUT.map((k, i) => [k, r[i]])) as Flight; }

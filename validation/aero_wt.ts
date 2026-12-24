@@ -3,7 +3,7 @@ import { Aero, type Geometry, type FinSet } from '../src/core/aero.ts';
 import type { Fins } from '../src/core/types.ts';
 import { readFileSync } from 'node:fs';
 const I = .0254;
-const body = (L: number, noseL: number, d: number, r: (x: number) => number, brk: number[], fins: [Partial<Fins>, number, number][], rough = 1e-6): Geometry => ({ len: L * I, dref: d * I, noseLen: noseL * I, noseShape: 'ogiva', r: x => Math.max(0, r(Math.min(x / I, L))) * I, brk: brk.map(b => b * I), rough,
+export const body = (L: number, noseL: number, d: number, r: (x: number) => number, brk: number[], fins: [Partial<Fins>, number, number][], rough = 1e-6): Geometry => ({ len: L * I, dref: d * I, noseLen: noseL * I, noseShape: 'ogiva', r: x => Math.max(0, r(Math.min(x / I, L))) * I, brk: brk.map(b => b * I), rough,
   fins: fins.map(([f, x, rb]): FinSet => { const m = (v?: number) => (v ?? 0) * I; return { f: { n: f.n!, root: m(f.root), tip: m(f.tip), span: m(f.span), sweep: m(f.sweep), thick: m(f.thick), gap: 0, section: f.section!, bevel: f.bevel ?? .5, mat: 'aluminio', cant: 0 }, x: x * I, r: rb * I, after: Math.max(0, L - x - f.root!) * I }; }) });
 const k = .726, R = 1.125, Ln = 9.375, rho = (R * R + Ln * Ln) / (2 * R) / k, al = Math.atan(R / Ln), hh = Math.hypot(R, Ln) / 2, dd = Math.sqrt(rho * rho - hh * hh), cx = Ln / 2 + dd * Math.sin(al), cy = R / 2 - dd * Math.cos(al);
 const rA = (x: number) => x < Ln ? cy + Math.sqrt(Math.max(0, rho * rho - (x - cx) ** 2)) : x < 39.42 ? R : R - .39375 * Math.min(1, (x - 39.42) / 1.47);

@@ -5,14 +5,17 @@
 ![Simulación de un cohete de dos etapas](web/portada.png)
 
 Diseño, simulación y optimización de cohetes sonda en el navegador. Núcleo propio en TypeScript, sin dependencias en ejecución.
-Versión 0.5, para diseño conceptual: no sustituye una revisión de seguridad ni ensayos.
+Versión 0.6, para diseño conceptual: no sustituye una revisión de seguridad ni ensayos.
 
 ```bash
 npm install
-npm test           # 24 pruebas (unos 2 min)
+npm test           # 29 pruebas (alrededor de 1 min)
 npm run build      # deja la web en dist/ (sírvela con cualquier servidor estático)
 node validation/aero_wt.ts      # túnel de viento; -v para el detalle
-node validation/flights.ts       # 13 vuelos reales con altímetro
+node validation/free_flight.ts  # 38 modelos de la NASA en vuelo libre
+node validation/flights.ts      # 13 vuelos reales con altímetro
+node validation/caidas.ts       # bajada de 11 vuelos, con altímetro y GPS
+node validation/n2o_iny.ts      # inyector de N2O
 node validation/bench_opt.ts    # comparación de optimizadores (unos 4 min)
 node tools/examples.ts          # rehace los ejemplos de la pantalla de inicio
 node tools/make_motors.mjs      # rehace el catálogo de motores
@@ -28,12 +31,12 @@ npm run deploy                  # publica dist/ en la rama gh-pages
 | `src/core/kernel.ts` | Vuelo rápido para optimizar y Monte Carlo: 3D con viento y cabeceo integrado de forma exacta |
 | `src/core/flight.ts` | 6 grados de libertad: raíl, viento, ráfaga, giro, etapas, TVC, paracaídas |
 | `src/core/grain.ts` | Balística interna: 8 tipos de grano, Vieille por tramos, erosión, carcasa |
-| `src/core/liquid.ts` | Bipropelente: tablas NASA CEA, inyector, N2O autopresurizado, depósitos y botella |
+| `src/core/liquid.ts` | Bipropelente: tablas NASA CEA, inyector (bifásico para el N2O), autopresurización, depósitos y botella |
 | `src/core/nozzle.ts`, `nozzlestudy.ts` | Contornos cono y Rao, desprendimiento, Bartz, erosión; análisis a lo largo de la trayectoria |
 | `src/core/tvc.ts` | TVC por maniobra: LQR con actuador o PD, márgenes, deflexión mínima, mapa de actuadores |
 | `src/core/loads.ts` | Cargas: viga libre-libre con ráfaga y TVC, resistencia y abolladura (NASA SP-8007), raíz de aletas, uniones y paracaídas |
 | `src/core/joints.ts` | Uniones: acoples, tornillos, pasadores, pegado de aletas, bancada y anclaje del paracaídas |
-| `src/core/modes.ts` | Primera flexión del fuselaje y estabilidad del lazo del TVC con ella |
+| `src/core/modes.ts` | Flexión del fuselaje y chapoteo de los depósitos, y estabilidad del lazo del TVC con ellos |
 | `src/core/wind.ts`, `window.ts` | Viento por alturas (Open-Meteo, sondeo propio) y qué horas valen para lanzar |
 | `src/core/validate.ts` | Vuelos reales, lectura de altímetros y ajuste del Cd con un vuelo propio |
 | `src/core/ork.ts` | Lectura y escritura de `.ork` de OpenRocket, y curvas `.eng` y `.rse` |
@@ -61,41 +64,69 @@ Trece cohetes de equipos universitarios, de 459 m a 9,3 km y hasta Mach 1,4, con
 |---|---|---|---|---|---|
 | RocketPy | la curva de cada equipo | −0,8 % | 4,5 % | 5,3 % | 9,0 % |
 | Este programa | la misma curva | −0,8 % | 4,5 % | 5,3 % | 8,9 % |
-| Este programa | calculada solo con la geometría | +1,9 % | 5,1 % | 5,9 % | 10,6 % |
+| Este programa | calculada con la geometría | +0,3 % | 4,8 % | 5,8 % | 9,3 % |
 
 - Con la misma curva de resistencia, los dos simuladores se separan un 0,1 % de media y un 0,3 % como mucho.
-- Los equipos no publican grosor ni canto de las aletas ni acabado. Se suponen 4 mm, canto redondeado y 30 µm, iguales para todos y sin ajustar. Con otros valores razonables el error medio va del 5 al 8 %.
+- Los equipos no publican grosor ni canto de las aletas ni acabado. Se suponen 4 mm, canto redondeado y 30 µm, iguales para todos.
+- Un cohete real lleva guías, tornillos, juntas y antenas que no están en la geometría. Se añade un 13 % a la resistencia del cohete limpio sin la base, ajustado con estos mismos 13 vuelos; sin él, el apogeo sale un 4 % alto de media. Ajustándolo sin ver cada vuelo, el error medio es del 5,3 % y el peor del 9,7 %. Se cambia en Fuselaje.
 - Los 13 apogeos medidos caen dentro de la banda del 95 % que da Monte Carlo con las dispersiones por defecto. Con 13 vuelos es compatible con una banda bien puesta, no una demostración.
 - El margen estático sale entre 0,2 y 1,5 calibres mayor que el de RocketPy, porque aquí se cuenta la sustentación que las aletas inducen en el cuerpo. No lo compares con una regla pensada para Barrowman sin tenerlo en cuenta.
 - Cuatro casos traen solo el apogeo o una curva de altura inservible (Valetudo, Juno III, Defiance) o vuelan con atmósfera estándar (Valkyrie). Fuera quedan Camões (aerofrenos), Hedy (faltan archivos) y Halcyon (su cuaderno no terminó a tiempo).
 
-### Túnel de viento y otras referencias
+### Bajada
 
-Error cuadrático medio contra túnel de viento o vuelo (CP en % de la longitud):
+Once vuelos con altímetro durante la caída, tres de ellos con paracaídas y GPS (`validation/caidas.json`, extraído con `extraer_caidas.py`):
+
+- La ley de caída se cumple: en cada vuelo, el CdS que sale de la velocidad medida es casi constante con la altura.
+- El CdS publicado suele ser optimista. En 7 de 9 vuelos el real fue entre 0,69 y 0,96 veces el publicado. En Camões y Halcyon sale 1,65 y 2,36: ahí el CdS o la masa publicados no cuadran.
+- Deriva contra GPS, con el viento de reanálisis del día: rumbo a 4–24° del real y distancia final a un 5–6 % de la altura del apogeo en dos vuelos y a un 31 % en Halcyon, que tardó diez minutos en bajar.
+- Dos cohetes que cayeron sin paracaídas abierto bajaron a 75 y 92 m/s: equivale a un Cd de 3,4 sobre el área frontal, que se usa como resistencia del cuerpo.
+
+### Resistencia
+
+Error cuadrático medio (sesgo) de Cd contra 38 modelos en vuelo libre de la NACA y la NASA (RM L9I30, RM L53I01 y TR R-100), con el modelo anterior y el actual:
+
+| Mach | Versión 0.5 | Versión 0.6 |
+|---|---|---|
+| hasta 0,9 | 22,7 % (+16) | 9,1 % (+1) |
+| 0,9 a 1,1 | 20,8 % (+14) | 9,7 % (−1) |
+| 1,1 a 1,7 | 18,5 % (+13) | 5,4 % (+2) |
+
+- La columna 0.5 se midió con 37 modelos, sin la ojiva semiesférica.
+- Los coeficientes (`TR` en `aero.ts`) se ajustaron con estos datos y con los de túnel. Ajustándolos sin ver una de las cuatro fuentes, el error transónico en ella va del 7 al 12 % (`validation/fit_transonic.ts`).
+- Lo que más cambió fue la base: detrás de un cilindro se usaba 0,20 a Mach 0,8 y lo medido es 0,125.
+
+Error contra túnel de viento o vuelo (CP en % de la longitud):
 
 | Referencia | Subsónico | Transónico (0,8–1,2) | Supersónico |
 |---|---|---|---|
 | CP, Arcas (TN D-4013/4014) | 4,3 | 5,8 | 1,2 |
-| CP, Blue Scout | 1,6 | 1,2 | – |
+| CP, Blue Scout | 1,6 | 1,3 | – |
 | CP, RM-10 | – | – | 3,9 |
 | CP, TN D-3182 | – | – | 1,6 |
-| CNα, Blue Scout | 3,6 % | 6,8 % | – |
+| CNα, Blue Scout | 3,6 % | 7,0 % | – |
 | CNα, TN D-3182 | – | – | 2,5 % |
-| Cd, Arcas | 6,1 % | 21,7 % | 2,7 % |
-| Cd, Arcas sin aletas | 1,6 % | 13,7 % | 14,0 % |
-| Cd, RM A53D02 (hasta Mach 10) | 6,1 % | 11,7 % | 16,4 % |
-| Cd, TN D-3182 | – | – | 13,7 % |
-| Cd, Blue Scout | 5,0 % | 16,9 % | – |
-| Cd, RM-10 (vuelo) | – | 10,1 % | 5,5 % |
-| Cd, L8A05 (vuelo) | 12,9 % | 22,3 % | – |
+| Cd, Arcas | 12,3 % | 28,6 % | 8,5 % |
+| Cd, Arcas sin aletas | 6,3 % | 17,2 % | 9,8 % |
+| Cd, RM A53D02 (hasta Mach 10) | 14,8 % | 10,4 % | 12,1 % |
+| Cd, TN D-3182 | – | – | 2,5 % |
+| Cd, Blue Scout | 14,4 % | 12,3 % | – |
+| Cd, RM-10 (vuelo) | – | 9,0 % | 4,5 % |
+| Cd, L8A05 (vuelo) | 13,5 % | 13,9 % | – |
 
-- Los coeficientes transónicos (`TR` en `aero.ts`) se ajustaron con estos mismos modelos. Dejando uno fuera cada vez, el error transónico va del 14 al 48 %: con una forma muy distinta de estas puede ser peor que la tabla.
-- Vuelo de 6 GDL contra RocketPy con la misma curva de Cd: apogeo a menos del 0,5 % en tres casos hasta Mach 4,3. La velocidad al salir del raíl sale hasta un 10 % mayor porque RocketPy descuenta la posición de los botones.
-- Núcleo rápido contra 6 GDL: apogeo y Mach a menos del 1 % con viento de 8 m/s, sólidos y dos etapas.
+- El Arcas empeora respecto a la 0.5 y se queda corto: su modelo lleva herrajes en la raíz de las aletas, sobre una cola de 15°, que aquí no están en la geometría. No se ha ajustado nada para taparlo.
+- Con colas cortas y muy cerradas, o terminadas en punta, el error llega al 50 %.
+
+### Motores, control y lo demás
+
+- Vuelo de 6 GDL contra RocketPy con la misma curva de Cd: apogeo a menos del 0,5 % en tres casos hasta Mach 4,3. La velocidad al salir del raíl sale un 5 % mayor porque RocketPy descuenta la posición de los botones.
+- Núcleo rápido contra 6 GDL en 40 cohetes al azar con 2 a 9 m/s de viento: Mach a menos del 0,3 %, apogeo a menos del 3 % y deriva a menos del 9 % (en la 0.5, 2, 5 y 34 %).
 - Isp contra CEA: menos del 2,5 %. N2O saturado contra CoolProp: menos del 0,5 % en presión y densidad de líquido.
+- Inyector de N2O: flujo crítico a menos del 0,3 % de CoolProp. Con el modelo de Dyer y Solomon, el coeficiente de descarga que piden los ensayos publicados de Stanford (NTRS 20190001326) y Varsovia (Aerospace 2021, 8, 317) queda entre 0,66 y 0,72; con flujo líquido haría falta de 0,49 a 0,69.
 - Grano BATES del cohete sonda de la UPC (2026): 193,6 kg frente a 193,9; presión máxima 2,74 MPa en ambos; empuje máximo 35,3 frente a 35,1 kN.
 - Presión máxima contra openMotor (`validation/openmotor_check.py`, con el perímetro calculado por scikit-image): BATES 0 %, finocyl +1 %, excéntrico −4 %. Los demás granos no se han contrastado.
 - Flexión: la frecuencia de una viga libre-libre uniforme sale a menos del 0,1 % de la exacta, y la estabilidad del lazo con flexión coincide con la simulación en el tiempo en todos los casos probados.
+- Chapoteo: péndulo equivalente de Abramson (NASA SP-106). El criterio de estabilidad coincide con integrar en el tiempo en 199 de 200 casos al azar; el que falla está en el límite. No se ha contrastado con ensayos.
 - `.ork`: los archivos exportados se abren en OpenRocket 24.12 con la misma masa en seco. Con motor comercial, el centro de gravedad queda a menos de 1 mm; con motor propio, a menos de 2,5 cm y la masa a menos del 1 %. El apogeo de tres diseños subsónicos difiere entre un 1 y un 5 %. Importando los ejemplos oficiales de una y dos etapas, el apogeo queda a menos del 13 % del que guardó OpenRocket, salvo en los que tienen piezas sin equivalente, que el programa avisa.
 - TVC, uniones, térmica de tobera, erosión, calentamiento de la piel y cargas estructurales: sin contraste con ensayos. La viga cierra en equilibrio y las fórmulas coinciden con el cálculo a mano (pruebas).
 
@@ -105,10 +136,10 @@ El método de OpenRocket (y de Roketo) es local y con un solo arranque. Reimplem
 
 | Problema | Un arranque | Con reinicios | CMA-ES |
 |---|---|---|---|
-| Sólido comercial, máximo apogeo (6 variables) | 5,53 km  | 5,55 km  | **5,57 km** |
-| Líquido, mínima masa para 5 km (12 variables) | 19,83 kg  | 17,41 kg  | **16,29 kg** |
-| Líquido, máximo apogeo (12 variables) | 8,54 km  | 8,77 km  | **13,15 km** |
-| Dos etapas de grano propio, mínima masa para 5 km (22 variables) | 16,55 kg (4/8 válidos) | 16,28 kg (6/8 válidos) | **13,20 kg** |
+| Sólido comercial, máximo apogeo (6 variables) | 5,47 km  | 5,50 km  | 5,50 km |
+| Líquido, mínima masa para 5 km (12 variables) | 18,06 kg  | 16,88 kg  | **15,83 kg** |
+| Líquido, máximo apogeo (12 variables) | 8,27 km  | 8,27 km  | **12,62 km** |
+| Dos etapas de grano propio, mínima masa para 5 km (22 variables) | 18,52 kg (4/8 válidos) | 15,81 kg (5/8 válidos) | **12,25 kg** |
 
 ## Límites conocidos
 
@@ -116,12 +147,13 @@ El método de OpenRocket (y de Roketo) es local y con un solo arranque. Reimplem
 - Mapa: OpenStreetMap puede no tener casas aisladas. Sirve para comparar rumbos, no para autorizar un lanzamiento.
 - Viento: la previsión tiene rejilla de unos 25 km y no ve el relieve ni la brisa local. Mide el viento en la plataforma antes de lanzar.
 - Las ondas de choque y los diamantes del chorro son un esquema a partir de fórmulas sencillas, no CFD.
-- Transónico: sigue siendo lo más flojo. Mejorarlo exige más datos o CFD.
+- Transónico: sigue siendo la zona con más error, un 10 % de media.
+- CP subsónico: en el Arcas sale un 4 % de la longitud más atrás de lo medido, 0,7 calibres de margen de más. Deja holgura.
 - Dos etapas en serie como máximo; sin aceleradores laterales; los racimos de un `.ork` se convierten en un motor equivalente.
 - Combustión erosiva: se avisa por garganta/canal, no se simula.
 - La masa de refrigeración o ablativo no se incluye. Motor, carcasa y depósitos son estimaciones de primer orden.
-- El N2O usa flujo monofásico en el inyector: sobrestima el caudal si hay ebullición.
-- TVC: solo la primera flexión, con la rigidez de los tubos. Sin chapoteo ni ruido de sensores. La trayectoria se vuela con cuerpo rígido.
+- El inyector de N2O supone líquido saturado a la entrada: si la línea ya trae vapor, el caudal real es menor.
+- TVC: solo la primera flexión, con la rigidez de los tubos, y el primer modo de chapoteo en cilindros lisos. Sin ruido ni deriva de sensores. La trayectoria se vuela con cuerpo rígido.
 - El catálogo de piezas de alimentación es una muestra de 10.
 
 ## Origen y licencias
@@ -132,6 +164,7 @@ Escrito desde literatura pública, no portado de OpenRocket, Roketo ni openMotor
 - `src/data/motors.json`: ThrustCurve.org, a través de `thrustcurve-db` (ISC).
 - `src/data/datcom.json` y los datos de túnel: digitalización de `lo-fi-rocket` (MIT, licencia en `validation/data/`).
 - `validation/vuelos/`: ejemplos de RocketPy (MIT), con los datos que cedió cada equipo; el permiso figura en cada archivo.
+- `validation/data/vuelo-libre-nasa.json`: leído de las figuras de informes de la NACA y la NASA de dominio público; cada caso indica el suyo.
 - Viento: Open-Meteo (CC BY 4.0), con el modelo IFS del ECMWF. Se pide desde el navegador.
 - `src/data/cea.json`: calculado con NASA CEA.
 - Mapa y zonas: © colaboradores de OpenStreetMap (ODbL). Foto aérea: PNOA, © Instituto Geográfico Nacional (CC-BY 4.0). Se piden desde el navegador, no se incluyen en el repositorio.

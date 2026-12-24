@@ -1,3 +1,4 @@
+import { MISC } from './types.ts';
 import type { Booster, Design, LiquidProp, Prop, SolidProp } from './types.ts';
 export const liquidDefault = (o: Partial<LiquidProp> = {}): LiquidProp => ({ type: 'liquido', prop: 'N2O/Etanol', thrust: 2500, burn: 7, pc: 30e5, of: 3.5, etaC: .92, etaN: .95, feed: 'autopresion', dpInj: .25, dpLine: .1, tankMat: 'aluminio', fs: 2, ullage: .12, peDesign: .8e5, T0: 293.15, plumbing: 1.5, chamberMat: 'acero', ...o });
 export const base = (o: Partial<Design> = {}): Design => ({
@@ -5,7 +6,7 @@ export const base = (o: Partial<Design> = {}): Design => ({
   fins: { n: 4, root: .26, tip: .1, span: .14, sweep: .16, thick: .005, gap: .01, section: 'biselada', bevel: .2, mat: 'fibra', cant: 0 },
   masses: [{ name: 'Carga útil', mass: 2, x: .3, len: .25 }, { name: 'Aviónica', mass: 1, x: .6, len: .2 }, { name: 'Recuperación', mass: 1.5, x: .82, len: .3 }],
   rec: { drogueCdS: .4, mainCdS: 8, mainAlt: 450 }, prop: liquidDefault(),
-  launch: { alt: 100, rail: 8, angle: 3, heading: 0, wind: 3, windDir: 0, dT: 0 }, rough: 2e-5, tvc: { on: false, max: 5, rate: 60, kp: 3, kd: 1 }, ...o });
+  launch: { alt: 100, rail: 8, angle: 3, heading: 0, wind: 3, windDir: 0, dT: 0 }, rough: 2e-5, misc: MISC, tvc: { on: false, max: 5, rate: 60, kp: 3, kd: 1 }, ...o });
 export const demoSolid: SolidProp = { type: 'solido', id: 'demo', name: 'Demo M', dia: .075, len: .7, massTotal: 5.5, massProp: 3, t: [0, .05, 1, 2, 3, 3.4], F: [0, 2200, 2100, 1900, 1500, 0] };
 
 /** Primera etapa por defecto, del diámetro dado. */

@@ -2,7 +2,7 @@
 import { interp } from './math.ts';
 import { atmosphere } from './atmosphere.ts';
 import { Aero, geometry, noseRadius, type FinSet, type Seg } from './aero.ts';
-import { MATERIALS, type Design, type Fins, type Prop } from './types.ts';
+import { MATERIALS, MISC, type Design, type Fins, type Prop } from './types.ts';
 import { burnGrain, caseWall, type GrainRun } from './grain.ts';
 import { divLen } from './nozzle.ts';
 import { sizeLiquid, burnLiquid, thrustCoef, gammaOf, machExit, type LiquidSized, type BurnHistory } from './liquid.ts';
@@ -88,11 +88,11 @@ export class Vehicle {
     const fu = finset(d.fins, end, R, Lu, 0); for (const m of d.masses) this.items.push({ name: m.name, m: m.mass, x: m.x + m.len / 2, len: m.len, dia: this.Din, kind: 'carga', stage: 0 });
     const up = this.upper = new Motor(d.prop, Lu, end, this.Din, pa, 0, dt); this.items.push(...up.items);
     const cargo = d.masses.reduce((a, m) => Math.max(a, m.x + m.len), d.nose.len * .3); this.fit = up.front - cargo;
-    const upItems = this.items.slice(), aeroU = new Aero(geometry(d.nose.shape, d.nose.len, [...segs, ...tail], fu, d.rough)); this.len = Lu;
+    const upItems = this.items.slice(), aeroU = new Aero(geometry(d.nose.shape, d.nose.len, [...segs, ...tail], fu, d.rough)); aeroU.misc = d.misc ?? MISC; this.len = Lu;
     if (b) {
       const x0 = this.xBooster = end + b.inter, xe = x0 + b.body.len, L = xe + b.tail.len, din = b.body.dia - 2 * b.body.wall; tube('Interetapa', end, b.inter, 2 * R, b.body.dia, b.body.wall, b.body.mat, 1); tube('Fuselaje (1.ª etapa)', x0, b.body.len, b.body.dia, b.body.dia, b.body.wall, b.body.mat, 1); tube('Cola (1.ª etapa)', xe, b.tail.len, b.body.dia, b.tail.dia, b.body.wall, b.body.mat, 1);
       const fb = finset(b.fins, xe, b.body.dia / 2, L, 1), lo = this.lower = new Motor(b.prop, L, xe, din, pa, 1, dt); this.items.push(...lo.items, { name: 'Recuperación y separación (1.ª etapa)', m: b.extra, x: x0 + .08, len: .16, dia: din, kind: 'carga', stage: 1 });
-      this.fitB = lo.front - (x0 + .16); this.len = L; const aeroF = new Aero(geometry(d.nose.shape, d.nose.len, [...segs, { len: b.inter, d0: 2 * R, d1: b.body.dia }, { len: b.body.len, d0: b.body.dia, d1: b.body.dia }, ...(b.tail.len > 0 ? [{ len: b.tail.len, d0: b.body.dia, d1: b.tail.dia }] : [])], [...fu.map(q => ({ ...q, after: L - q.x - q.f.root })), ...fb], d.rough));
+      this.fitB = lo.front - (x0 + .16); this.len = L; const aeroF = new Aero(geometry(d.nose.shape, d.nose.len, [...segs, { len: b.inter, d0: 2 * R, d1: b.body.dia }, { len: b.body.len, d0: b.body.dia, d1: b.body.dia }, ...(b.tail.len > 0 ? [{ len: b.tail.len, d0: b.body.dia, d1: b.tail.dia }] : [])], [...fu.map(q => ({ ...q, after: L - q.x - q.f.root })), ...fb], d.rough)); aeroF.misc = aeroU.misc;
       this.phases.push(new Phase('1.ª etapa', aeroF, lo, [...this.items, ...up.contents(0)], 0, lo.tEnd + b.sepDelay));
       this.phases.push(new Phase('2.ª etapa', aeroU, up, upItems, b.ignDelay, Infinity));
     } else this.phases.push(new Phase('Vuelo', aeroU, up, upItems, 0, Infinity));

@@ -77,7 +77,7 @@ export interface Con { m: string; min?: number; max?: number; on: boolean }
 export interface Bound { id: string; min: number; max: number }
 /** Dispersiones (1σ). Las de Cd y CP son el error medido del modelo contra túnel de viento, no una tolerancia de fabricación. */
 export interface Disp { thrust: number; mass: number; cdSub: number; cdTr: number; cdSup: number; cp: number; wind: number; windDir: number; angle: number; cds: number; rho: number; /** Error local de una previsión o un sondeo, por componente [m/s]. */ wloc?: number }
-export const DISP: Disp = { thrust: .03, mass: .015, cdSub: .07, cdTr: .17, cdSup: .11, cp: .02, wind: 1.5, windDir: 30, angle: .5, cds: .08, rho: .01, wloc: 1 };
+export const DISP: Disp = { thrust: .03, mass: .015, cdSub: .08, cdTr: .12, cdSup: .1, cp: .02, wind: 1.5, windDir: 30, angle: .5, cds: .15, rho: .01, wloc: 1.5 };
 export interface MC { n: number; /** Probabilidad exigida a cada restricción. */ conf: number; disp?: Disp; seed?: number }
 export const CONS: Con[] = [
   { m: 'minMargin', min: 1.5, on: true }, { m: 'maxMargin', max: 7, on: true }, { m: 'dampMin', min: .04, on: true }, { m: 'rollSep', min: .3, on: true }, { m: 'flutter', min: 1.4, on: true }, { m: 'heat', min: 0, on: true }, { m: 'sBody', min: 1.5, on: true }, { m: 'sFin', min: 1.5, on: true }, { m: 'vrail', min: 25, on: true }, { m: 'tw0', min: 5, on: true }, { m: 'amax', max: 40, on: true }, { m: 'slender', max: 28, on: true }, { m: 'pmax', max: 80e5, on: true }, { m: 'J', max: .6, on: true }, { m: 'pe0', min: .4, on: true }, { m: 'tilt', max: 25, on: false }, { m: 'range', max: 3000, on: false }, { m: 'cd11', max: .7, on: false }];

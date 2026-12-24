@@ -1,9 +1,13 @@
-/** Barrido de los coeficientes TR y error dejando un modelo fuera. */
-import {TR} from '../src/core/aero.ts';import {run,errors} from './aero_wt.ts';
-const cd=['Cd Arcas','Cd Arcas sin aletas','Cd A53D02','Cd Blue Scout','Cd RM-10 (vuelo)','Cd L8A05 (vuelo)'];
-const ev=()=>{const O=run();return cd.map(k=>{const r=O[k].filter(p=>p[0]>=.8&&p[0]<2);const e=r.map(p=>100*(p[2]/p[1]-1));return Math.sqrt(e.reduce((a,x)=>a+x*x,0)/e.length)})};
-const G:any[]=[];for(const amp of [.7,1,1.3,1.6,2])for(const exp of [0,.5,1,1.5,2,3])for(const shift of [0,.2])for(const [w0,w1] of [[.84,1.06],[.9,1.06],[.93,1.05]]){Object.assign(TR,{amp,exp,shift,w0,w1});G.push([ev(),amp,exp,shift,w0])}
-const m=(e:number[],skip=-1)=>{const f=e.filter((_,i)=>i!==skip);return Math.sqrt(f.reduce((a,x)=>a+x*x,0)/f.length)};
-G.sort((a,b)=>m(a[0])-m(b[0]));for(const g of G.slice(0,6))console.log(m(g[0]).toFixed(1),g.slice(1),g[0].map((x:number)=>x.toFixed(0)).join(' '));
-console.log('dejando uno fuera:',cd.map((k,i)=>{const b=G.reduce((a,g)=>m(g[0],i)<m(a[0],i)?g:a);return k+' '+b[0][i].toFixed(0)+'%'}).join(', '));
-Object.assign(TR,{amp:G[0][1],exp:G[0][2],shift:G[0][3],w0:G[0][4],w1:G[0][4]===.93?1.05:1.06});for(const kb of [1,.7,.5,.3,0]){TR.kb=kb;const O=run();console.log('kb',kb,['CP Arcas','CP Blue Scout','CNa Blue Scout'].map(k=>k+' '+errors(O[k],!k.startsWith('CP')).slice(0,2).map(e=>e?.rms.toFixed(1)).join('/')).join('  '))}
+/** Barrido de los coeficientes TR de aero.ts y error al predecir una fuente ajustando solo con las demás. Uso: node validation/fit_transonic.ts */
+import { TR } from '../src/core/aero.ts';
+import { run, type Row } from './aero_wt.ts';
+import { vueloLibre, CASOS } from './free_flight.ts';
+const TUNEL = ['Cd Arcas sin aletas', 'Cd A53D02', 'Cd Blue Scout', 'Cd RM-10 (vuelo)', 'Cd L8A05 (vuelo)'], F = ['L9I30', 'L53I01', 'R-100', 'los 5 modelos anteriores'];
+const e2 = (r: Row[]) => { const q = r.filter(p => p[0] >= .8 && p[0] < 1.75); return [q.reduce((a, p) => a + (100 * (p[2] / p[1] - 1)) ** 2, 0), q.length]; };
+/** Suma de cuadrados y número de puntos de cada fuente. */
+const ev = () => { const S = F.map(() => [0, 0]), add = (i: number, r: Row[]) => { const [a, n] = e2(r); S[i][0] += a; S[i][1] += n; }; for (const [k, r] of Object.entries(vueloLibre())) add(F.indexOf((CASOS[k] as unknown as { fuente: string }).fuente), r); const O = run(); for (const k of TUNEL) add(3, O[k]); return S; };
+const rms = (S: number[][], no = -1) => { let a = 0, n = 0; S.forEach((s, i) => { if (i !== no) { a += s[0]; n += s[1]; } }); return Math.sqrt(a / n); };
+const G: { S: number[][]; p: Record<string, number> }[] = [];
+for (const amp of [.6, .8, 1]) for (const tl of [.55, .6, .65, .7, .75]) for (const ns of [.25, .3, .35, .4]) for (const ts of [.35, .5, .65]) { const p = { amp, tl, ns, ts }; Object.assign(TR, p); G.push({ S: ev(), p }); }
+G.sort((a, b) => rms(a.S) - rms(b.S)); for (const g of G.slice(0, 6)) console.log(rms(g.S).toFixed(1) + ' %', JSON.stringify(g.p), g.S.map(s => Math.sqrt(s[0] / s[1]).toFixed(1)).join(' '));
+F.forEach((f, i) => { const b = G.reduce((a, g) => rms(g.S, i) < rms(a.S, i) ? g : a); console.log(`sin ver ${f}:`.padEnd(38), Math.sqrt(b.S[i][0] / b.S[i][1]).toFixed(1) + ' %', JSON.stringify(b.p)); });

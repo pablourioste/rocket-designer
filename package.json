@@ -1,6 +1,6 @@
 {
   "name": "rocket-designer",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "description": "Diseño, simulación y optimización de cohetes sonda: supersónico, propulsión líquida y TVC",
