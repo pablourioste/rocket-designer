@@ -1,5 +1,5 @@
 """Contraste con openMotor (GPL-3, no incluido). Uso: python3 openmotor_check.py RUTA_A_OPENMOTOR
-Referencia de Tobera para los mismos granos (n = 0,35; a = 3,87 mm/s): ver README."""
+Referencia de Rocket Designer para los mismos granos (n = 0,35; a = 3,87 mm/s): ver README."""
 import sys; sys.path.insert(0,sys.argv[1])
 import motorlib.motor as mm, numpy as np
 from motorlib.propellant import Propellant

@@ -1,6 +1,6 @@
-# Tobera
+# Rocket Designer
 
-**[Abrir la aplicación](https://pablourioste.github.io/tobera/)**
+**[Abrir la aplicación](https://pablourioste.github.io/rocket-designer/)**
 
 ![Simulación de un cohete de dos etapas](web/portada.png)
 

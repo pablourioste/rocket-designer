@@ -1,6 +1,6 @@
 AVISOS DE TERCEROS
 
-Tobera incluye o deriva datos de estos proyectos. Sus licencias se aplican solo a esas partes.
+Rocket Designer incluye o deriva datos de estos proyectos. Sus licencias se aplican solo a esas partes.
 
 1. Datos aerodinámicos (src/data/datcom.json, validation/data/held-out-v1.json y wind-tunnel-validation.json)
 Proyecto lo-fi-rocket, a partir de informes públicos de la NASA y la NACA.

@@ -16,5 +16,5 @@ for c in json.load(open('validation/data/rocketpy_cases.json')):
     F=Flight(rocket=r,environment=env,rail_length=d['launch']['rail'],inclination=90-d['launch']['angle'],heading=0,terminate_on_apogee=True)
     o=dict(name=c['name'],apogeo=float(F.apogee),vmax=float(F.max_speed),mach=float(F.max_mach_number),tapo=float(F.apogee_time),vrail=float(F.out_of_rail_velocity),deriva=float(math.hypot(F.apogee_x,F.apogee_y)))
     s=c['mine']; o['mio']=dict(apogeo=s['apogee'],vmax=s['vmax'],mach=s['mmax'],tapo=s['tApo'],vrail=s['vrail'])
-    out.append(o); print(o['name']); [print(f"   {k:7s} RocketPy {o[k]:9.2f}  Tobera {v:9.2f}  {100*(v/o[k]-1):+.2f}%") for k,v in o['mio'].items()]
+    out.append(o); print(o['name']); [print(f"   {k:7s} RocketPy {o[k]:9.2f}  Propio {v:9.2f}  {100*(v/o[k]-1):+.2f}%") for k,v in o['mio'].items()]
 json.dump(out,open('validation/data/rocketpy_result.json','w'),indent=1)

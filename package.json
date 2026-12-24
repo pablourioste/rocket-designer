@@ -1,5 +1,5 @@
 {
-  "name": "tobera",
+  "name": "rocket-designer",
   "version": "0.3.0",
   "private": true,
   "type": "module",
@@ -19,5 +19,5 @@
   },
   "author": "Pablo Urioste",
   "license": "SEE LICENSE IN LICENSE",
-  "homepage": "https://pablourioste.github.io/tobera/"
+  "homepage": "https://pablourioste.github.io/rocket-designer/"
 }
