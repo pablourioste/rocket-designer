@@ -13,6 +13,7 @@ import { metric } from './metrics.ts';
 import { GRAINS, PROPELLANTS } from './grain.ts';
 import { MATERIALS, type Design, type Fins, type GrainProp, type LiquidProp, type NozzleOpt, type Prop, type SolidProp } from './types.ts';
 import { NOZ } from './nozzle.ts';
+import type { WindProf } from './wind.ts';
 export interface Var { id: string; label: string; unit: string; k: number; min: number; max: number; group: string; type?: 'int' | 'cat'; opts?: string[]; names?: string[]; when: (d: Design) => boolean; get: (d: Design) => number; set: (d: Design, v: number) => void }
 export const VARS: Var[] = [];
 type VO = Partial<Var> & Pick<Var, 'id' | 'label' | 'group' | 'get' | 'set'>;
@@ -75,8 +76,8 @@ export interface Goal { m: string; dir: 'max' | 'min' | 'val'; target?: number; 
 export interface Con { m: string; min?: number; max?: number; on: boolean }
 export interface Bound { id: string; min: number; max: number }
 /** Dispersiones (1σ). Las de Cd y CP son el error medido del modelo contra túnel de viento, no una tolerancia de fabricación. */
-export interface Disp { thrust: number; mass: number; cdSub: number; cdTr: number; cdSup: number; cp: number; wind: number; windDir: number; angle: number; cds: number; rho: number }
-export const DISP: Disp = { thrust: .03, mass: .015, cdSub: .07, cdTr: .17, cdSup: .11, cp: .02, wind: 1.5, windDir: 30, angle: .5, cds: .08, rho: .01 };
+export interface Disp { thrust: number; mass: number; cdSub: number; cdTr: number; cdSup: number; cp: number; wind: number; windDir: number; angle: number; cds: number; rho: number; /** Error local de una previsión o un sondeo, por componente [m/s]. */ wloc?: number }
+export const DISP: Disp = { thrust: .03, mass: .015, cdSub: .07, cdTr: .17, cdSup: .11, cp: .02, wind: 1.5, windDir: 30, angle: .5, cds: .08, rho: .01, wloc: 1 };
 export interface MC { n: number; /** Probabilidad exigida a cada restricción. */ conf: number; disp?: Disp; seed?: number }
 export const CONS: Con[] = [
   { m: 'minMargin', min: 1.5, on: true }, { m: 'maxMargin', max: 7, on: true }, { m: 'dampMin', min: .04, on: true }, { m: 'rollSep', min: .3, on: true }, { m: 'flutter', min: 1.4, on: true }, { m: 'heat', min: 0, on: true }, { m: 'sBody', min: 1.5, on: true }, { m: 'sFin', min: 1.5, on: true }, { m: 'vrail', min: 25, on: true }, { m: 'tw0', min: 5, on: true }, { m: 'amax', max: 40, on: true }, { m: 'slender', max: 28, on: true }, { m: 'pmax', max: 80e5, on: true }, { m: 'J', max: .6, on: true }, { m: 'pe0', min: .4, on: true }, { m: 'tilt', max: 25, on: false }, { m: 'range', max: 3000, on: false }, { m: 'cd11', max: .7, on: false }];
@@ -97,9 +98,9 @@ export function limitsOf(V: Vehicle, f: Float64Array, cons: Con[], q?: (id: stri
 /** Normales cuasialeatorias (Halton rotado): 24 puntos cubren las dispersiones mejor que 100 al azar. */
 const probit = (p: number) => { const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924], b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857], c = [-.00778489400243029, -.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878], d = [.00778469570904146, .32246712907004, 2.445134137143, 3.75440866190742]; if (p < .02425 || p > .97575) { const s = p < .5 ? 1 : -1, q = Math.sqrt(-2 * Math.log(p < .5 ? p : 1 - p)); return s * (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); } const q = p - .5, r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); };
 const PR = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31];
-export function draws(n: number, D: Disp = DISP, seed = 7): Pert[] {
+export function draws(n: number, D: Disp = DISP, seed = 7, prof?: WindProf): Pert[] {
   const R = rng(seed), sh = PR.map(() => R.u()), H = (i: number, b: number) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }, z = (i: number, k: number) => probit(clamp((H(i + 1, PR[k]) + sh[k]) % 1, 1e-4, 1 - 1e-4));
-  return Array.from({ length: n }, (_, i) => ({ thrust: 1 + D.thrust * z(i, 0), mass: 1 + D.mass * z(i, 1), cdSub: Math.max(.4, 1 + D.cdSub * z(i, 2)), cdTr: Math.max(.4, 1 + D.cdTr * z(i, 3)), cdSup: Math.max(.4, 1 + D.cdSup * z(i, 4)), cp: D.cp * z(i, 5), wind: D.wind * z(i, 6), windDir: D.windDir * z(i, 7), angle: D.angle * z(i, 8), heading: 0, cds: Math.max(.3, 1 + D.cds * z(i, 9)), rho: 1 + D.rho * z(i, 10) }));
+  return Array.from({ length: n }, (_, i) => ({ thrust: 1 + D.thrust * z(i, 0), mass: 1 + D.mass * z(i, 1), cdSub: Math.max(.4, 1 + D.cdSub * z(i, 2)), cdTr: Math.max(.4, 1 + D.cdTr * z(i, 3)), cdSup: Math.max(.4, 1 + D.cdSup * z(i, 4)), cp: D.cp * z(i, 5), ...(prof ? { wind: 0, windDir: 0, mem: i, uL: (D.wloc ?? 1) * z(i, 6), vL: (D.wloc ?? 1) * z(i, 7) } : { wind: D.wind * z(i, 6), windDir: D.windDir * z(i, 7) }), angle: D.angle * z(i, 8), heading: 0, cds: Math.max(.3, 1 + D.cds * z(i, 9)), rho: 1 + D.rho * z(i, 10) }));
 }
 export const quantile = (a: ArrayLike<number>, p: number) => { const s = Float64Array.from(a).sort(), u = p * (s.length - 1), i = Math.floor(u); return s[i] + ((s[i + 1] ?? s[i]) - s[i]) * (u - i); };
 export interface Spec { goals: Goal[]; cons: Con[]; mc?: MC }
@@ -108,7 +109,7 @@ export function evaluate(d: Design, spec: Spec, ref: Record<string, number> = {}
   const V = new Vehicle(d, dt), g = physical(V); let viol = 0; for (const x of g) if (!(x.g <= 0)) viol += Number.isFinite(x.g) ? 1 + x.g : 10;
   const zero = new Float64Array(OUT.length); let big = 0; for (const x of g) big = Math.max(big, x.g); if (dt > .1 && (big > .6 || !(viol < 99))) return { obj: 1e6, viol: 10 + viol, g, V, f: zero, vals: {} }; // lo que está lejos de poder construirse ni se vuela; lo que casi cabe sí, para no perder la pista
   const K = new Kernel(V), f = Float64Array.from(K.fly()); let q: ((id: string, side: 'min' | 'max') => number) | undefined, runs: Float64Array[] = []; const col = new Map<string, Float64Array>(), series = (id: string) => { let c = col.get(id); if (!c) { const m = metric(id); c = m.flight ? Float64Array.from(runs, r => m.get(V, r)) : Float64Array.of(m.get(V, f)); col.set(id, c); } return c; };
-  if (spec.mc && f[0] > 0) { const mc = spec.mc; runs = draws(mc.n, mc.disp, mc.seed).map(p => Float64Array.from(K.fly(p))); q = (id, side) => quantile(series(id), side === 'min' ? 1 - mc.conf : mc.conf); }
+  if (spec.mc && f[0] > 0) { const mc = spec.mc; runs = draws(mc.n, mc.disp, mc.seed, d.launch.prof).map(p => Float64Array.from(K.fly(p))); q = (id, side) => quantile(series(id), side === 'min' ? 1 - mc.conf : mc.conf); }
   g.push({ id: 'despega', label: 'Despega y sale del raíl', g: f[0] > 1 && f[IX.vrail] > 0 ? 0 : 1, phys: true }, ...limitsOf(V, f, spec.cons, q)); viol = 0; for (const x of g) if (!(x.g <= 1e-9)) viol += Number.isFinite(x.g) ? x.g : 10;
   let obj = 0; const vals: Record<string, number> = {};
   for (const G of spec.goals) { const m = metric(G.m), x = m.get(V, f); vals[G.m] = x; const r = Math.max(m.s, Math.abs(ref[G.m] ?? 1));
@@ -181,7 +182,7 @@ export interface OptOut { design: Design; ev: Eval; res: OptResult }
 export function finish(P: Problem, res: OptResult): OptOut { const design = fitLength(decode(P, res.x), .05); return { design, ev: evaluate(design, P.spec, P.ref ?? refs(P), .05), res }; }
 export function optimize(P: Problem, o: { budget: number; seed?: number; sigma?: number; restarts?: boolean; lambda?: number; onGen?: (b: OptResult) => void | boolean }): OptOut { P = { ...P, ref: P.ref ?? refs(P) }; return finish(P, cmaes(makeEval(P), encode(P), { seed: 1, steps: steps(P), ...o })); }
 /** Monte Carlo del diseño: n vuelos, con todas las salidas. */
-export function monteCarlo(d: Design, n: number, D: Disp = DISP, seed = 99): { V: Vehicle; K: Kernel; runs: Float64Array[]; P: Pert[] } { const V = new Vehicle(d), K = new Kernel(V), P = draws(n, D, seed); return { V, K, P, runs: P.map(p => Float64Array.from(K.fly(p))) }; }
+export function monteCarlo(d: Design, n: number, D: Disp = DISP, seed = 99): { V: Vehicle; K: Kernel; runs: Float64Array[]; P: Pert[] } { const V = new Vehicle(d), K = new Kernel(V), P = draws(n, D, seed, d.launch.prof); return { V, K, P, runs: P.map(p => Float64Array.from(K.fly(p))) }; }
 /** Cuánto mueve cada variable a cada magnitud: cambio [%] por +1 % de la variable (o diferencia por opción en las discretas). */
 export function sensitivity(d: Design, ids: string[], ms: string[]): { id: string; label: string; group: string; v: number[] }[] {
   const val = (e: Design) => { const V = new Vehicle(fitLength(e), .1), f = new Kernel(V).fly(); return ms.map(m => metric(m).get(V, f)); }, x0 = val(structuredClone(d));

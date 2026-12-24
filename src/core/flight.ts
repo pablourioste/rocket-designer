@@ -2,6 +2,7 @@
 import { atmosphere, gravity } from './atmosphere.ts';
 import { flutterConst } from './aero.ts';
 import { clamp } from './math.ts';
+import { windAt } from './wind.ts';
 import type { Vehicle } from './vehicle.ts';
 import { MATERIALS } from './types.ts';
 export interface Summary { apogee: number; vmax: number; mmax: number; amax: number; qmax: number; vrail: number; tw0: number; tApo: number; minMargin: number; maxMargin: number; flutter: number; Tstag: number; tFlight: number; drift: number; vland: number; vdep: number; mass0: number; maxAoA: number; maxTilt: number; maxGimbal: number; maxRate: number; maxErr: number; endTilt: number; satFrac: number; driftBurn: number; dampMin: number }
@@ -10,22 +11,22 @@ export interface Pert6 { thrust: number; cd: number; mass: number; cp: number; w
 export const NOPERT: Pert6 = { thrust: 1, cd: 1, mass: 1, cp: 0, wind: 0, windDir: 0, angle: 0, heading: 0, cds: 1 };
 /** Entradas del control. ref(t) = inclinación deseada respecto a la vertical [rad] en el rumbo de lanzamiento. */
 export interface Control { ref?: (t: number) => number; kp?: (t: number) => number; kd?: (t: number) => number; /** Realimentación de la propia deflexión (LQR con actuador). */ ka?: (t: number) => number; /** Constante de tiempo del actuador [s]. */ tau?: number; /** Desalineación del empuje [°]. */ mis?: number; /** Ráfaga 1-coseno lateral. */ gust?: { v: number; t0: number; dur: number }; until?: number }
-export interface FlyOpts { dt?: number; log?: boolean; pert?: Pert6; descent?: boolean; cdOverride?: (M: number) => number; ctl?: Control; every?: number }
+export interface FlyOpts { dt?: number; log?: boolean; pert?: Pert6; descent?: boolean; cdOverride?: (M: number, on: boolean) => number; ctl?: Control; every?: number; /** Atmósfera medida: altura sobre el raíl a propiedades. */ air?: (z: number) => ReturnType<typeof atmosphere> }
 type V3 = [number, number, number];
 const rot = (w: number, a: number, b: number, c: number, x: number, y: number, z: number): V3 => { const tx = 2 * (b * z - c * y), ty = 2 * (c * x - a * z), tz = 2 * (a * y - b * x); return [x + w * tx + b * tz - c * ty, y + w * ty + c * tx - a * tz, z + w * tz + a * ty - b * tx]; };
 export function fly(V: Vehicle, o: FlyOpts = {}): { sum: Summary; ser: Series; events: { t: number; z: number; name: string }[] } {
   const d = V.d, P = o.pert ?? NOPERT, C = o.ctl ?? {}, dt0 = o.dt ?? .01, deg = Math.PI / 180, th = (d.launch.angle + P.angle) * deg, hd = (d.launch.heading + P.heading) * deg, wd = (d.launch.windDir + P.windDir) * deg, W10 = Math.max(0, d.launch.wind + P.wind);
   const gustAt = (t: number) => { const g = C.gust; if (!g || t < g.t0 || t > g.t0 + g.dur) return 0; return g.v / 2 * (1 - Math.cos(2 * Math.PI * (t - g.t0) / g.dur)); };
-  const wind = (z: number, t: number): V3 => { const w = W10 * Math.min(2, (Math.max(z, 1) / 10) ** .14) + gustAt(t); return [-w * Math.sin(wd), -w * Math.cos(wd), 0]; };
+  const airAt = o.air ?? ((z: number) => atmosphere(d.launch.alt + z, d.launch.dT)), pf = d.launch.prof, kc = d.cal?.cd ?? 1, wind = (z: number, t: number): V3 => { if (pf) { const [u, v] = windAt(pf.z, pf.u, pf.v, z), g = gustAt(t), s = Math.hypot(u, v) || 1; return [u * (1 + g / s), v * (1 + g / s), 0]; } const w = W10 * Math.min(2, (Math.max(z, 1) / 10) ** .14) + gustAt(t); return [-w * Math.sin(wd), -w * Math.cos(wd), 0]; };
   const u0: V3 = [Math.sin(th) * Math.sin(hd), Math.sin(th) * Math.cos(hd), Math.cos(th)], q0 = (() => { const ax: V3 = [0, -u0[2], u0[1]], n = Math.hypot(...ax) || 1, a = Math.acos(clamp(u0[0], -1, 1)) / 2, s = Math.sin(a) / n; return [Math.cos(a), ax[0] * s, ax[1] * s, ax[2] * s]; })();
   let ip = 0, ph = V.phases[0], tp = 0, t = 0, rail = true, y = [0, 0, 0, 0, 0, 0, ...q0, 0, 0, 0], gy = 0, gz = 0, step = 0;
   const ser: Series = { t: [], z: [], x: [], y: [], v: [], M: [], a: [], F: [], D: [], aoa: [], margin: [], tilt: [], ref: [], q: [], gimbal: [], roll: [], wn: [], zeta: [], ph: [] }, events: { t: number; z: number; name: string }[] = [], info = { F: 0, D: 0, aoa: 0, M: 0, a: 0, v: 0, q: 0, wn: 0, ze: 0 }, mis = (C.mis ?? 0) * deg;
   const S: Summary = { apogee: 0, vmax: 0, mmax: 0, amax: 0, qmax: 0, vrail: 0, tw0: 0, tApo: 0, minMargin: 1e9, maxMargin: -1e9, flutter: 1e9, Tstag: 0, tFlight: 0, drift: 0, vland: 0, vdep: 0, mass0: V.phases[0].mass(0).m * P.mass, maxAoA: 0, maxTilt: 0, maxGimbal: 0, maxRate: 0, maxErr: 0, endTilt: 0, satFrac: 0, driftBurn: 0, dampMin: 1e9 };
   const deriv = (tl: number, y: number[], keep: boolean, tg: number): number[] => {
-    const ae = ph.aero, A = ae.A, z = y[2], [q0, q1, q2, q3] = [y[6], y[7], y[8], y[9]], w1 = y[10], w2 = y[11], w3 = y[12], air = atmosphere(d.launch.alt + z, d.launch.dT), ms = ph.mass(tl), m = ms.m * P.mass, W = wind(z, tg), vb = rot(q0, -q1, -q2, -q3, y[3] - W[0], y[4] - W[1], y[5] - W[2]), v = Math.hypot(...vb), M = v / air.a, Q = .5 * air.rho * v * v, g = gravity(d.launch.alt + z), F = ph.thrust(tl, air.p) * P.thrust;
+    const ae = ph.aero, A = ae.A, z = y[2], [q0, q1, q2, q3] = [y[6], y[7], y[8], y[9]], w1 = y[10], w2 = y[11], w3 = y[12], air = airAt(z), ms = ph.mass(tl), m = ms.m * P.mass, W = wind(z, tg), vb = rot(q0, -q1, -q2, -q3, y[3] - W[0], y[4] - W[1], y[5] - W[2]), v = Math.hypot(...vb), M = v / air.a, Q = .5 * air.rho * v * v, g = gravity(d.launch.alt + z), F = ph.thrust(tl, air.p) * P.thrust;
     let fx = F * Math.cos(gy) * Math.cos(gz), fy = F * Math.sin(gy + mis), fz = F * Math.sin(gz), mx = 0, my = 0, mz = 0; const arm = ms.cg - ph.engineX; my += -fz * arm; mz += fy * arm; let D = 0, aoa = 0; const I = ms.Iyy * P.mass, Ix = ms.Ixx * P.mass;
     if (v > .5) {
-      const lat = Math.hypot(vb[1], vb[2]); aoa = Math.atan2(lat, vb[0]); const sa = Math.min(1, lat / v), cd = (o.cdOverride ? o.cdOverride(M) : ae.drag(M, air.rho * v / air.mu, F > 0 ? ph.motor.Ae : 0).total) * P.cd; D = Q * A * cd; fx -= D * Math.cos(aoa);
+      const lat = Math.hypot(vb[1], vb[2]); aoa = Math.atan2(lat, vb[0]); const sa = Math.min(1, lat / v), cd = (o.cdOverride ? o.cdOverride(M, F > 0) : ae.drag(M, air.rho * v / air.mu, F > 0 ? ph.motor.Ae : 0).total) * P.cd * kc; D = Q * A * cd; fx -= D * Math.cos(aoa);
       const [n0, n1] = ae.moments(M), xcp = n1 / (n0 || 1e-9) + P.cp * ph.len, sat = sa < .3 ? sa : .3 + (sa - .3) * .3, N = Q * A * n0 * sat, Nc = Q * 1.1 * ae.plan * sa * sa, e1 = lat > 1e-9 ? vb[1] / lat : 0, e2 = lat > 1e-9 ? vb[2] / lat : 0, T = N + Nc, Mo = N * (ms.cg - xcp) + Nc * (ms.cg - ae.xplan);
       fy -= T * e1; fz -= T * e2; my += Mo * e2; mz -= Mo * e1; // empuje viscoso transversal del cuerpo incluido en Nc
       const aft = V.len > ph.len ? ph.len : ph.len, md = F > 0 ? ph.motor.propMass / ph.motor.tEnd : 0, C2 = .5 * air.rho * v * A * ae.damp(M, ms.cg) + md * (aft - ms.cg) ** 2; my -= C2 * w2; mz -= C2 * w3;

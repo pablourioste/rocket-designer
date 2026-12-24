@@ -32,7 +32,10 @@ export interface Design {
   rec: { drogueCdS: number; mainCdS: number; mainAlt: number };
   prop: Prop;
   booster?: Booster;
-  launch: { alt: number; rail: number; angle: number; heading: number; wind: number; windDir: number; dT: number; /** Ráfaga de diseño para las cargas [m/s]. */ gust?: number; /** Lugar de lanzamiento. */ site?: string; lat?: number; lon?: number; /** Radio de la zona de seguridad [m]. */ zone?: number };
+  launch: { alt: number; rail: number; angle: number; heading: number; wind: number; windDir: number; dT: number; /** Ráfaga de diseño para las cargas [m/s]. */ gust?: number; /** Lugar de lanzamiento. */ site?: string; lat?: number; lon?: number; /** Radio de la zona de seguridad [m]. */ zone?: number; /** Viento por alturas; si falta, constante en dirección con ley de potencia. */ prof?: import('./wind.ts').WindProf };
+  /** Corrección del Cd medida con vuelos propios. */
+  cal?: { cd: number; note?: string };
+  joints?: import('./joints.ts').Joints;
   rough: number; tvc: TVC;
 }
 export const MATERIALS: Record<string, { name: string; rho: number; G: number; /** Módulo elástico en el plano [Pa]. */ E: number; yield: number; Tmax: number; /** Calor específico [J/kgK] y conductividad [W/mK] a través del espesor. */ c: number; k: number }> = {
