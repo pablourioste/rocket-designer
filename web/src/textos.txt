@@ -2022,3 +2022,7 @@ hueco de Ø * × * mm|space of Ø * × * mm|buit de Ø * × * mm
 * m, * kg. Al abrirlo sustituye al que tienes en pantalla; si no lo has guardado, compáralo primero.|* m, * kg. Opening it replaces the one on screen; if you haven't saved it, compare them first.|* m, * kg. En obrir-lo substitueix el que tens en pantalla; si no l'has desat, compara'l primer.
 * aviso: *|* warning: *|* avís: *
 * avisos: *|* warnings: *|* avisos: *
+Comprobando el terreno|Checking the ground|Comprovant el terreny
+En cuanto sepa qué hay debajo de cada caída te digo si las condiciones son buenas.|As soon as I know what is under each landing, I'll tell you if conditions are good.|Així que sàpiga què hi ha sota cada caiguda et dic si les condicions són bones.
+en un * % de los vuelos alguna etapa cae sobre edificios o zona habitada|in * % of flights a stage lands on buildings or populated areas|en un * % dels vols alguna etapa cau sobre edificis o zona habitada
+No se ha podido mirar qué hay debajo de las caídas: compruébalo antes de lanzar.|Could not check what is under the landings: check it before launching.|No s'ha pogut mirar què hi ha sota les caigudes: comprova-ho abans de llançar.
