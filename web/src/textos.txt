@@ -1,0 +1,1693 @@
+N2O/Etanol|N2O/Ethanol|N2O/Etanol
+sin giro|no spin|sense gir
+Cerrar|Close|Tancar
+Sólido comercial|Commercial solid|Sòlid comercial
+Grano propio|Custom grain|Gra propi
+Líquido|Liquid|Líquid
+Sin motor|No motor|Sense motor
+sin motor|no motor|sense motor
+Vuelo|Flight|Vol
+Última etapa|Upper stage|Última etapa
+Cohete|Rocket|Coet
+Ojiva|Nose cone|Ogiva
+Ojiva (sin poner)|Nose cone (not added)|Ogiva (sense posar)
+Fuselaje|Body tube|Fuselatge
+Fuselaje (sin poner)|Body tube (not added)|Fuselatge (sense posar)
+Aletas|Fins|Aletes
+Aletas (sin poner)|Fins (not added)|Aletes (sense posar)
+Cola|Tail|Cua
+Cola (sin poner)|Tail (not added)|Cua (sense posar)
+Motor|Motor|Motor
+Paracaídas|Parachutes|Paracaigudes
+Control|Control|Control
+Primera etapa|First stage|Primera etapa
+Interetapa y fuselaje|Interstage and body|Interetapa i fuselatge
+Lanzamiento|Launch|Llançament
+Añadir masa|Add mass|Afegir massa
+Quitar 1.ª etapa|Remove 1st stage|Treure 1a etapa
+Añadir etapa|Add stage|Afegir etapa
+Sin aletas. El cohete necesitará control activo para mantenerse recto.|No fins. The rocket will need active control to fly straight.|Sense aletes. El coet necessitarà control actiu per mantenir-se recte.
+Poner aletas|Add fins|Posar aletes
+Número|Number|Nombre
+Cuerda en la raíz|Root chord|Corda a l'arrel
+Cuerda en la punta|Tip chord|Corda a la punta
+Envergadura|Span|Envergadura
+Flecha|Sweep|Fletxa
+Retroceso del borde de ataque en la punta|How far back the leading edge is at the tip|Retrocés de la vora d'atac a la punta
+Espesor|Thickness|Gruix
+Distancia a la base|Distance to the base|Distància a la base
+Sección|Cross-section|Secció
+Cuadrada|Square|Quadrada
+Redondeada|Rounded|Arrodonida
+Perfil|Airfoil|Perfil
+Biselada|Beveled|Bisellada
+Doble cuña|Double wedge|Doble falca
+Bisel|Bevel|Bisell
+% cuerda|% chord|% corda
+Material|Material|Material
+Calado|Cant|Calatge
+Hace girar el cohete|Makes the rocket spin|Fa girar el coet
+Forma|Shape|Forma
+Von Kármán|Von Kármán|Von Kármán
+Ogiva|Ogive|Ogiva
+Parábola|Parabola|Paràbola
+Elipse|Ellipse|El·lipse
+Cono|Cone|Con
+Largo|Length|Llargada
+Esbeltez|Fineness ratio|Esveltesa
+Temperatura máxima|Max temperature|Temperatura màxima
+Diámetro|Diameter|Diàmetre
+Largo automático|Automatic length|Llargada automàtica
+Rugosidad|Roughness|Rugositat
+Guías, tornillos y juntas|Rail guides, screws and joints|Guies, cargols i juntes
+Resistencia que se añade a la del cohete limpio. El 13 % es lo que les faltaba de media a 13 vuelos reales|Drag added on top of the clean rocket. 13 % is what 13 real flights were missing on average|Resistència que s'afegeix a la del coet net. El 13 % és el que els faltava de mitjana a 13 vols reals
+Corrección de Cd medida|Measured Cd correction|Correcció de Cd mesurada
+Sale de comparar con un vuelo tuyo|Comes from comparing with one of your flights|Surt de comparar amb un vol teu
+Hueco libre|Free space|Espai lliure
+Diámetro final|Aft diameter|Diàmetre final
+Una cola suave reduce la resistencia de base, pero resta fuerza normal y adelanta el centro de presión.|A gentle boat tail lowers base drag, but it takes away normal force and moves the center of pressure forward.|Una cua suau redueix la resistència de base, però resta força normal i avança el centre de pressió.
+Aletas de la primera etapa|First stage fins|Aletes de la primera etapa
+Carga|Payload|Càrrega
+Nombre|Name|Nom
+Masa|Mass|Massa
+Posición|Position|Posició
+Desde la punta|From the nose tip|Des de la punta
+Si lo das, se comprueba que cabe en la ojiva|If you set it, the program checks that it fits in the nose cone|Si el dones, es comprova que cap a l'ogiva
+Quitar|Remove|Treure
+Impulso total|Total impulse|Impuls total
+Clase|Class|Classe
+Quemado|Burn time|Combustió
+Empuje medio|Average thrust|Empenta mitjana
+Propulsante|Propellant|Propel·lent
+Impulso específico|Specific impulse|Impuls específic
+Editar en Motor|Edit in Motor|Editar a Motor
+Largo de interetapa|Interstage length|Llargada d'interetapa
+Recuperación y separación|Recovery and separation|Recuperació i separació
+Separa tras apagado|Separates after burnout by|Se separa després d'apagar-se
+Enciende tras separar|Ignites after separation by|S'encén després de separar-se
+Largo de cola|Tail length|Llargada de cua
+Diámetro final de cola|Tail aft diameter|Diàmetre final de cua
+De frenado, CdS|Drogue, CdS|De frenada, CdS
+Principal, CdS|Main, CdS|Principal, CdS
+Abre el principal a|Main opens at|Obre el principal a
+Diámetro del principal|Main diameter|Diàmetre del principal
+Aterriza a|Lands at|Aterra a
+Dimensionar|Size them|Dimensionar
+Tobera orientable (TVC)|Gimbaled nozzle (TVC)|Tovera orientable (TVC)
+Deflexión máxima|Max deflection|Deflexió màxima
+Velocidad|Velocity|Velocitat
+Ganancia proporcional|Proportional gain|Guany proporcional
+Ganancia derivativa|Derivative gain|Guany derivatiu
+El complemento TVC calcula deflexión, actuador y ganancias para una maniobra.|The TVC add-on works out deflection, actuator and gains for a maneuver.|El complement TVC calcula deflexió, actuador i guanys per a una maniobra.
+Abrir TVC|Open TVC|Obrir TVC
+Altitud del lugar|Site altitude|Altitud del lloc
+Largo del raíl|Rail length|Llargada del raïl
+Inclinación|Tilt|Inclinació
+Rumbo|Heading|Rumb
+Viento por alturas: * m/s a 10 m. Se cambia en Monte Carlo.|Wind by altitude: * m/s at 10 m. Change it in Monte Carlo.|Vent per alçades: * m/s a 10 m. Es canvia a Monte Carlo.
+Viento a 10 m|Wind at 10 m|Vent a 10 m
+Viento desde|Wind from|Vent des de
+Ráfaga de diseño|Design gust|Ràfega de disseny
+Para las cargas estructurales|For structural loads|Per a les càrregues estructurals
+Desvío de temperatura|Temperature offset|Desviació de temperatura
+Altura objetivo|Target altitude|Alçada objectiu
+Elegir lugar en el mapa|Pick a site on the map|Triar lloc al mapa
+Alargamiento|Aspect ratio|Allargament
+CNα a Mach 0,3|CNα at Mach 0.3|CNα a Mach 0,3
+CNα a Mach 2|CNα at Mach 2|CNα a Mach 2
+Flameo|Flutter|Flameig
+*× la de vuelo|*× flight speed|*× la de vol
+Estabilidad|Stability|Estabilitat
+Aerodinámica|Aerodynamics|Aerodinàmica
+Estructura|Structure|Estructura
+Propulsión|Propulsion|Propulsió
+Crítico|Critical|Crític
+Aviso|Warning|Avís
+Mejora|Improvement|Millora
+Siguiente paso|Next step|Pas següent
+Revisión*|Review*|Revisió*
+Arreglar todo|Fix all|Arreglar-ho tot
+Todo dentro de los límites.|Everything within limits.|Tot dins dels límits.
+Calculando…|Calculating…|Calculant…
+Tipo|Type|Tipus
+Etapa|Stage|Etapa
+Última|Upper|Última
+Primera|First|Primera
+Elige un tipo de motor a la izquierda.|Choose a motor type on the left.|Tria un tipus de motor a l'esquerra.
+Aún no hay geometría.|No geometry yet.|Encara no hi ha geometria.
+El esquema de ondas usa el ángulo aproximado de cono; las curvas de abajo son las que calcula el modelo. La zona sombreada es el intervalo de Mach que alcanza este vuelo. La banda del Cd es el error del modelo contra 43 modelos medidos en túnel y en vuelo (puedes cambiarla en Monte Carlo).|The shock sketch uses an approximate cone angle; the curves below are what the model computes. The shaded area is the Mach range this flight reaches. The Cd band is the model's error against 43 models measured in wind tunnel and flight (you can change it in Monte Carlo).|L'esquema d'ones fa servir l'angle aproximat de con; les corbes de sota són les que calcula el model. La zona ombrejada és l'interval de Mach d'aquest vol. La banda del Cd és l'error del model contra 43 models mesurats en túnel i en vol (la pots canviar a Monte Carlo).
+Coeficiente de resistencia, con su banda de error|Drag coefficient, with its error band|Coeficient de resistència, amb la seva banda d'error
+De dónde sale la resistencia|Where the drag comes from|D'on surt la resistència
+Fricción y detalles|Friction and details|Fricció i detalls
+Onda y cola|Wave and tail|Ona i cua
+Aletas (presión)|Fins (pressure)|Aletes (pressió)
+Base|Base|Base
+Centro de presión frente al centro de gravedad|Center of pressure against center of gravity|Centre de pressió davant del centre de gravetat
+cm desde la punta|cm from the tip|cm des de la punta
+CG lleno|CG full|CG ple
+CG vacío|CG empty|CG buit
+Pendiente de fuerza normal CNα|Normal force slope CNα|Pendent de força normal CNα
+Desglose por Mach|Breakdown by Mach|Desglossament per Mach
+Fricción cuerpo|Body friction|Fricció cos
+Fricción aletas|Fin friction|Fricció aletes
+Presión aletas|Fin pressure|Pressió aletes
+Onda ojiva|Nose wave|Ona ogiva
+Hombros y cola|Shoulders and tail|Espatlles i cua
+Detalles|Details|Detalls
+Margen lleno|Margin full|Marge ple
+Margen vacío|Margin empty|Marge buit
+Falta motor para poder volar.|It needs a motor to fly.|Falta motor per poder volar.
+Volando con 6 grados de libertad|Flying with 6 degrees of freedom|Volant amb 6 graus de llibertat
+Fin de combustión|Burnout|Fi de combustió
+Apagado|Burnout|Apagada
+Encendido de la 2.ª etapa|2nd stage ignition|Encesa de la 2a etapa
+Encendido|Ignition|Encesa
+Tiempo (s)|Time (s)|Temps (s)
+Seis grados de libertad con raíl, viento de * m/s y descenso. Pulsa en cualquier gráfica para llevar el cohete a ese instante; arrastra para ampliar un tramo.|Six degrees of freedom with rail, * m/s wind and descent. Click any chart to take the rocket to that instant; drag to zoom in.|Sis graus de llibertat amb raïl, vent de * m/s i descens. Clica qualsevol gràfica per portar el coet a aquell instant; arrossega per ampliar un tram.
+Sucesos|Events|Successos
+Suceso|Event|Succés
+Altura (m)|Altitude (m)|Alçada (m)
+Animación del vuelo|Flight animation|Animació del vol
+Tiempo|Time|Temps
+Altura|Altitude|Alçada
+Aceleración|Acceleration|Acceleració
+Presión dinámica|Dynamic pressure|Pressió dinàmica
+Margen estático|Static margin|Marge estàtic
+Empuje y resistencia|Thrust and drag|Empenta i resistència
+Empuje|Thrust|Empenta
+Resistencia|Drag|Resistència
+Dinámica: margen, ángulo de ataque, cabeceo, giro e inclinación|Dynamics: margin, angle of attack, pitch, spin and tilt|Dinàmica: marge, angle d'atac, capcineig, gir i inclinació
+Dinámica|Dynamics|Dinàmica
+Margen|Margin|Marge
+Mínimo|Minimum|Mínim
+Ángulo de ataque|Angle of attack|Angle d'atac
+Frecuencia de cabeceo y giro|Pitch and spin frequency|Freqüència de capcineig i gir
+Cabeceo|Pitch|Capcineig
+Giro|Spin|Gir
+Amortiguamiento del cabeceo|Pitch damping|Esmorteïment del capcineig
+% del crítico|% of critical|% del crític
+Amortiguamiento|Damping|Esmorteïment
+Inclinación respecto a la vertical|Tilt from vertical|Inclinació respecte a la vertical
+Descargar vuelo en CSV|Download flight as CSV|Descarregar vol en CSV
+Tobera|Nozzle|Tovera
+Campana|Bell|Campana
+Longitud|Length|Longitud
+% del cono|% of cone|% del con
+Semiángulo|Half angle|Semiangle
+Grano|Grain|Gra
+Propelente*|Propellant*|Propel·lent*
+Hasta (MPa)|Up to (MPa)|Fins a (MPa)
+Vieille: r = a·pⁿ, con p en MPa. *|Vieille: r = a·pⁿ, with p in MPa. *|Vieille: r = a·pⁿ, amb p en MPa. *
+Tobera y carcasa|Nozzle and case|Tovera i carcassa
+Diámetro exterior|Outer diameter|Diàmetre exterior
+Largo de segmento|Segment length|Llargada de segment
+Segmentos|Segments|Segments
+Diámetro de varilla|Rod diameter|Diàmetre de vareta
+Canal|Core|Canal
+Puntas|Points|Puntes
+Ranuras|Slots|Ranures
+Profundidad|Depth|Profunditat
+Hueco|Gap|Separació
+Ancho|Width|Amplada
+Excentricidad|Offset|Excentricitat
+Queman las caras|End faces burn|Cremen les cares
+Usar la base|Use the base one|Fer servir la base
+Personalizar|Customize|Personalitzar
+Mezcla|Mix|Barreja
+Densidad|Density|Densitat
+Temperatura de llama|Flame temperature|Temperatura de flama
+Masa molar|Molar mass|Massa molar
+Garganta|Throat|Gola
+Relación de áreas|Expansion ratio|Relació d'àrees
+Erosión a 6,9 MPa|Erosion at 6.9 MPa|Erosió a 6,9 MPa
+Retroceso radial de la garganta|Radial recession of the throat|Retrocés radial de la gola
+Rendimiento de combustión|Combustion efficiency|Rendiment de combustió
+Rendimiento de tobera|Nozzle efficiency|Rendiment de tovera
+Carcasa|Case|Carcassa
+Factor de seguridad|Safety factor|Factor de seguretat
+Aislante|Insulation|Aïllant
+Garganta para 45 bar|Throat for 45 bar|Gola per a 45 bar
+Alma quemada|Burned web|Ànima cremada
+Tipo de grano|Grain type|Tipus de gra
+Tabla paso a paso**|Step-by-step table**|Taula pas a pas**
+Área (cm²)|Area (cm²)|Àrea (cm²)
+Garganta (mm)|Throat (mm)|Gola (mm)
+Presión (bar)|Pressure (bar)|Pressió (bar)
+Caudal (kg/s)|Mass flow (kg/s)|Cabal (kg/s)
+Propelente (kg)|Propellant (kg)|Propel·lent (kg)
+Empuje (N)|Thrust (N)|Empenta (N)
+Presión máxima|Max pressure|Pressió màxima
+Presión media|Average pressure|Pressió mitjana
+Kn inicial / máximo|Kn initial / max|Kn inicial / màxim
+Comportamiento|Behavior|Comportament
+Garganta/canal|Throat/core|Gola/canal
+Flujo másico en el canal|Core mass flux|Flux màssic al canal
+Carga volumétrica|Volumetric loading|Càrrega volumètrica
+Propelente|Propellant|Propel·lent
+Carcasa y tobera|Case and nozzle|Carcassa i tovera
+Presión de cámara|Chamber pressure|Pressió de cambra
+Presión|Pressure|Pressió
+Empuje a nivel del mar|Thrust at sea level|Empenta a nivell del mar
+Kn (área de quemado entre garganta)|Kn (burning area over throat)|Kn (àrea de combustió entre gola)
+Velocidad de quemado|Burn rate|Velocitat de combustió
+Curva .eng|.eng curve|Corba .eng
+Motor líquido|Liquid engine|Motor líquid
+Alimentación|Feed|Alimentació
+Propelentes|Propellants|Propel·lents
+Tiempo de quemado|Burn time|Temps de combustió
+Presión de salida|Exit pressure|Pressió de sortida
+Presurización|Pressurization|Pressurització
+Regulada con N2|N2 regulated|Regulada amb N2
+Autopresión del N2O|N2O self-pressurized|Autopressió de l'N2O
+Caída en inyector|Injector drop|Caiguda a l'injector
+Caída en líneas|Line drop|Caiguda a les línies
+Volumen libre|Ullage|Volum lliure
+Temperatura inicial|Initial temperature|Temperatura inicial
+Depósitos|Tanks|Dipòsits
+Cámara|Chamber|Cambra
+Válvulas y líneas|Valves and lines|Vàlvules i línies
+Caudal|Mass flow|Cabal
+Salida|Exit|Sortida
+Llama (CEA)|Flame (CEA)|Flama (CEA)
+Oxidante|Oxidizer|Oxidant
+Combustible|Fuel|Combustible
+Masa seca|Dry mass|Massa seca
+Fin|Ends by|Fi
+CdA inyector ox.|Ox. injector CdA|CdA injector ox.
+CdA inyector comb.|Fuel injector CdA|CdA injector comb.
+Pared dep. ox.|Ox. tank wall|Paret dip. ox.
+Presión dep. ox.|Ox. tank pressure|Pressió dip. ox.
+Botella N2|N2 bottle|Ampolla N2
+Presiones|Pressures|Pressions
+Depósito de oxidante|Oxidizer tank|Dipòsit d'oxidant
+Relación O/F|O/F ratio|Relació O/F
+Propulsante en depósitos|Propellant in tanks|Propel·lent als dipòsits
+Piezas compatibles|Matching parts|Peces compatibles
+Pieza|Part|Peça
+Requisito|Requirement|Requisit
+Catálogo|Catalog|Catàleg
+Buscador|Finder|Cercador
+Vuela tu diseño con cada motor de ThrustCurve que cabe en el tubo y los ordena por lo cerca que quedan de * km sin incumplir límites.|Flies your design with every ThrustCurve motor that fits in the tube and sorts them by how close they get to * km without breaking limits.|Fa volar el teu disseny amb cada motor de ThrustCurve que cap al tub i els ordena per com de prop queden de * km sense incomplir límits.
+Sin elegir|Not chosen|Sense triar
+Curva de empuje certificada|Certified thrust curve|Corba d'empenta certificada
+Volando…|Flying…|Volant…
+Buscar motores|Search motors|Buscar motors
+Impulso (N·s)|Impulse (N·s)|Impuls (N·s)
+Apogeo (km)|Apogee (km)|Apogeu (km)
+Masa (kg)|Mass (kg)|Massa (kg)
+Raíl (m/s)|Rail (m/s)|Raïl (m/s)
+Incumple|Breaks|Incompleix
+Usar|Use|Fer servir
+Ningún motor del catálogo cabe y tiene el impulso necesario. Prueba un tubo más ancho.|No motor in the catalog fits and has the impulse you need. Try a wider tube.|Cap motor del catàleg hi cap i té l'impuls necessari. Prova un tub més ample.
+Añadir…|Add…|Afegir…
+los que caben|those that fit|els que hi caben
+Volver a las recomendadas|Back to recommended|Tornar a les recomanades
+* de *|* of *|* de *
+Variable|Variable|Variable
+Actual|Current|Actual
+Mín.|Min.|Mín.
+Máx.|Max.|Màx.
+Magnitud|Quantity|Magnitud
+Sentido|Direction|Sentit
+Valor|Value|Valor
+Peso|Weight|Pes
+Maximizar|Maximize|Maximitzar
+Minimizar|Minimize|Minimitzar
+Acercar a|Get close to|Acostar a
+Otro límite|Another limit|Un altre límit
+Comprobaciones físicas, siempre activas|Physical checks, always on|Comprovacions físiques, sempre actives
+Sin activar: *|Off: *|Sense activar: *
+: no se cumple|: not met|: no es compleix
+**: de * a **|**: from * to **|**: de * a **
+(1.ª etapa)|(1st stage)|(1a etapa)
+lo lleva a **|takes it to **|ho porta a **
+lo mejora|improves it|ho millora
+El mínimo es mayor que el máximo en: *. Así no hay solución posible.|The minimum is above the maximum in: *. There is no possible solution like this.|El mínim és més gran que el màxim a: *. Així no hi ha solució possible.
+Comprobando el punto de partida…|Checking the starting point…|Comprovant el punt de partida…
+El diseño de partida ya cumple todos los límites: el optimizador solo tiene que mejorarlo.|The starting design already meets every limit: the optimizer only has to improve it.|El disseny de partida ja compleix tots els límits: l'optimitzador només l'ha de millorar.
+Qué falla ahora|What fails now|Què falla ara
+Lo que falla ahora y las variables que más lo mueven. Las que estén sin activar, el optimizador no las puede usar.|What fails now and the variables that move it most. The optimizer cannot use the ones that are off.|El que falla ara i les variables que més ho mouen. Les que no estiguin activades, l'optimitzador no les pot fer servir.
+pides *|you ask for *|demanes *
+al menos|at least|almenys
+como mucho|at most|com a molt
+Activar|Turn on|Activar
+Ninguna variable suelta lo arregla: hará falta combinar varias o cambiar de motor.|No single variable fixes it: you will need to combine several or change the motor.|Cap variable sola ho arregla: caldrà combinar-ne diverses o canviar de motor.
+Relaja * de * a *|Relax * from * to *|Relaxa * de * a *
+Con ese límite ya hay un diseño que cumple todo lo demás.|With that limit there is already a design that meets everything else.|Amb aquest límit ja hi ha un disseny que compleix tota la resta.
+Aceptar y usar ese diseño|Accept and use that design|Acceptar i fer servir aquest disseny
+Amplía *|Widen *|Amplia *
+El mejor diseño se queda pegado a su *, *. Prueba con *.|The best design sits against its *, *. Try *.|El millor disseny es queda enganxat al seu *, *. Prova amb *.
+máximo|maximum|màxim
+mínimo|minimum|mínim
+Ampliar y repetir|Widen and repeat|Ampliar i repetir
+Activa *|Turn on *|Activa *
+*: pasar * a * ayuda y ahora está fija.|*: going from * to * helps and it is fixed now.|*: passar * a * ajuda i ara està fixa.
+Activar y repetir|Turn on and repeat|Activar i repetir
+No se puede construir tal cual: *.|It cannot be built as is: *.|No es pot construir tal com està: *.
+No hay ningún diseño que lo cumpla todo con estos intervalos. Falla: *.*|No design meets everything within these ranges. It fails: *.*|No hi ha cap disseny que ho compleixi tot amb aquests intervals. Falla: *.*
+Debajo tienes el diseño que más se acerca.|Below is the design that gets closest.|A sota tens el disseny que més s'hi acosta.
+Qué puedes tocar|What you can change|Què pots tocar
+Relajar solo * no basta: esos límites chocan con otros a la vez.|Relaxing only * is not enough: those limits clash with others at once.|Relaxar només * no és prou: aquests límits xoquen amb altres alhora.
+Mejor *|Best *|Millor *
+Mejor valor del criterio|Best objective value|Millor valor del criteri
+Mejor|Best|Millor
+Diseños probados|Designs tried|Dissenys provats
+Resultado|Result|Resultat
+Antes|Before|Abans
+Después|After|Després
+Variables que cambian|Variables that change|Variables que canvien
+* diseños en * s (* por segundo, * hilos). Comprobado con 6 grados de libertad: * km.|* designs in * s (* per second, * threads). Checked with 6 degrees of freedom: * km.|* dissenys en * s (* per segon, * fils). Comprovat amb 6 graus de llibertat: * km.
+Aplicar al diseño|Apply to the design|Aplicar al disseny
+Descartar|Discard|Descartar
+Masa mínima para cada apogeo|Lowest mass for each apogee|Massa mínima per a cada apogeu
+Sensibilidades|Sensitivities|Sensibilitats
+Cambio en % de cada magnitud por cada +1 % de la variable.|Change in % of each quantity per +1 % of the variable.|Canvi en % de cada magnitud per cada +1 % de la variable.
+Paso * de *: *|Step * of *: *|Pas * de *: *
+Activa al menos una variable.|Turn on at least one variable.|Activa almenys una variable.
+Preparando hilos…|Getting threads ready…|Preparant fils…
+* diseños, *|* designs, *|* dissenys, *
+aún sin cumplir todas las restricciones|not meeting every constraint yet|encara sense complir totes les restriccions
+No sale con todo a la vez. Midiendo hasta dónde llega: *|It cannot meet everything at once. Measuring how far it gets: *|No surt amb tot alhora. Mesurant fins on arriba: *
+El optimizador se ha parado:|The optimizer stopped:|L'optimitzador s'ha aturat:
+Punto * de *: * km|Point * of *: * km|Punt * de *: * km
+Dónde cae|Where it lands|On cau
+95 % de las caídas|95 % of landings|95 % de les caigudes
+Mapa|Map|Mapa
+Foto aérea|Aerial photo|Foto aèria
+Sin fondo|No background|Sense fons
+Elige una base a la izquierda para verlo sobre el mapa real.|Pick a base on the left to see it on the real map.|Tria una base a l'esquerra per veure-ho sobre el mapa real.
+Vuelo a vuelo|Flight by flight|Vol a vol
+Alejar|Zoom out|Allunyar
+Acercar|Zoom in|Acostar
+Centrar|Center|Centrar
+Encuadrar todas las caídas|Fit all landings|Enquadrar totes les caigudes
+No he podido comprobar el terreno: *. *|I could not check the ground: *. *|No he pogut comprovar el terreny: *. *
+Reintentar|Try again|Tornar-ho a provar
+Comprobando qué hay debajo de cada caída…|Checking what is under each landing…|Comprovant què hi ha sota cada caiguda…
+Centro de las caídas|Center of landings|Centre de les caigudes
+* km al *|* km to the *|* km al *
+SO|SW|SO
+NO|NW|NO
+95 % cae a menos de|95 % land within|95 % cau a menys de
+La más lejana|Farthest|La més llunyana
+Fuera de la zona de seguridad|Outside the safety zone|Fora de la zona de seguretat
+Población más cercana|Nearest town|Població més propera
+Llega al suelo a|Reaches the ground at|Arriba a terra a
+Caso sin paracaídas: caída balística, el que mira el responsable de seguridad.|No-parachute case: ballistic fall, the one the range safety officer looks at.|Cas sense paracaigudes: caiguda balística, el que mira el responsable de seguretat.
+Un * cae sobre edificios o zona habitada. Gira el raíl en la brújula y mira cómo cambia.|* land on buildings or populated areas. Turn the rail on the compass and see how it changes.|Un * cau sobre edificis o zona habitada. Gira el raïl a la brúixola i mira com canvia.
+Terreno leído de OpenStreetMap cada * m. Pueden faltar casas aisladas y caminos: sirve para descartar rumbos, no para autorizar un lanzamiento.|Ground read from OpenStreetMap every * m. Isolated houses and tracks may be missing: use it to rule out headings, not to authorize a launch.|Terreny llegit d'OpenStreetMap cada * m. Hi poden faltar cases aïllades i camins: serveix per descartar rumbs, no per autoritzar un llançament.
+Arrastra *, y el marcador del raíl para moverlo.|Drag *, and the rail marker to move it.|Arrossega *, i el marcador del raïl per moure'l.
+la aguja del raíl en la brújula para girarlo|the rail needle on the compass to turn it|l'agulla del raïl a la brúixola per girar-lo
+las agujas de la brújula para girar el raíl o el viento|the compass needles to turn the rail or the wind|les agulles de la brúixola per girar el raïl o el vent
+Altura alcanzada, entre el 5 y el 95 % de los vuelos|Altitude reached, 5th to 95th percentile of flights|Alçada assolida, entre el 5 i el 95 % dels vols
+Volando 400 trayectorias|Flying 400 trajectories|Volant 400 trajectòries
+Mediana|Median|Mediana
+Cd subsónico|Subsonic Cd|Cd subsònic
+Cd transónico|Transonic Cd|Cd transsònic
+Cd supersónico|Supersonic Cd|Cd supersònic
+Centro de presión|Center of pressure|Centre de pressió
+Densidad del aire|Air density|Densitat de l'aire
+Viento|Wind|Vent
+Dirección del viento|Wind direction|Direcció del vent
+Ángulo del raíl|Rail angle|Angle del raïl
+CdS de paracaídas|Parachute CdS|CdS de paracaigudes
+Error local del viento|Local wind error|Error local del vent
+Lugar|Site|Lloc
+Base de lanzamiento|Launch base|Base de llançament
+Sin lugar|No site|Sense lloc
+Coordenadas propias|Own coordinates|Coordenades pròpies
+Dispersión, 1σ|Dispersion, 1σ|Dispersió, 1σ
+Cd y CP parten del error medido del modelo contra túnel de viento, no de la fabricación.|Cd and CP come from the model's measured error against wind tunnel, not from manufacturing.|Cd i CP surten de l'error mesurat del model contra túnel de vent, no de la fabricació.
+Latitud|Latitude|Latitud
+Negativa hacia el oeste|Negative to the west|Negativa cap a l'oest
+Rumbo del raíl|Rail heading|Rumb del raïl
+0 norte, 90 este|0 north, 90 east|0 nord, 90 est
+Zona de seguridad|Safety zone|Zona de seguretat
+Radio alrededor del raíl. 0 para no usarla|Radius around the rail. 0 to leave it out|Radi al voltant del raïl. 0 per no fer-la servir
+Se abren|They open|S'obren
+No se abren|They do not open|No s'obren
+Vuelos|Flights|Vols
+Lanzar|Launch|Llançar
+Volando * veces|Flying * times|Volant * vegades
+Cada vuelo con su viento, su motor y sus tolerancias|Each flight with its own wind, motor and tolerances|Cada vol amb el seu vent, el seu motor i les seves toleràncies
+Vuelos simulándose|Flights being simulated|Vols simulant-se
+* vuelos en * s (* por segundo). El * % (± *) cumple todas las restricciones de vuelo a la vez.|* flights in * s (* per second). *% (± *) meet every flight constraint at once.|* vols en * s (* per segon). El * % (± *) compleix totes les restriccions de vol alhora.
+Restricciones|Constraints|Restriccions
+Cumple|Met|Compleix
+Qué mueve *|What drives *|Què mou *
+Correlación con cada dispersión.|Correlation with each dispersion.|Correlació amb cada dispersió.
+Descargar vuelos en CSV|Download flights as CSV|Descarregar vols en CSV
+Desprendida|Separated|Despresa
+Sobreexpandida|Overexpanded|Sobreexpandida
+Adaptada|Adapted|Adaptada
+Subexpandida|Underexpanded|Subexpandida
+Este complemento trabaja con grano propio o motor líquido. Un motor comercial trae su tobera fija y el fabricante solo publica la curva de empuje.|This add-on works with a custom grain or a liquid engine. A commercial motor has a fixed nozzle and the maker only publishes the thrust curve.|Aquest complement treballa amb gra propi o motor líquid. Un motor comercial porta la tovera fixa i el fabricant només publica la corba d'empenta.
+Ir a Motor|Go to Motor|Anar a Motor
+Geometría|Geometry|Geometria
+Criterio de desprendimiento|Flow separation criterion|Criteri de despreniment
+Convergente|Convergent|Convergent
+Criterio|Criterion|Criteri
+Summerfield (0,4·pa)|Summerfield (0.4·pa)|Summerfield (0,4·pa)
+Volando la tobera por toda la trayectoria…|Flying the nozzle along the whole trajectory…|Volant la tovera per tota la trajectòria…
+El motor no llega a presurizar la tobera.|The motor never pressurizes the nozzle.|El motor no arriba a pressuritzar la tovera.
+Instante del quemado|Burn instant|Instant de la combustió
+Contornos comparados|Contours compared|Contorns comparats
+Contorno|Contour|Contorn
+Rendimiento|Efficiency|Rendiment
+Largo (mm)|Length (mm)|Llargada (mm)
+Ángulo de salida|Exit angle|Angle de sortida
+Masa total (kg)|Total mass (kg)|Massa total (kg)
+Garganta y erosión|Throat and erosion|Gola i erosió
+Temperatura de la superficie tras * s y retroceso con erosiones típicas de cada material: orden de magnitud, no dato de ensayo.|Surface temperature after * s and recession with typical erosion for each material: order of magnitude, not test data.|Temperatura de la superfície després de * s i retrocés amb erosions típiques de cada material: ordre de magnitud, no dada d'assaig.
+Superficie (°C)|Surface (°C)|Superfície (°C)
+Límite (°C)|Limit (°C)|Límit (°C)
+Retroceso radial (mm)|Radial recession (mm)|Retrocés radial (mm)
+Caída de presión al final|Pressure drop at the end|Caiguda de pressió al final
+Impulso|Impulse|Impuls
+Flujo por la tobera|Flow through the nozzle|Flux per la tovera
+Adaptada a|Adapted at|Adaptada a
+nunca|never|mai
+Aprovechamiento de la expansión|Expansion use|Aprofitament de l'expansió
+Mejor relación de áreas|Best expansion ratio|Millor relació d'àrees
+Pérdida por divergencia|Divergence loss|Pèrdua per divergència
+Largo divergente|Divergent length|Llargada divergent
+Presión de salida entre presión ambiente|Exit pressure over ambient pressure|Pressió de sortida entre pressió ambient
+Desprendimiento|Separation|Despreniment
+Tiempo de quemado (s)|Burn time (s)|Temps de combustió (s)
+Apogeo según la relación de áreas|Apogee against expansion ratio|Apogeu segons la relació d'àrees
+Válidas|Valid|Vàlides
+Se desprende o no cabe|Separates or does not fit|Es desprèn o no hi cap
+Empuje real y con tobera siempre adaptada|Actual thrust and with an always adapted nozzle|Empenta real i amb tovera sempre adaptada
+Real|Actual|Real
+Flujo de calor en la pared (Bartz)|Wall heat flux (Bartz)|Flux de calor a la paret (Bartz)
+Flujo|Flux|Flux
+Posición (mm)|Position (mm)|Posició (mm)
+Usar relación de áreas *|Use expansion ratio *|Fer servir relació d'àrees *
+Contorno en CSV|Contour as CSV|Contorn en CSV
+Contorno en DXF|Contour as DXF|Contorn en DXF
+Abolladura|Buckling|Abonyegament
+Flexión en la raíz|Root bending|Flexió a l'arrel
+Uniones|Joints|Unions
+Acople del fuselaje|Body coupler|Acoblament del fuselatge
+Reserva pedida|Required margin|Reserva demanada
+Encaje|Engagement|Encaix
+Pared del casquillo|Shoulder wall|Paret del casquet
+Pasadores|Shear pins|Passadors
+Rosca de nailon|Nylon thread|Rosca de niló
+Fuselaje en dos tramos|Body in two sections|Fuselatge en dos trams
+Tornillos|Screws|Cargols
+Rosca|Thread|Rosca
+Tornillos de la bancada|Thrust mount screws|Cargols de la bancada
+Aros pegados|Glued rings|Anells enganxats
+Grosor del aro|Ring thickness|Gruix de l'anell
+Cordón de adhesivo|Adhesive fillet|Cordó d'adhesiu
+Atraviesan el tubo|Through the wall|Travessen el tub
+Cáncamo|Eyebolt|Armella
+Grosor del mamparo|Bulkhead thickness|Gruix de la mampara
+Rotura de la cuerda|Cord breaking load|Trencament de la corda
+Caso de carga|Load case|Cas de càrrega
+Reserva mínima|Minimum safety factor|Reserva mínima
+Espesores y materiales|Thicknesses and materials|Gruixos i materials
+Nominal|Nominal|Nominal
+Maniobra TVC|TVC maneuver|Maniobra TVC
+Fuselaje, 1.ª etapa|Body, 1st stage|Fuselatge, 1a etapa
+Aletas, 1.ª etapa|Fins, 1st stage|Aletes, 1a etapa
+Para ver las cargas de una maniobra, simúlala antes en el complemento TVC.|To see the loads of a maneuver, simulate it first in the TVC add-on.|Per veure les càrregues d'una maniobra, simula-la abans al complement TVC.
+Ir a TVC|Go to TVC|Anar a TVC
+Calculando las cargas de todo el vuelo…|Computing the loads of the whole flight…|Calculant les càrregues de tot el vol…
+El vuelo no llega a tener carga aerodinámica.|The flight never gets aerodynamic load.|El vol no arriba a tenir càrrega aerodinàmica.
+Instante del vuelo|Flight instant|Instant del vol
+Piezas|Parts|Peces
+Espesor (mm)|Thickness (mm)|Gruix (mm)
+Reserva|Safety factor|Reserva
+Falla por|Fails by|Falla per
+Instante (s)|Instant (s)|Instant (s)
+Tensión / admisible (MPa)|Stress / allowable (MPa)|Tensió / admissible (MPa)
+Bastarían (mm)|Enough (mm)|N'hi hauria prou (mm)
+La reserva es cuántas veces cabe la carga máxima antes de romper o abollar. En cohetes pequeños los tubos suelen ir muy sobrados: el espesor lo mandan el manejo, el flameo y las uniones.*|The safety factor is how many times the maximum load fits before breaking or buckling. In small rockets the tubes usually have plenty: handling, flutter and joints decide the thickness.*|La reserva és quantes vegades hi cap la càrrega màxima abans de trencar o abonyegar. En coets petits els tubs solen anar molt sobrats: el gruix el manen la manipulació, el flameig i les unions.*
+No llega a la reserva pedida: *.|Below the required safety factor: *.|No arriba a la reserva demanada: *.
+Tubos y aletas aguantan. Lo más justo: *, con * veces la carga máxima.|Tubes and fins hold. The tightest: *, with * times the maximum load.|Tubs i aletes aguanten. El més just: *, amb * vegades la càrrega màxima.
+más de 50|more than 50|més de 50
+Ir al peor instante|Go to the worst instant|Anar al pitjor instant
+Primera flexión del fuselaje: * Hz al despegue y * Hz al apagado.|First body bending mode: * Hz at liftoff and * Hz at burnout.|Primera flexió del fuselatge: * Hz a l'enlairament i * Hz a l'apagada.
+Cuánto se aprovecha de lo que aguanta|Share of the strength used|Quant s'aprofita del que aguanta
+Límite con tu reserva|Limit with your safety factor|Límit amb la teva reserva
+Momento flector máximo|Max bending moment|Moment flector màxim
+Flector|Bending|Flector
+Uniones*|Joints*|Unions*
+Unión|Joint|Unió
+Qué la carga|What loads it|Què la carrega
+Esfuerzo|Load|Esforç
+Fórmulas de resistencia con valores de catálogo: tornillo inoxidable A2-70, nailon a 60 MPa, epoxi a 14 MPa y borde a 2,5 diámetros. La reserva es contra la rotura. Ensaya el pegado y los pasadores con tus materiales antes de volar.|Strength formulas with catalog values: A2-70 stainless screws, nylon at 60 MPa, epoxy at 14 MPa and edge at 2.5 diameters. The safety factor is against breaking. Test the bonds and pins with your own materials before flying.|Fórmules de resistència amb valors de catàleg: cargol inoxidable A2-70, niló a 60 MPa, epoxi a 14 MPa i vora a 2,5 diàmetres. La reserva és contra el trencament. Assaja l'enganxat i els passadors amb els teus materials abans de volar.
+Volver a dimensionar solas|Size automatically again|Tornar a dimensionar soles
+Ajustar a mano|Adjust by hand|Ajustar a mà
+Por debajo de la reserva de *: *.|Below the safety factor of *: *.|Per sota de la reserva de *: *.
+Tus uniones cumplen la reserva pedida.|Your joints meet the required safety factor.|Les teves unions compleixen la reserva demanada.
+Lo mínimo que cumple una reserva de * con estas cargas.|The minimum that meets a safety factor of * with these loads.|El mínim que compleix una reserva de * amb aquestes càrregues.
+Montaje|Assembly|Muntatge
+Propuesta|Proposal|Proposta
+La carga de separación debe dar al menos * bar en la bodega para romper los pasadores.*|The separation charge must give at least * bar in the bay to break the pins.*|La càrrega de separació ha de donar almenys * bar al compartiment per trencar els passadors.*
+Haz un orificio de ventilación: sin él, el aire atrapado empuja la ojiva con * N en el apogeo y los pasadores aguantan * N.|Drill a vent hole: without it, trapped air pushes the nose cone with * N at apogee and the pins hold * N.|Fes un orifici de ventilació: sense ell, l'aire atrapat empeny l'ogiva amb * N a l'apogeu i els passadors aguanten * N.
+Fuerza lateral máxima|Max side force|Força lateral màxima
+Par del actuador|Actuator torque|Parell de l'actuador
+El par suma la inercia del motor al acelerar y un milímetro de descentrado del empuje. Fricción y mangueras van aparte.|The torque adds the motor inertia when it accelerates and one millimeter of thrust offset. Friction and hoses are separate.|El parell suma la inèrcia del motor en accelerar i un mil·límetre de descentrat de l'empenta. Fricció i mànegues van a part.
+Apertura del paracaídas|Parachute opening|Obertura del paracaigudes
+Tirón del principal, cota alta|Main opening shock, upper bound|Estrebada del principal, cota alta
+En la masa que cuelga|On the hanging mass|A la massa que penja
+Se abre a|Opens at|S'obre a
+Con despliegue progresivo|With progressive deployment|Amb desplegament progressiu
+La cota alta supone que se infla de golpe (factor 1,8). Suele ser la mayor carga que ven los cordinos y los anclajes.|The upper bound assumes it inflates at once (factor 1.8). It is usually the largest load the cords and anchors see.|La cota alta suposa que s'infla de cop (factor 1,8). Sol ser la càrrega més gran que veuen els cordons i els ancoratges.
+Cargas a lo largo del cohete|Loads along the rocket|Càrregues al llarg del coet
+Mach *, q * kPa, ángulo de ataque de cálculo *°, * g de axil y * g de lateral|Mach *, q * kPa, design angle of attack *°, * g axial and * g lateral|Mach *, q * kPa, angle d'atac de càlcul *°, * g d'axial i * g de lateral
+Sección más cargada|Most loaded section|Secció més carregada
+Axil|Axial|Axial
+Maniobra|Maneuver|Maniobra
+Perturbaciones|Disturbances|Pertorbacions
+Requisitos|Requirements|Requisits
+Actuador|Actuator|Actuador
+Ascenso recto|Straight ascent|Ascens recte
+Programa de inclinación|Tilt program|Programa d'inclinació
+Inclinación final|Final tilt|Inclinació final
+Empieza|Starts|Comença
+Termina|Ends|Acaba
+Conservar las aletas|Keep the fins|Conservar les aletes
+Ráfaga|Gust|Ràfega
+Instante de la ráfaga|Gust instant|Instant de la ràfega
+Duración|Duration|Durada
+Desalineación del empuje|Thrust misalignment|Desalineació de l'empenta
+Error máximo|Max error|Error màxim
+Error al apagado|Error at burnout|Error a l'apagada
+Constante de tiempo|Time constant|Constant de temps
+Retardo de cálculo|Computing delay|Retard de càlcul
+Unidad inercial a|Inertial unit at|Unitat inercial a
+% largo|% length|% llargada
+Distancia desde la punta|Distance from the tip|Distància des de la punta
+Filtro de flexión|Bending filter|Filtre de flexió
+Ninguno|None|Cap
+Muesca|Notch|Osca
+Paso bajo|Low-pass|Passabaix
+Sintonía|Tuning|Sintonia
+× frec.|× freq.|× freq.
+Respecto a la frecuencia de flexión calculada|Relative to the computed bending frequency|Respecte a la freqüència de flexió calculada
+Método|Method|Mètode
+LQR programado|Scheduled LQR|LQR programat
+PD por ancho de banda|PD by bandwidth|PD per amplada de banda
+Ancho de banda|Bandwidth|Amplada de banda
+Simulando…|Simulating…|Simulant…
+Simular maniobra|Simulate maneuver|Simular maniobra
+Define la maniobra y simula. El programa linealiza el cabeceo en cada instante, calcula las ganancias, vuela con 6 grados de libertad y busca la deflexión mínima que cumple los requisitos.|Define the maneuver and simulate it. The program linearizes pitch at every instant, computes the gains, flies with 6 degrees of freedom and finds the smallest deflection that meets the requirements.|Defineix la maniobra i simula. El programa linealitza el capcineig a cada instant, calcula els guanys, vola amb 6 graus de llibertat i busca la deflexió mínima que compleix els requisits.
+La línea de puntos es la actitud pedida. La deflexión de la tobera está ampliada cuatro veces para que se vea.|The dotted line is the commanded attitude. Nozzle deflection is magnified four times so you can see it.|La línia de punts és l'actitud demanada. La deflexió de la tovera està ampliada quatre vegades perquè es vegi.
+Qué actuador cumple|Which actuator works|Quin actuador compleix
+Error máximo de actitud, en grados, para cada combinación. En gris, las que no cumplen.|Max attitude error, in degrees, for each combination. In gray, those that fail.|Error màxim d'actitud, en graus, per a cada combinació. En gris, les que no compleixen.
+Cumple la maniobra con un pico de *° de los *° disponibles|Meets the maneuver with a peak of *° out of *° available|Compleix la maniobra amb un pic de *° dels *° disponibles
+No cumple: *|Fails: *|No compleix: *
+Animación de la maniobra|Maneuver animation|Animació de la maniobra
+Deflexión mínima necesaria|Smallest deflection needed|Deflexió mínima necessària
+más de 15°|over 15°|més de 15°
+Margen de fase|Phase margin|Marge de fase
+Margen de ganancia|Gain margin|Marge de guany
+Par estimado|Estimated torque|Parell estimat
+Actitud respecto a la vertical|Attitude from vertical|Actitud respecte a la vertical
+Con TVC|With TVC|Amb TVC
+Sin control|No control|Sense control
+Referencia|Reference|Referència
+Deflexión de la tobera|Nozzle deflection|Deflexió de la tovera
+Deflexión|Deflection|Deflexió
+Tope|Stop|Límit
+Deflexión estática que pide cada causa|Static deflection each cause needs|Deflexió estàtica que demana cada causa
+Viento y ráfaga|Wind and gust|Vent i ràfega
+Programa|Program|Programa
+Desalineación|Misalignment|Desalineació
+Ganancias programadas|Scheduled gains|Guanys programats
+Flexión del fuselaje|Body bending|Flexió del fuselatge
+Se calcula solo con la rigidez de los tubos. Los acoples con holgura bajan la frecuencia y un motor ajustado la sube: por eso se comprueba desde un 30 % menos hasta un 15 % más.|Computed from tube stiffness alone. Loose couplers lower the frequency and a tight motor raises it: that is why it is checked from 30 % lower to 15 % higher.|Es calcula només amb la rigidesa dels tubs. Els acoblaments amb joc baixen la freqüència i un motor ajustat la puja: per això es comprova des d'un 30 % menys fins a un 15 % més.
+El lazo es estable, pero la flexión está cerca del ancho de banda del control. Mide la frecuencia real antes de volar.|The loop is stable, but bending is close to the control bandwidth. Measure the real frequency before flying.|El llaç és estable, però la flexió és a prop de l'amplada de banda del control. Mesura la freqüència real abans de volar.
+La flexión no molesta al control.|Bending does not disturb the control.|La flexió no molesta el control.
+La flexión se acopla con el control y lo vuelve inestable.|Bending couples with the control and makes it unstable.|La flexió s'acobla amb el control i el torna inestable.
+Primera flexión|First bending mode|Primera flexió
+* a * Hz|* to * Hz|* a * Hz
+Veces el ancho de banda|Times the bandwidth|Vegades l'amplada de banda
+Pico en el lazo|Loop peak|Pic al llaç
+Con la frecuencia entre −30 y +15 %|With frequency from −30 to +15 %|Amb la freqüència entre −30 i +15 %
+Estable|Stable|Estable
+Inestable|Unstable|Inestable
+Buscando…|Searching…|Buscant…
+Buscar un arreglo|Find a fix|Buscar un arranjament
+Flexión y ancho de banda del control|Bending and control bandwidth|Flexió i amplada de banda del control
+Forma del modo al despegue|Mode shape at liftoff|Forma del mode a l'enlairament
+Desplazamiento relativo|Relative displacement|Desplaçament relatiu
+Unidad inercial|Inertial unit|Unitat inercial
+Distancia a la punta (cm)|Distance from the tip (cm)|Distància a la punta (cm)
+Chapoteo del propulsante|Propellant slosh|Xipolleig del propel·lent
+Cada depósito se trata como un péndulo (NASA SP-106) sobre un cilindro liso. Los fondos curvos y las paredes internas cambian la frecuencia: con un depósito de más de 2 kg de líquido, ensáyalo.|Each tank is treated as a pendulum (NASA SP-106) in a smooth cylinder. Domed ends and internal walls change the frequency: with more than 2 kg of liquid in a tank, test it.|Cada dipòsit es tracta com un pèndol (NASA SP-106) sobre un cilindre llis. Els fons corbats i les parets internes canvien la freqüència: amb un dipòsit de més de 2 kg de líquid, assaja'l.
+El líquido no desestabiliza el control, ni con depósitos lisos.|The liquid does not destabilize the control, not even with smooth tanks.|El líquid no desestabilitza el control, ni amb dipòsits llisos.
+El líquido del depósito de * desestabiliza el control.|The liquid in the * tank destabilizes the control.|El líquid del dipòsit de * desestabilitza el control.
+Amortiguamiento de un depósito liso|Damping of a smooth tank|Esmorteïment d'un dipòsit llis
+Amortiguamiento necesario|Damping needed|Esmorteïment necessari
+El natural|The natural one|El natural
+Más del 15 %|Over 15 %|Més del 15 %
+Llevar al diseño|Take it to the design|Portar-ho al disseny
+Ganancias en CSV|Gains as CSV|Guanys en CSV
+Sólido propio|Custom solid|Sòlid propi
+N2O y etanol|N2O and ethanol|N2O i etanol
+LOX y etanol|LOX and ethanol|LOX i etanol
+LOX y queroseno|LOX and kerosene|LOX i querosè
+LOX y metano|LOX and methane|LOX i metà
+Diseñando un cohete para * km|Designing a rocket for * km|Dissenyant un coet per a * km
+Cohete que se está probando|Rocket being tried|Coet que s'està provant
+, * cohetes probados|, * rockets tried|, * coets provats
+Cancelar|Cancel|Cancel·lar
+Mejor con *|Better with *|Millor amb *
+una etapa|one stage|una etapa
+dos etapas|two stages|dues etapes
+Diseño listo|Design ready|Disseny llest
+Esto es lo más cerca que llego|This is as close as I get|Això és el més a prop que arribo
+Apogeo|Apogee|Apogeu
+Masa al despegue|Liftoff mass|Massa a l'enlairament
+Mach máximo|Max Mach|Mach màxim
+Una etapa|One stage|Una etapa
+Dos etapas|Two stages|Dues etapes
+No cumple|Not met|No compleix
+Abrir este|Open this one|Obrir aquest
+Cambiar la misión|Change the mission|Canviar la missió
+¿Qué cohete quieres diseñar?|What rocket do you want to design?|Quin coet vols dissenyar?
+Etapas|Stages|Etapes
+O empieza desde|Or start from|O comença des de
+Lienzo en blanco|Blank canvas|Llenç en blanc
+Pieza a pieza, con ayuda en cada paso|Part by part, with help at each step|Peça a peça, amb ajuda a cada pas
+Abrir un archivo|Open a file|Obrir un fitxer
+De este programa (.json) o de OpenRocket (.ork)|From this program (.json) or OpenRocket (.ork)|D'aquest programa (.json) o d'OpenRocket (.ork)
+Escala de alturas: pulsa o arrastra para elegir|Altitude scale: click or drag to choose|Escala d'alçades: clica o arrossega per triar
+Carga útil|Payload|Càrrega útil
+Diámetro de la carga|Payload diameter|Diàmetre de la càrrega
+Largo de la carga|Payload length|Llargada de la càrrega
+Aceleración máxima|Max acceleration|Acceleració màxima
+Que lo decida el programa|Let the program decide|Que ho decideixi el programa
+Una|One|Una
+Dos|Two|Dues
+Diseñar|Design|Dissenyar
+Usar valores por defecto|Use default values|Fer servir valors per defecte
+Seguir con «*»|Continue with “*”|Continuar amb «*»
+*. Lo dejaste guardado en este navegador.|*. You left it saved in this browser.|*. El vas deixar desat en aquest navegador.
+A medias|Unfinished|A mitges
+Pausar|Pause|Pausar
+Reproducir|Play|Reproduir
+Auto|Auto|Auto
+Cd *, CP a * cm, margen * cal|Cd *, CP at * cm, margin * cal|Cd *, CP a * cm, marge * cal
+, salida a * bar con * bar fuera|, exit at * bar with * bar outside|, sortida a * bar amb * bar a fora
+* s: * bar, Kn *, quedan * kg|* s: * bar, Kn *, * kg left|* s: * bar, Kn *, queden * kg
+Diseño|Design|Disseny
+Simulación|Simulation|Simulació
+Optimización|Optimization|Optimització
+Monte Carlo|Monte Carlo|Monte Carlo
+Comparar|Compare|Comparar
+Complementos|Add-ons|Complements
+Nuevo|New|Nou
+Abrir|Open|Obrir
+Guardar|Save|Desar
+Guardar para OpenRocket|Save for OpenRocket|Desar per a OpenRocket
+Informe en PDF|PDF report|Informe en PDF
+Acerca de|About|Quant a
+Nombre del diseño|Design name|Nom del disseny
+Archivo|File|Fitxer
+Deshacer|Undo|Desfer
+Rehacer|Redo|Refer
+Código|Code|Codi
+Cambia cuánta información se ve en toda la aplicación|Changes how much information is shown across the app|Canvia quanta informació es veu a tota l'aplicació
+Ver lo esencial|Show the essentials|Veure l'essencial
+Ver todo|Show all|Veure-ho tot
+No he podido completar el diseño:|I could not finish the design:|No he pogut completar el disseny:
+(modificado)|(modified)|(modificat)
+Aplicados * arreglos.|Applied * fixes.|Aplicats * arranjaments.
+Límite cambiado. Revisa el diseño y aplícalo si te convence.|Limit changed. Review the design and apply it if you like it.|Límit canviat. Revisa el disseny i aplica'l si et convenç.
+Masa mínima para cada altura|Lowest mass for each altitude|Massa mínima per a cada alçada
+Cargado el diseño de * km.|Loaded the * km design.|Carregat el disseny de * km.
+No se ha podido simular:|It could not be simulated:|No s'ha pogut simular:
+Ningún filtro ni posición lo arregla con este ancho de banda. Baja las ganancias, sube el espesor del fuselaje o usa un actuador más rápido.|No filter or position fixes it with this bandwidth. Lower the gains, thicken the body or use a faster actuator.|Cap filtre ni posició ho arregla amb aquesta amplada de banda. Baixa els guanys, puja el gruix del fuselatge o fes servir un actuador més ràpid.
+Unidad inercial al * % del largo|Inertial unit at * % of the length|Unitat inercial al * % de la llargada
+filtro * a * veces la frecuencia|* filter at * times the frequency|filtre * a * vegades la freqüència
+de muesca|notch|d'osca
+paso bajo|low-pass|passabaix
+. Margen de fase: *°.|. Phase margin: *°.|. Marge de fase: *°.
+TVC activado con las ganancias medianas del programa.|TVC turned on with the program's median gains.|TVC activat amb els guanys medians del programa.
+El viento sale del perfil por alturas. Elige «Constante» para girarlo a mano.|The wind comes from the altitude profile. Choose “Constant” to turn it by hand.|El vent surt del perfil per alçades. Tria «Constant» per girar-lo a mà.
+No se ha podido cargar el catálogo de motores.|The motor catalog could not be loaded.|No s'ha pogut carregar el catàleg de motors.
+** calibres|** calibers|** calibres
+Inestable,|Unstable,|Inestable,
+CG al apagado|CG at burnout|CG a l'apagada
+Alzado del cohete|Side view of the rocket|Alçat del coet
+Vista desde la cola|View from the tail|Vista des de la cua
+Envergadura total * cm|Overall span * cm|Envergadura total * cm
+Salida de tobera Ø * mm|Nozzle exit Ø * mm|Sortida de tovera Ø * mm
+Largo de ojiva|Nose length|Llargada d'ogiva
+Largo del fuselaje|Body length|Llargada del fuselatge
+Largo y diámetro final|Length and aft diameter|Llargada i diàmetre final
+Flecha y envergadura|Sweep and span|Fletxa i envergadura
+Ondas de choque a Mach *|Shock waves at Mach *|Ones de xoc a Mach *
+Contorno de la tobera|Nozzle contour|Contorn de la tovera
+Garganta * mm|Throat * mm|Gola * mm
+Salida * mm|Exit * mm|Sortida * mm
+Este navegador no permite gráficos en 3D. Usa la vista en corte.|This browser does not allow 3D graphics. Use the section view.|Aquest navegador no permet gràfics en 3D. Fes servir la vista en tall.
+El navegador no tiene sitio para guardar más. Descarga alguna configuración y bórrala.|The browser has no room to save more. Download a configuration and delete it.|El navegador no té lloc per desar més. Descarrega alguna configuració i esborra-la.
+Tipo de motor|Motor type|Tipus de motor
+Este diseño aún no está guardado|This design is not saved yet|Aquest disseny encara no està desat
+Has cambiado «*»|You changed “*”|Has canviat «*»
+Guardado como «*»|Saved as “*”|Desat com a «*»
+Guárdalo como configuración para poder simular y comparar varias.|Save it as a configuration to simulate and compare several.|Desa'l com a configuració per poder simular i comparar-ne diverses.
+* de * a **|* from * to **|* de * a **
+y * cambios más|and * more changes|i * canvis més
+Cambios en el lanzamiento o en las masas.|Changes in launch or masses.|Canvis en el llançament o en les masses.
+configuración guardada|saved configuration|configuració desada
+configuraciones guardadas|saved configurations|configuracions desades
+límite no se cumple|limit not met|límit no es compleix
+límites no se cumplen|limits not met|límits no es compleixen
+Volver a la guardada|Back to the saved one|Tornar a la desada
+Ver guardadas|See saved|Veure desades
+Comprobar|Check|Comprovar
+Comprobar y guardar|Check and save|Comprovar i desar
+No se puede calcular el diseño|The design cannot be computed|No es pot calcular el disseny
+no se cumple|not met|no es compleix
+Todo cabe y se puede construir|Everything fits and can be built|Tot hi cap i es pot construir
+Falta motor|Motor missing|Falta motor
+* de * km|* of * km|* de * km
+Estable en toda la misión|Stable through the whole mission|Estable en tota la missió
+* límites cumplidos|* limits met|* límits complerts
+Comprobando…|Checking…|Comprovant…
+Volando la misión completa|Flying the whole mission|Volant la missió completa
+Hay algo que impide volar así|Something stops it from flying like this|Hi ha alguna cosa que impedeix volar així
+Vuela, con avisos|It flies, with warnings|Vola, amb avisos
+Todo correcto|All good|Tot correcte
+Nombre de la configuración|Configuration name|Nom de la configuració
+Guardar como nueva|Save as new|Desar com a nova
+Actualizar «*»|Update “*”|Actualitzar «*»
+Guardar como otro cohete|Save as another rocket|Desar com un altre coet
+Configuración|Configuration|Configuració
+Corte|Section|Tall
+Exterior|Exterior|Exterior
+3D abierto|3D open|3D obert
+Desde la cola|From the tail|Des de la cua
+Lienzo en blanco. Abre la ayuda y te guía paso a paso.|Blank canvas. Open Help and it guides you step by step.|Llenç en blanc. Obre l'ajuda i et guia pas a pas.
+A los * s: *, Mach *, * kg, **|At * s: *, Mach *, * kg, **|Als * s: *, Mach *, * kg, **
+queda el * % del propulsante|* % of the propellant left|queda el * % del propel·lent
+sin propulsante|no propellant left|sense propel·lent
+, casi sin aire|, almost no air|, quasi sense aire
+Arrastra para girarlo, rueda para acercarte.|Drag to rotate, wheel to zoom.|Arrossega per girar-lo, roda per acostar-te.
+Pulsa una pieza para editarla. Pulsa un momento del vuelo para ver qué vuela y si es estable.|Click a part to edit it. Click a moment of the flight to see what is flying and whether it is stable.|Clica una peça per editar-la. Clica un moment del vol per veure què vola i si és estable.
+En la rampa|On the pad|A la rampa
+Volando la misión para comprobar cada momento|Flying the mission to check every moment|Volant la missió per comprovar cada moment
+, el mínimo|, the minimum|, el mínim
+Inestable: el margen baja a * calibres|Unstable: the margin drops to * calibers|Inestable: el marge baixa a * calibres
+Sin control: con el motor apagado el TVC no actúa y el margen es *|No control: with the motor off TVC does nothing and the margin is *|Sense control: amb el motor apagat el TVC no actua i el marge és *
+Margen por debajo del mínimo: * calibres|Margin below the minimum: * calibers|Marge per sota del mínim: * calibres
+Demasiado estable: * calibres, se girará hacia el viento|Overstable: * calibers, it will turn into the wind|Massa estable: * calibres, es girarà cap al vent
+Ángulo de ataque de *°|Angle of attack of *°|Angle d'atac de *°
+El giro coincide con el cabeceo y puede amplificar la oscilación|Spin matches pitch and may amplify the oscillation|El gir coincideix amb el capcineig i pot amplificar l'oscil·lació
+Las dos etapas|Both stages|Les dues etapes
+Segunda etapa|Second stage|Segona etapa
+Con motor|Motor on|Amb motor
+Estabilidad en toda la misión|Stability through the whole mission|Estabilitat en tota la missió
+Se comprueba cada instante, desde el raíl hasta el apogeo. Pulsa en la gráfica para ver el cohete en ese momento.|Every instant is checked, from the rail to apogee. Click the chart to see the rocket at that moment.|Es comprova cada instant, des del raïl fins a l'apogeu. Clica la gràfica per veure el coet en aquell moment.
+Máximo|Maximum|Màxim
+De * a * s*, Mach * en lo peor.|From * to * s*, Mach * at its worst.|De * a * s*, Mach * en el pitjor.
+Verlo|See it|Veure-ho
+*: estable de principio a fin|*: stable from start to finish|*: estable de principi a fi
+Entre * y * calibres, lo más justo a los * s.|Between * and * calibers, tightest at * s.|Entre * i * calibres, el més just als * s.
+Dónde están el CG y el CP en cada instante|Where CG and CP are at each instant|On són el CG i el CP a cada instant
+CG y CP desde la punta|CG and CP from the tip|CG i CP des de la punta
+Qué quieres variar|What to vary|Què vols variar
+Qué quieres ver|What to show|Què vols veure
+Prueba * opciones, una por una.|Tries * options, one by one.|Prova * opcions, una per una.
+Desde|From|Des de
+Hasta|To|Fins a
+Simulaciones|Simulations|Simulacions
+Simulaciones: *|Simulations: *|Simulacions: *
+Ahora vale * *. *|Now it is * *. *|Ara val * *. *
+Objetivo|Target|Objectiu
+Ahora|Now|Ara
+Elegida|Selected|Triada
+Opción|Option|Opció
+Barrido de *|Sweep of *|Escombrat de *
+Variante|Variant|Variant
+Margen mín.|Min. margin|Marge mín.
+Volando * de *…|Flying * of *…|Volant * de *…
+* vuelos. Pulsa una fila para destacarla.|* flights. Click a row to highlight it.|* vols. Clica una fila per destacar-la.
+Altura de cada variante|Altitude of each variant|Alçada de cada variant
+Volando las variantes|Flying the variants|Volant les variants
+No se puede construir|Cannot be built|No es pot construir
+El número de cada punto es el de la tabla.*|Each point's number matches the table.*|El número de cada punt és el de la taula.*
+En cada grano la garganta se ajusta a 45 bar.|In each grain the throat is set for 45 bar.|En cada gra la gola s'ajusta a 45 bar.
+Guardar todas como configuraciones|Save all as configurations|Desar-les totes com a configuracions
+Margen mínimo|Minimum margin|Marge mínim
+Cumple los límites habituales|Meets the usual limits|Compleix els límits habituals
+No se puede calcular.|Cannot be computed.|No es pot calcular.
+Volando|Flying|Volant
+Configuraciones guardadas|Saved configurations|Configuracions desades
+Aún no hay ninguna. Guarda el diseño actual, cambia el grano, la tobera o las aletas, y vuelve a guardar: aquí las verás todas juntas y podrás comparar sus vuelos.|None yet. Save the current design, change the grain, nozzle or fins, and save again: here you will see them all together and compare their flights.|Encara no n'hi ha cap. Desa el disseny actual, canvia el gra, la tovera o les aletes, i torna a desar: aquí les veuràs totes juntes i podràs comparar-ne els vols.
+Guardar el diseño actual|Save the current design|Desar el disseny actual
+Hacer un barrido|Run a sweep|Fer un escombrat
+Marca las que quieras ver juntas.|Tick the ones you want to see together.|Marca les que vulguis veure juntes.
+abierta|open|oberta
+Hacer cohete aparte|Make it a separate rocket|Fer-ne un coet a part
+Borrar|Delete|Esborrar
+Barrido|Sweep|Escombrat
+Configuraciones*|Configurations*|Configuracions*
+Ejemplos|Examples|Exemples
+* (abierto)|* (open)|* (obert)
+Guardadas|Saved|Desades
+* (archivo)|* (file)|* (fitxer)
+Diseño *|Design *|Disseny *
+No se puede dibujar.|Cannot be drawn.|No es pot dibuixar.
+No se puede calcular uno de los dos: *|One of the two cannot be computed: *|No es pot calcular un dels dos: *
+Volando los dos cohetes|Flying both rockets|Volant els dos coets
+Coeficiente de resistencia|Drag coefficient|Coeficient de resistència
+igual|same|igual
+En qué se diferencian al volar|How they differ in flight|En què es diferencien en volar
+La barra va hacia el que tiene más. En verde, el mejor cuando está claro. Pulsa una fila para ver su curva.|The bar points to the one that has more. In green, the better one when it is clear. Click a row to see its curve.|La barra va cap al que en té més. En verd, el millor quan és clar. Clica una fila per veure'n la corba.
+En qué se diferencia el diseño|How the designs differ|En què es diferencia el disseny
+Los dos cohetes subiendo a la vez|Both rockets climbing at once|Els dos coets pujant alhora
+Pausa|Pause|Pausa
+Lanzar los dos|Launch both|Llançar tots dos
+Copiar al mío|Copy to mine|Copiar al meu
+Las piezas son iguales: solo cambian masas o lanzamiento.|The parts are the same: only masses or launch change.|Les peces són iguals: només canvien masses o llançament.
+Comparar dos cohetes|Compare two rockets|Comparar dos coets
+Intercambiar|Swap|Intercanviar
+Toberas|Nozzles|Toveres
+Contorno, adaptación con la altura, desprendimiento, erosión de garganta y flujo de calor.|Contour, altitude adaptation, flow separation, throat erosion and heat flux.|Contorn, adaptació amb l'alçada, despreniment, erosió de gola i flux de calor.
+Control por tobera orientable: ganancias, actuador, flexión y chapoteo para una maniobra.|Gimbaled nozzle control: gains, actuator, bending and slosh for a maneuver.|Control per tovera orientable: guanys, actuador, flexió i xipolleig per a una maniobra.
+Cargas en vuelo, reserva de cada tubo y aleta, tornillos, encajes y paracaídas.|Flight loads, safety factor of each tube and fin, screws, couplers and parachutes.|Càrregues en vol, reserva de cada tub i aleta, cargols, encaixos i paracaigudes.
+Vuelos reales|Real flights|Vols reals
+Comparación con 13 cohetes que han volado, y con el tuyo si tienes el altímetro.|Comparison with 13 rockets that have flown, and with yours if you have the altimeter data.|Comparació amb 13 coets que han volat, i amb el teu si tens l'altímetre.
+Necesita grano propio o motor líquido|Needs a custom grain or a liquid engine|Necessita gra propi o motor líquid
+Adaptada a *|Adapted at *|Adaptada a *
+ninguna altura|no altitude|cap alçada
+Lista para analizar|Ready to analyze|Llesta per analitzar
+Cumple la maniobra|Meets the maneuver|Compleix la maniobra
+No cumple la maniobra|Fails the maneuver|No compleix la maniobra
+Activado en el diseño|On in the design|Activat al disseny
+Sin simular|Not simulated|Sense simular
+Reserva mínima: fuselaje *, aletas *|Lowest safety factor: body *, fins *|Reserva mínima: fuselatge *, aletes *
+Necesita un cohete que vuele|Needs a rocket that flies|Necessita un coet que voli
+Error medio de apogeo: 5 %|Average apogee error: 5 %|Error mitjà d'apogeu: 5 %
+Análisis a fondo que usan el mismo diseño. Lo que cambies en ellos se queda en el cohete.|In-depth analysis on the same design. What you change there stays in the rocket.|Anàlisi a fons amb el mateix disseny. El que hi canviïs es queda al coet.
+Todos|All|Tots
+Para que vuele|To make it fly|Perquè voli
+Para que vuele bien|To make it fly well|Perquè voli bé
+Antes de lanzar|Before launch|Abans de llançar
+De 3 a 5 veces el diámetro. Von Kármán va bien si pasas de Mach 0,8.|3 to 5 times the diameter. Von Kármán works well above Mach 0.8.|De 3 a 5 vegades el diàmetre. Von Kármán va bé si passes de Mach 0,8.
+Pon el diámetro según la carga y el motor. El largo se ajusta solo si lo dejas en automático.|Set the diameter from the payload and motor. The length adjusts itself if you leave it on automatic.|Posa el diàmetre segons la càrrega i el motor. La llargada s'ajusta sola si la deixes en automàtic.
+Carga útil y electrónica|Payload and electronics|Càrrega útil i electrònica
+Añade lo que lleva dentro, con su masa y su sitio: mueve el centro de gravedad.|Add what goes inside, with its mass and place: it moves the center of gravity.|Afegeix el que porta a dins, amb la seva massa i el seu lloc: mou el centre de gravetat.
+Añadir una masa|Add a mass|Afegir una massa
+Elige uno comercial, diseña tu grano o un motor líquido.|Pick a commercial one, design your own grain or a liquid engine.|Tria'n un de comercial, dissenya el teu gra o un motor líquid.
+Aletas o TVC|Fins or TVC|Aletes o TVC
+Hacen que el centro de presión quede detrás del de gravedad.|They keep the center of pressure behind the center of gravity.|Fan que el centre de pressió quedi darrere del de gravetat.
+Poner 4 aletas|Add 4 fins|Posar 4 aletes
+Ahora llega al suelo a *. Lo normal es de 5 a 8 m/s.|It reaches the ground at *. 5 to 8 m/s is normal.|Ara arriba a terra a *. El normal és de 5 a 8 m/s.
+Sin paracaídas no se recupera.|Without a parachute you do not get it back.|Sense paracaigudes no es recupera.
+Dimensionarlo|Size it|Dimensionar-lo
+Calculando el vuelo…|Computing the flight…|Calculant el vol…
+*, de * a * s.|*, from * to * s.|*, de * a * s.
+Llegar a * km|Reach * km|Arribar a * km
+Ahora sube a *. Cambia de motor, aligera o deja que lo haga el optimizador.|It reaches * now. Change the motor, make it lighter or let the optimizer do it.|Ara puja a *. Canvia de motor, alleugereix o deixa que ho faci l'optimitzador.
+Que lo haga el optimizador|Let the optimizer do it|Que ho faci l'optimitzador
+Sale rápido del raíl|Leaves the rail fast|Surt ràpid del raïl
+Sale a * con empuje/peso de *. Alarga el raíl o usa más empuje al principio.|It leaves at * with thrust-to-weight of *. Use a longer rail or more thrust at the start.|Surt a * amb empenta/pes de *. Allarga el raïl o posa més empenta al principi.
+Aguanta el vuelo|Survives the flight|Aguanta el vol
+No llega en: *. Sube espesores o cambia de material.|Falls short in: *. Make it thicker or change the material.|No arriba en: *. Puja gruixos o canvia de material.
+Otros límites|Other limits|Altres límits
+No se cumple: *.|Not met: *.|No es compleix: *.
+Se puede construir|It can be built|Es pot construir
+Lugar de lanzamiento|Launch site|Lloc de llançament
+Con una base elegida ves las caídas sobre el mapa real, las poblaciones cercanas y la previsión de viento.|With a base chosen you see the landings on the real map, nearby towns and the wind forecast.|Amb una base triada veus les caigudes sobre el mapa real, les poblacions properes i la previsió de vent.
+El radio que te da el campo de vuelo. El programa te dirá qué parte de las caídas queda fuera.|The radius your launch field gives you. The program tells you what share of landings falls outside.|El radi que et dona el camp de vol. El programa et dirà quina part de les caigudes queda fora.
+Miles de vuelos con las incertidumbres de fabricación y viento, para saber dónde puede caer.|Thousands of flights with manufacturing and wind uncertainty, to know where it may land.|Milers de vols amb les incerteses de fabricació i vent, per saber on pot caure.
+Configuración guardada|Configuration saved|Configuració desada
+Guárdala para poder volver a ella y compararla.|Save it so you can come back to it and compare it.|Desa-la per poder tornar-hi i comparar-la.
+Elige una pieza en el dibujo o en la lista de la izquierda y cambia sus medidas a la derecha. Debajo del dibujo tienes cada momento del vuelo con su margen de estabilidad.|Pick a part in the drawing or the list on the left and change its sizes on the right. Below the drawing is every moment of the flight with its stability margin.|Tria una peça al dibuix o a la llista de l'esquerra i canvia'n les mides a la dreta. Sota el dibuix tens cada moment del vol amb el seu marge d'estabilitat.
+Elige el tipo de motor y ajusta el grano o la cámara. Las curvas se rehacen al momento. Cuando te convenza, guarda la configuración y prueba otra.|Choose the motor type and adjust the grain or chamber. The curves update at once. When you like it, save the configuration and try another.|Tria el tipus de motor i ajusta el gra o la cambra. Les corbes es refan al moment. Quan et convenci, desa la configuració i prova'n una altra.
+Mueve el Mach para ver las ondas de choque y cómo cambian la resistencia y el centro de presión.|Move the Mach number to see the shock waves and how drag and center of pressure change.|Mou el Mach per veure les ones de xoc i com canvien la resistència i el centre de pressió.
+En Vuelo ves la misión completa. En Barrido cambias una variable y comparas todos los vuelos. En Configuraciones están las que has guardado.|Flight shows the whole mission. Sweep changes one variable and compares all the flights. Configurations holds the ones you saved.|A Vol veus la missió completa. A Escombrat canvies una variable i compares tots els vols. A Configuracions hi ha les que has desat.
+Dile qué buscas, qué puede cambiar y qué límites respetar. Puedes encadenar varios pasos: primero las aletas, luego el motor y al final todo junto.|Tell it what you want, what can change and which limits to respect. You can chain steps: fins first, then the motor and finally everything together.|Digues-li què busques, què pot canviar i quins límits respectar. Pots encadenar diversos passos: primer les aletes, després el motor i al final tot junt.
+Elige una base, fija la zona de seguridad y mira dónde caería en miles de vuelos.|Pick a base, set the safety zone and see where it would land over thousands of flights.|Tria una base, fixa la zona de seguretat i mira on cauria en milers de vols.
+Elige dos diseños, lánzalos a la vez y pulsa cualquier fila para ver su curva.|Pick two designs, launch them together and click any row to see its curve.|Tria dos dissenys, llança'ls alhora i clica qualsevol fila per veure'n la corba.
+Llévame|Take me there|Porta-m'hi
+Ayuda|Help|Ajuda
+*, * de * hechas|*, * of * done|*, * de * fetes
+Palabras clave|Key words|Paraules clau
+, centro de gravedad.|, center of gravity.|, centre de gravetat.
+, centro de presión: donde empuja el aire.|, center of pressure: where the air pushes.|, centre de pressió: on empeny l'aire.
+, la distancia entre los dos medida en diámetros (calibres). Entre 1,5 y 4 el cohete corrige su rumbo sin girarse demasiado hacia el viento.|, the distance between the two measured in diameters (calibers). Between 1.5 and 4 the rocket corrects its course without turning too much into the wind.|, la distància entre tots dos mesurada en diàmetres (calibres). Entre 1,5 i 4 el coet corregeix el seu rumb sense girar-se massa cap al vent.
+* por resolver|* to sort out|* per resoldre
+Queda una cosa|One thing left|Queda una cosa
+Quedan * cosas|* things left|Queden * coses
+No falta nada imprescindible|Nothing essential is missing|No falta res imprescindible
+Si quieres afinar|If you want to refine|Si vols afinar
+Lo siguiente|Next|El següent
+En esta pestaña|On this tab|En aquesta pestanya
+Guardada «*».|Saved “*”.|Desada «*».
+Actualizada «*».|Updated “*”.|Actualitzada «*».
+Guardado como el cohete «*».|Saved as the rocket “*”.|Desat com el coet «*».
+Abierta «*».|Opened “*”.|Oberta «*».
+¿Borrar «*»?|Delete “*”?|Esborrar «*»?
+Se borra de este navegador y no se puede recuperar.|It is deleted from this browser and cannot be recovered.|S'esborra d'aquest navegador i no es pot recuperar.
+Creado el cohete «*».|Created the rocket “*”.|Creat el coet «*».
+El diseño usa ahora *.|The design now uses *.|El disseny fa servir ara *.
+* configuraciones guardadas.|* configurations saved.|* configuracions desades.
+* no cambia con el tiempo: no tiene curva.|* does not change over time: it has no curve.|* no canvia amb el temps: no té corba.
+*: ** copiado a tu diseño.|*: ** copied to your design.|*: ** copiat al teu disseny.
+Alcolea de Cinca (SpainRocketry), Huesca|Alcolea de Cinca (SpainRocketry), Huesca|Alcolea de Cinca (SpainRocketry), Osca
+Andøya Space, Noruega|Andøya Space, Norway|Andøya Space, Noruega
+Esrange, Suecia|Esrange, Sweden|Esrange, Suècia
+Mojave (RRS y FAR), California|Mojave (RRS and FAR), California|Mojave (RRS i FAR), Califòrnia
+Spaceport America, Nuevo México|Spaceport America, New Mexico|Spaceport America, Nou Mèxic
+Datos de|Data from|Dades de
+Colaboradores de OpenStreetMap|OpenStreetMap contributors|Col·laboradors d'OpenStreetMap
+Edificios o zona habitada|Buildings or populated area|Edificis o zona habitada
+Carretera o tren|Road or railway|Carretera o tren
+Mar o agua|Sea or water|Mar o aigua
+Campo libre|Open country|Camp lliure
+Sin datos|No data|Sense dades
+Cargando mapa, * de *|Loading map, * of *|Carregant mapa, * de *
+El servidor del mapa no responde|The map server is not responding|El servidor del mapa no respon
+Zona de seguridad, * km|Safety zone, * km|Zona de seguretat, * km
+Raíl|Rail|Raïl
+Viento: arrastra para girarlo|Wind: drag to turn it|Vent: arrossega per girar-lo
+Rumbo del raíl: arrastra para girarlo|Rail heading: drag to turn it|Rumb del raïl: arrossega per girar-lo
+Viento de *°, * m/s|Wind from *°, * m/s|Vent de *°, * m/s
+Raíl *°|Rail *°|Raïl *°
+el servidor del mapa no responde|the map server is not responding|el servidor del mapa no respon
+Lo más ligero|Lightest|El més lleuger
+La menor masa al despegar que llegue a la altura|The lowest liftoff mass that reaches the altitude|La menor massa a l'enlairament que arribi a l'alçada
+Lo más alto|Highest|El més alt
+El mayor apogeo dentro de los límites|The highest apogee within the limits|L'apogeu més alt dins dels límits
+Clavar la altura|Hit the altitude|Clavar l'alçada
+Quedarse lo más cerca posible del objetivo|Stay as close as possible to the target|Quedar-se tan a prop com es pugui de l'objectiu
+El motor más pequeño|Smallest motor|El motor més petit
+El menor impulso total|The lowest total impulse|El menor impuls total
+Lo más corto|Shortest|El més curt
+La menor longitud|The shortest length|La menor longitud
+Lo más aerodinámico|Most aerodynamic|El més aerodinàmic
+La menor resistencia en transónico|The lowest transonic drag|La menor resistència en transsònic
+Poco|A little|Poc
+Bastante|Quite a bit|Bastant
+Mucho|A lot|Molt
+Rápido|Fast|Ràpid
+Normal|Normal|Normal
+A fondo|Thorough|A fons
+Criterio a medida|Custom objective|Criteri a mida
+Valor actual|Current value|Valor actual
+ahora *|now *|ara *
+Usar este límite|Use this limit|Fer servir aquest límit
+Hace falta un cohete que vuele. Ponle motor y vuelve.|You need a rocket that flies. Add a motor and come back.|Cal un coet que voli. Posa-li motor i torna.
++ Añadir paso|+ Add step|+ Afegir pas
+sin variables|no variables|sense variables
+1. Qué buscas|1. What you want|1. Què busques
+A medida|Custom|A mida
+Varias magnitudes con pesos|Several quantities with weights|Diverses magnituds amb pesos
+Llegar al menos a|Reach at least|Arribar almenys a
+2. Qué puede cambiar|2. What can change|2. Què pot canviar
+Cuánto se puede alejar del diseño actual|How far it can move from the current design|Quant es pot allunyar del disseny actual
+Elegir variables y sus intervalos|Choose variables and their ranges|Triar variables i els seus intervals
+y * más|and * more|i * més
+se queda como está|stays as it is|es queda com està
+3. Qué hay que respetar|3. What to respect|3. Què cal respectar
+Mueve cada límite. La raya vertical es lo que tienes ahora.|Move each limit. The vertical mark is what you have now.|Mou cada límit. La ratlla vertical és el que tens ara.
+Buscará **, moviendo * * y respetando * límites.|It will look for the **, moving * * and respecting * limits.|Buscarà **, movent * * i respectant * límits.
+, llegando a * km|, reaching * km|, arribant a * km
+Hará * pasos seguidos. Cada uno parte del mejor cohete del anterior.|It will run * steps in a row. Each one starts from the best rocket of the previous one.|Farà * passos seguits. Cadascun surt del millor coet de l'anterior.
+Diseño que se está probando|Design being tried|Disseny que s'està provant
+Parar y quedarme con el mejor|Stop and keep the best one|Aturar i quedar-me amb el millor
+4. Lanzar|4. Run|4. Llançar
+Cuánto buscar|How hard to search|Quant buscar
+Exigir que lo cumpla también en Monte Carlo|Require it in Monte Carlo too|Exigir que ho compleixi també a Monte Carlo
+Vuelos por diseño|Flights per design|Vols per disseny
+Probabilidad de cumplir|Probability of meeting them|Probabilitat de complir
+Hacer los * pasos|Run the * steps|Fer els * passos
+Optimizar|Optimize|Optimitzar
+unos * s|about * s|uns * s
+unos * min|about * min|uns * min
+Un paso basta para empezar. Encadena varios si quieres ir por partes.|One step is enough to start. Chain several to go part by part.|Un pas n'hi ha prou per començar. Encadena'n diversos si vols anar per parts.
+Explorar|Explore|Explorar
+Plan por partes|Part-by-part plan|Pla per parts
+Quitar este paso|Remove this step|Treure aquest pas
+Qué variable influye más|Which variable matters most|Quina variable influeix més
+1.ª etapa|1st stage|1a etapa
+Plan de tres pasos: aletas, motor y repaso de todo. Cámbialo como quieras.|Three-step plan: fins, motor and a final pass on everything. Change it as you like.|Pla de tres passos: aletes, motor i repàs de tot. Canvia'l com vulguis.
+Condiciones buenas|Good conditions|Condicions bones
+Al límite|Borderline|Al límit
+No lanzar|Do not launch|No llançar
+Elige antes un lugar de lanzamiento.|Pick a launch site first.|Tria abans un lloc de llançament.
+Altitud del lugar puesta a * m, según el modelo de terreno.|Site altitude set to * m, from the terrain model.|Altitud del lloc posada a * m, segons el model de terreny.
+la respuesta no trae datos de altura|the response has no data at altitude|la resposta no porta dades d'alçada
+No he podido descargar la previsión (|I could not download the forecast (|No he pogut descarregar la previsió (
+no responde|not responding|no respon
+). Prueba en un rato o carga tu propio perfil.|). Try again later or load your own profile.|). Prova d'aquí a una estona o carrega el teu perfil.
+Sin escenarios para esa hora: uso la previsión única.|No scenarios for that hour: using the single forecast.|Sense escenaris per a aquesta hora: faig servir la previsió única.
+Constante|Constant|Constant
+Previsión|Forecast|Previsió
+Mi perfil|My profile|El meu perfil
+Previsión única|Single forecast|Previsió única
+, * escenarios|, * scenarios|, * escenaris
+Viento previsto por alturas para los próximos cinco días.|Forecast wind by altitude for the next five days.|Vent previst per alçades per als propers cinc dies.
+Esa hora ya ha pasado: actualiza la previsión.|That hour has passed: update the forecast.|Aquesta hora ja ha passat: actualitza la previsió.
+Descargando…|Downloading…|Descarregant…
+Actualizar|Update|Actualitzar
+Descargar previsión|Download forecast|Descarregar previsió
+Elige primero una base o unas coordenadas.|Pick a base or coordinates first.|Tria primer una base o unes coordenades.
+*: * alturas, hasta * km.|*: * levels, up to * km.|*: * alçades, fins a * km.
+Perfil propio|Own profile|Perfil propi
+CSV con altura sobre el raíl, velocidad y dirección, o un sondeo de la Universidad de Wyoming.|CSV with height above the rail, speed and direction, or a University of Wyoming sounding.|CSV amb alçada sobre el raïl, velocitat i direcció, o un sondeig de la Universitat de Wyoming.
+Cambiar archivo|Change file|Canviar fitxer
+Abrir perfil|Open profile|Obrir perfil
+un * % cae sobre edificios o zona habitada|* % land on buildings or populated areas|un * % cau sobre edificis o zona habitada
+Próximos días|Next days|Propers dies
+Viento a 10 m, en m/s. Pulsa una hora para volar con ella.|Wind at 10 m, in m/s. Click an hour to fly with it.|Vent a 10 m, en m/s. Clica una hora per volar amb ella.
+Buenas|Good|Bones
+Apagado: de noche|Dimmed: at night|Apagat: de nit
+Datos: * (CC BY 4.0)|Data: * (CC BY 4.0)|Dades: * (CC BY 4.0)
+*: **. Viento * m/s del *, rachas *. El 95 % cae a menos de * km.|*: **. Wind * m/s from *, gusts *. 95 % land within * km.|*: **. Vent * m/s del *, ràfegues *. El 95 % cau a menys de * km.
+Viento de * m/s, salida del raíl con ángulo de ataque aceptable*.|Wind of * m/s, acceptable angle of attack off the rail*.|Vent de * m/s, sortida del raïl amb angle d'atac acceptable*.
+y caídas dentro de la zona de seguridad|and landings inside the safety zone|i caigudes dins de la zona de seguretat
+Falta fijar una zona de seguridad o elegir el lugar para mirar las poblaciones.|Set a safety zone or pick the site to check nearby towns.|Falta fixar una zona de seguretat o triar el lloc per mirar les poblacions.
+Viento por alturas|Wind by altitude|Vent per alçades
+Velocidad (m/s)|Speed (m/s)|Velocitat (m/s)
+km sobre el raíl|km above the rail|km sobre el raïl
+* La flecha indica hacia dónde sopla y la letra, de dónde viene.*|* The arrow shows where it blows to and the letter, where it comes from.*|* La fletxa indica cap on bufa i la lletra, d'on ve.*
+La banda contiene el 90 % de los * escenarios. Cada vuelo de Monte Carlo usa uno entero.|The band holds 90 % of the * scenarios. Each Monte Carlo flight uses a whole one.|La banda conté el 90 % dels * escenaris. Cada vol de Monte Carlo en fa servir un de sencer.
+Cada vuelo añade un error local al perfil.|Each flight adds a local error to the profile.|Cada vol afegeix un error local al perfil.
+Datos: * (CC BY 4.0).|Data: * (CC BY 4.0).|Dades: * (CC BY 4.0).
+Error de apogeo en cada vuelo|Apogee error in each flight|Error d'apogeu en cada vol
+Error de apogeo (%)|Apogee error (%)|Error d'apogeu (%)
+Con un solo vuelo la corrección absorbe también el error de empuje, de masa y de viento. Con dos o tres vuelos del mismo cohete empieza a ser fiable.|With a single flight the correction also absorbs thrust, mass and wind errors. With two or three flights of the same rocket it starts to be reliable.|Amb un sol vol la correcció absorbeix també l'error d'empenta, de massa i de vent. Amb dos o tres vols del mateix coet comença a ser fiable.
+Llegó a * m; el programa daba * m*|It reached * m; the program gave * m*|Va arribar a * m; el programa donava * m*
+Coincide multiplicando la resistencia por *.|It matches when drag is multiplied by *.|Coincideix multiplicant la resistència per *.
+Ni cambiando mucho la resistencia se llega a ese apogeo: revisa masa, motor e inclinación.|Even a large drag change does not reach that apogee: check mass, motor and tilt.|Ni canviant molt la resistència s'arriba a aquest apogeu: revisa massa, motor i inclinació.
+Tu vuelo y la simulación|Your flight and the simulation|El teu vol i la simulació
+Altímetro|Altimeter|Altímetre
+Sin corregir|Uncorrected|Sense corregir
+Corregido|Corrected|Corregit
+Usar esta corrección en el diseño|Use this correction in the design|Fer servir aquesta correcció al disseny
+Abrir otro vuelo|Open another flight|Obrir un altre vol
+Abre el CSV del altímetro de un vuelo de|Open the altimeter CSV of a flight of|Obre el CSV de l'altímetre d'un vol de
+. El programa lo compara con la simulación y calcula cuánto corregir la resistencia.|. The program compares it with the simulation and works out how much to correct the drag.|. El programa el compara amb la simulació i calcula quant cal corregir la resistència.
+Vale cualquier CSV con tiempo y altura, en metros o pies.|Any CSV with time and height works, in meters or feet.|Val qualsevol CSV amb temps i alçada, en metres o peus.
+Ajustando…|Fitting…|Ajustant…
+Abrir CSV del altímetro|Open altimeter CSV|Obrir CSV de l'altímetre
+Comparación con vuelos reales|Comparison with real flights|Comparació amb vols reals
+* cohetes de equipos universitarios, de * m a * km, con su altímetro, su motor y la atmósfera del día. Este programa calcula la resistencia con la geometría y un 13 % por piezas sueltas; RocketPy usa la curva que da cada equipo.|* university team rockets, from * m to * km, with their altimeter, motor and the atmosphere of the day. This program computes drag from the geometry plus 13 % for loose parts; RocketPy uses the curve each team provides.|* coets d'equips universitaris, de * m a * km, amb el seu altímetre, el seu motor i l'atmosfera del dia. Aquest programa calcula la resistència amb la geometria i un 13 % per peces soltes; RocketPy fa servir la corba que dona cada equip.
+Este programa|This program|Aquest programa
+Medido * m, simulado * ± * m (95 %), RocketPy * m. Mach *.*|Measured * m, simulated * ± * m (95 %), RocketPy * m. Mach *.*|Mesurat * m, simulat * ± * m (95 %), RocketPy * m. Mach *.*
+Tabla completa y método|Full table and method|Taula completa i mètode
+Medido (m)|Measured (m)|Mesurat (m)
+Este programa (m)|This program (m)|Aquest programa (m)
+Error|Error|Error
+Masas, motores, atmósfera y apogeos medidos: ejemplos publicados por|Masses, motors, atmosphere and measured apogees: examples published by|Masses, motors, atmosfera i apogeus mesurats: exemples publicats per
+(MIT), con permiso de cada equipo. Los equipos no publican el grosor ni el canto de las aletas ni el acabado: se han supuesto 4 mm, canto redondeado y 30 µm, iguales para todos. Se añade un 13 % de resistencia por guías, tornillos y juntas, ajustado con estos mismos vuelos (sin él, el apogeo sale un 4 % alto de media). Con otros valores razonables, el error medio va del 5 al 8 %. Trece vuelos de subsónico a Mach 1,4 no validan el programa a Mach 3 ni la caída.|(MIT), with each team's permission. The teams do not publish fin thickness, edges or finish: 4 mm, rounded edges and 30 µm are assumed, the same for all. 13 % drag is added for guides, screws and joints, fitted with these same flights (without it, apogee comes out 4 % high on average). With other reasonable values the average error goes from 5 to 8 %. Thirteen flights from subsonic to Mach 1.4 do not validate the program at Mach 3 or the descent.|(MIT), amb permís de cada equip. Els equips no publiquen el gruix ni el cantell de les aletes ni l'acabat: s'han suposat 4 mm, cantell arrodonit i 30 µm, iguals per a tots. S'afegeix un 13 % de resistència per guies, cargols i juntes, ajustat amb aquests mateixos vols (sense ell, l'apogeu surt un 4 % alt de mitjana). Amb altres valors raonables, l'error mitjà va del 5 al 8 %. Tretze vols de subsònic a Mach 1,4 no validen el programa a Mach 3 ni la caiguda.
+Bajada con paracaídas|Descent under parachute|Baixada amb paracaigudes
+Tiempo de caída desde el 90 % del apogeo y deriva por GPS, con el CdS que publicó cada equipo y el viento del día. * de * cohetes bajaron más deprisa de lo que decía su CdS: si no has ensayado el tuyo, cuenta con hasta un 30 % menos.|Descent time from 90 % of apogee and GPS drift, with the CdS each team published and the wind of the day. * of * rockets came down faster than their CdS said: if you have not tested yours, allow for up to 30 % less.|Temps de caiguda des del 90 % de l'apogeu i deriva per GPS, amb el CdS que va publicar cada equip i el vent del dia. * de * coets van baixar més de pressa del que deia el seu CdS: si no has assajat el teu, compta amb fins a un 30 % menys.
+Apogeo (m)|Apogee (m)|Apogeu (m)
+Caída medida (s)|Measured descent (s)|Caiguda mesurada (s)
+Simulada (s)|Simulated (s)|Simulada (s)
+CdS real / publicado|CdS real / published|CdS real / publicat
+Deriva medida (m)|Measured drift (m)|Deriva mesurada (m)
+Simulada (m)|Simulated (m)|Simulada (m)
+Error de rumbo|Heading error|Error de rumb
+La deriva se compara desde el 20 % de la caída y con el CdS que iguala el tiempo medido, para juzgar solo el viento. En Halcyon y Camões el CdS o la masa publicados no cuadran con la caída.|Drift is compared from 20 % of the descent and with the CdS that matches the measured time, to judge the wind alone. For Halcyon and Camões the published CdS or mass does not fit the descent.|La deriva es compara des del 20 % de la caiguda i amb el CdS que iguala el temps mesurat, per jutjar només el vent. A Halcyon i Camões el CdS o la massa publicats no quadren amb la caiguda.
+Tu propio vuelo|Your own flight|El teu propi vol
+Error medio de apogeo|Average apogee error|Error mitjà d'apogeu
+El de RocketPy en los mismos vuelos|RocketPy's on the same flights|El de RocketPy en els mateixos vols
+Peor caso|Worst case|Pitjor cas
+Diferencia con RocketPy a igual resistencia|Difference with RocketPy at equal drag|Diferència amb RocketPy a igual resistència
+* (*), altura|* (*), altitude|* (*), alçada
+Simulado|Simulated|Simulat
+Apogeo medido|Measured apogee|Apogeu mesurat
+Los datos publicados no traen una curva de altímetro utilizable, solo el apogeo.|The published data has no usable altimeter curve, only the apogee.|Les dades publicades no porten una corba d'altímetre utilitzable, només l'apogeu.
+El diseño lleva una corrección de resistencia de *. *|The design carries a drag correction of *. *|El disseny porta una correcció de resistència de *. *
+Quitarla|Remove it|Treure-la
+No he podido leer el vuelo:|I could not read the flight:|No he pogut llegir el vol:
+no es un diseño de Rocket Designer ni de OpenRocket|it is not a Rocket Designer or OpenRocket design|no és un disseny de Rocket Designer ni d'OpenRocket
+no es un diseño de Rocket Designer|it is not a Rocket Designer design|no és un disseny de Rocket Designer
+No he podido abrirlo:|I could not open it:|No he pogut obrir-lo:
+Abierto desde OpenRocket|Opened from OpenRocket|Obert des d'OpenRocket
+OpenRocket calculó * m de apogeo con esta configuración; aquí salen * m (* %).|OpenRocket computed * m of apogee with this configuration; here it gives * m (* %).|OpenRocket va calcular * m d'apogeu amb aquesta configuració; aquí en surten * m (* %).
+Revisa que el motor y las masas sean los que esperas.|Check that the motor and masses are the ones you expect.|Revisa que el motor i les masses siguin els que esperes.
+Lo que se ha simplificado|What was simplified|El que s'ha simplificat
+Todas las piezas tenían equivalente.|Every part had an equivalent.|Totes les peces tenien equivalent.
+Casquillo de * mm, encaje de * calibres|* mm shoulder, * calibers of engagement|Casquet de * mm, encaix de * calibres
+* pasadores * de nailon|* nylon pins, *|* passadors * de niló
+* tornillos *|* screws *|* cargols *
+* aros pegados de * mm|* glued rings of * mm|* anells enganxats de * mm
+*ordón de * mm por cada lado|*illet of * mm on each side|*ordó de * mm per cada costat
+Atraviesan el tubo, c|Through the wall, f|Travessen el tub, c
+Cáncamo *, mamparo de * mm (*), cuerda de * kN|* eyebolt, * mm bulkhead (*), * kN cord|Armella *, mampara de * mm (*), corda de * kN
+Preparando el informe…|Preparing the report…|Preparant l'informe…
+Sólido propio,|Custom solid,|Sòlid propi,
+Empuje medio y duración|Average thrust and duration|Empenta mitjana i durada
+Informe de diseño, *|Design report, *|Informe de disseny, *
+Recuperación|Recovery|Recuperació
+Masas|Masses|Masses
+Vuelo nominal|Nominal flight|Vol nominal
+En el último gráfico, azul es el empuje y naranja la resistencia.|In the last chart, blue is thrust and orange is drag.|A l'últim gràfic, blau és l'empenta i taronja la resistència.
+Límites de diseño|Design limits|Límits de disseny
+Límite|Limit|Límit
+Material y espesor|Material and thickness|Material i gruix
+Lanzamiento y dispersión|Launch and dispersion|Llançament i dispersió
+** vuelos de Monte Carlo.|** Monte Carlo flights.|** vols de Monte Carlo.
+Alcance de estos cálculos|Scope of these calculations|Abast d'aquests càlculs
+Diseño conceptual con Rocket Designer. En * vuelos reales con altímetro el error medio de apogeo es del * % (peor caso, * %), hasta Mach 1,4. Estructura y uniones salen de fórmulas con valores de catálogo, sin ensayar. *No sustituye ensayos, una revisión de seguridad ni los permisos.|Conceptual design with Rocket Designer. Over * real flights with altimeter the average apogee error is * % (worst case, * %), up to Mach 1.4. Structure and joints come from formulas with catalog values, untested. *It does not replace tests, a safety review or permits.|Disseny conceptual amb Rocket Designer. En * vols reals amb altímetre l'error mitjà d'apogeu és del * % (pitjor cas, * %), fins a Mach 1,4. Estructura i unions surten de fórmules amb valors de catàleg, sense assajar. *No substitueix assajos, una revisió de seguretat ni els permisos.
+Longitud y diámetro|Length and diameter|Longitud i diàmetre
+Salida del raíl|Rail exit|Sortida del raïl
+De frenado|Drogue|De frenada
+m² de CdS|m² of CdS|m² de CdS
+Principal|Main|Principal
+* m² de CdS a * m|* m² of CdS at * m|* m² de CdS a * m
+Tirón máximo de apertura|Max opening shock|Estrebada màxima d'obertura
+Sin fijar|Not set|Sense fixar
+Altitud|Altitude|Altitud
+* m, *° hacia *°|* m, *° towards *°|* m, *° cap a *°
+Previsión,|Forecast,|Previsió,
+* m/s desde *°|* m/s from *°|* m/s des de *°
+Apogeo, 5 a 95 %|Apogee, 5 to 95 %|Apogeu, 5 a 95 %
+Fuera de la zona de|Outside the zone of|Fora de la zona de
+Condiciones|Conditions|Condicions
+La resistencia lleva una corrección de * obtenida de un vuelo propio.|Drag carries a correction of * from one of your own flights.|La resistència porta una correcció de * obtinguda d'un vol propi.
+No he podido hacer el informe:|I could not make the report:|No he pogut fer l'informe:
+Corrección aplicada al diseño.|Correction applied to the design.|Correcció aplicada al disseny.
+Guardado para OpenRocket|Saved for OpenRocket|Desat per a OpenRocket
+No he podido exportarlo:|I could not export it:|No he pogut exportar-lo:
+No he podido leer el perfil:|I could not read the profile:|No he pogut llegir el perfil:
+El simulador no ha podido arrancar en este navegador|The simulator could not start in this browser|El simulador no ha pogut arrencar en aquest navegador
+ancho *|width *|amplada *
+(apogeo)|(apogee)|(apogeu)
+Guardar como imagen|Save as image|Desar com a imatge
+Ver todo el intervalo|See the whole range|Veure tot l'interval
+Reducir|Shrink|Reduir
+Ampliar|Enlarge|Ampliar
+* a *: * vuelos|* to *: * flights|* a *: * vols
+sin cambio apreciable en el vuelo|no noticeable change in flight|sense canvi apreciable en el vol
+La carga y el motor se solapan * cm|Payload and motor overlap by * cm|La càrrega i el motor se superposen * cm
+La suma de carga, depósitos y motor no cabe en el fuselaje.|Payload, tanks and motor together do not fit in the body.|La suma de càrrega, dipòsits i motor no cap al fuselatge.
+Dejar que el largo se ajuste solo|Let the length adjust itself|Deixar que la llargada s'ajusti sola
+Sobran * cm de fuselaje|* cm of body to spare|Sobren * cm de fuselatge
+El tubo vacío pesa y añade fricción sin aportar nada.|Empty tube adds weight and friction for nothing.|El tub buit pesa i afegeix fricció sense aportar res.
+El motor no cabe en la primera etapa|The motor does not fit in the first stage|El motor no cap a la primera etapa
+Le faltan * cm.|It is * cm short.|Li falten * cm.
+El motor es más ancho que el tubo|The motor is wider than the tube|El motor és més ample que el tub
+Le sobran * mm de diámetro.|It is * mm too wide.|Li sobren * mm de diàmetre.
+Ensanchar el fuselaje|Widen the body|Eixamplar el fuselatge
+La carga no cabe donde está: la ojiva es más estrecha ahí|The payload does not fit where it is: the nose cone is narrower there|La càrrega no cap on és: l'ogiva és més estreta allà
+Le faltan * mm de radio.|It is * mm of radius short.|Li falten * mm de radi.
+Retrasarla hasta donde quepa|Move it back to where it fits|Endarrerir-la fins on hi càpiga
+Bajar la presión de cámara a * bar|Lower chamber pressure to * bar|Baixar la pressió de cambra a * bar
+Presurizar también el oxidante con N2|Pressurize the oxidizer with N2 too|Pressuritzar també l'oxidant amb N2
+Solo hay un * % de caída de presión en el inyector|There is only * % pressure drop in the injector|Només hi ha un * % de caiguda de pressió a l'injector
+Con menos de un 15 % de la presión de cámara, las oscilaciones se cuelan en la alimentación y la combustión se vuelve inestable.|Below 15 % of chamber pressure, oscillations get into the feed and combustion becomes unstable.|Amb menys d'un 15 % de la pressió de cambra, les oscil·lacions es colen a l'alimentació i la combustió es torna inestable.
+Subir la envergadura a * cm|Raise the span to * cm|Pujar l'envergadura a * cm
+Lastre|Ballast|Llast
+Poner * kg de lastre en la ojiva|Put * kg of ballast in the nose|Posar * kg de llast a l'ogiva
+El cohete es inestable|The rocket is unstable|El coet és inestable
+Margen estático bajo: * calibres|Low static margin: * calibers|Marge estàtic baix: * calibres
+El mínimo se da a Mach *. *|The minimum is at Mach *. *|El mínim es dona a Mach *. *
+En supersónico las aletas pierden eficacia y el centro de presión se adelanta: calcularlo solo a baja velocidad lo oculta.|At supersonic speed the fins lose effectiveness and the center of pressure moves forward: checking it only at low speed hides it.|En supersònic les aletes perden eficàcia i el centre de pressió s'avança: calcular-lo només a baixa velocitat ho amaga.
+El centro de presión queda demasiado cerca del centro de gravedad.|The center of pressure is too close to the center of gravity.|El centre de pressió queda massa a prop del centre de gravetat.
+Demasiado estable: hasta * calibres|Overstable: up to * calibers|Massa estable: fins a * calibres
+Un margen muy alto hace que el cohete se tuerza hacia el viento y pierda altura; además, la aleta sobrante pesa y frena.|A very high margin makes the rocket turn into the wind and lose altitude; the extra fin also adds weight and drag.|Un marge molt alt fa que el coet es torci cap al vent i perdi alçada; a més, l'aleta sobrant pesa i frena.
+Reducir la envergadura a * cm|Lower the span to * cm|Reduir l'envergadura a * cm
+Cabeceo poco amortiguado: * % del crítico|Poorly damped pitch: * % of critical|Capcineig poc esmorteït: * % del crític
+Tras una ráfaga seguirá oscilando muchos ciclos. Ayudan más superficie de aleta lejos del CG, menos inercia o menos margen.|After a gust it will keep swinging for many cycles. More fin area far from the CG, less inertia or less margin help.|Després d'una ràfega continuarà oscil·lant molts cicles. Ajuden més superfície d'aleta lluny del CG, menys inèrcia o menys marge.
+El giro cruza la frecuencia de cabeceo|Spin crosses the pitch frequency|El gir creua la freqüència de capcineig
+Cuando giro y cabeceo coinciden, el ángulo de ataque se amplifica (acoplamiento giro-cabeceo).|When spin and pitch match, the angle of attack grows (roll-pitch coupling).|Quan gir i capcineig coincideixen, l'angle d'atac s'amplifica (acoblament gir-capcineig).
+Quitar el calado de las aletas|Remove the fin cant|Treure el calatge de les aletes
+Subir el empuje a * N con el mismo impulso|Raise thrust to * N with the same impulse|Pujar l'empenta a * N amb el mateix impuls
+Usar un raíl de * m|Use a * m rail|Fer servir un raïl de * m
+Sale del raíl a * m/s con empuje/peso *|Leaves the rail at * m/s with thrust-to-weight *|Surt del raïl a * m/s amb empenta/pes *
+Con * m/s de viento entra en vuelo libre con *° de ángulo de ataque. Conviene llegar a * m/s y empuje/peso de *.*|With * m/s of wind it enters free flight at *° angle of attack. Aim for * m/s and thrust-to-weight of *.*|Amb * m/s de vent entra en vol lliure amb *° d'angle d'atac. Convé arribar a * m/s i empenta/pes de *.*
+Prueba otro motor en el buscador.|Try another motor in the finder.|Prova un altre motor al cercador.
+Engrosar las aletas un * %|Thicken the fins by * %|Engruixir les aletes un * %
+Engrosar las aletas a * mm|Thicken the fins to * mm|Engruixir les aletes a * mm
+Pasar las aletas a aluminio|Switch the fins to aluminum|Passar les aletes a alumini
+Riesgo de flameo: * veces la velocidad de vuelo|Flutter risk: * times flight speed|Risc de flameig: * vegades la velocitat de vol
+La velocidad de flameo debería superar en * veces la de vuelo (NACA TN 4197). Por debajo de 1, la aleta puede romperse.|Flutter speed should be * times flight speed (NACA TN 4197). Below 1, the fin may break.|La velocitat de flameig hauria de superar en * vegades la de vol (NACA TN 4197). Per sota d'1, l'aleta es pot trencar.
+Engrosar el tubo a * mm|Thicken the tube to * mm|Engruixir el tub a * mm
+Pasar el fuselaje a *|Switch the body to *|Passar el fuselatge a *
+fibra de carbono|carbon fiber|fibra de carboni
+El fuselaje aguanta * veces la carga máxima|The body holds * times the maximum load|El fuselatge aguanta * vegades la càrrega màxima
+Pides *. El caso peor suma la presión dinámica y una ráfaga de * m/s. El detalle está en el complemento Estructura.|You ask for *. The worst case adds dynamic pressure and a * m/s gust. The detail is in the Structure add-on.|Demanes *. El cas pitjor suma la pressió dinàmica i una ràfega de * m/s. El detall és al complement Estructura.
+Las aletas aguantan * veces la carga máxima|The fins hold * times the maximum load|Les aletes aguanten * vegades la càrrega màxima
+Pides *. Es la flexión en la raíz con la aleta de frente a la ráfaga; el pegado va aparte.|You ask for *. It is root bending with the fin facing the gust; the bond is separate.|Demanes *. És la flexió a l'arrel amb l'aleta de cara a la ràfega; l'enganxat va a part.
+La ojiva|The nose cone|L'ogiva
+Las aletas|The fins|Les aletes
+* puede llegar a * °C|* may reach * °C|* pot arribar a * °C
+A Mach * la piel pasa de lo que aguanta * (* °C).|At Mach * the skin goes beyond what * can take (* °C).|A Mach * la pell passa del que aguanta * (* °C).
+Usar *|Use *|Fer servir *
+Aterriza a * m/s|Lands at * m/s|Aterra a * m/s
+Por encima de unos 8 m/s es fácil dañar el cohete.|Above about 8 m/s it is easy to damage the rocket.|Per sobre d'uns 8 m/s és fàcil fer malbé el coet.
+Baja tan despacio que el viento lo alejará mucho.|It comes down so slowly that the wind will carry it far.|Baixa tan a poc a poc que el vent se l'endurà lluny.
+Dimensionar los dos paracaídas|Size both parachutes|Dimensionar els dos paracaigudes
+El principal se abre a * m/s|The main opens at * m/s|El principal s'obre a * m/s
+Una apertura tan rápida puede romper cordinos o tubo.|Such a fast opening may break cords or tube.|Una obertura tan ràpida pot trencar cordons o tub.
+Desciende muy lento desde el apogeo y deriva más de lo necesario.|It descends very slowly from apogee and drifts more than needed.|Descendeix molt lent des de l'apogeu i deriva més del necessari.
+Poner O/F *|Set O/F *|Posar O/F *
+Con O/F * pierdes * s de impulso específico|With O/F * you lose * s of specific impulse|Amb O/F * perds * s d'impuls específic
+El máximo de CEA para * a * bar está en *. Quedarse algo por debajo enfría la cámara.|The CEA maximum for * at * bar is at *. Staying a bit below cools the chamber.|El màxim de CEA per a * a * bar és a *. Quedar-se una mica per sota refreda la cambra.
+El O/F deriva de * a * durante el quemado|O/F drifts from * to * during the burn|L'O/F deriva de * a * durant la combustió
+El N2O se enfría hasta * °C al vaciarse y su presión cae de * a * bar, mientras el combustible sigue regulado. Se acaba uno y sobra del otro.|N2O cools to * °C as it empties and its pressure falls from * to * bar, while the fuel stays regulated. One runs out and the other is left over.|L'N2O es refreda fins a * °C en buidar-se i la seva pressió cau de * a * bar, mentre el combustible continua regulat. S'acaba un i sobra de l'altre.
+Empezar más rico en oxidante para centrar la deriva|Start richer in oxidizer to center the drift|Començar més ric en oxidant per centrar la deriva
+La cámara trabaja a * K durante * s|The chamber works at * K for * s|La cambra treballa a * K durant * s
+El complemento Toberas estima el flujo de calor en la garganta. La masa de refrigeración o ablativo no está incluida en el peso.|The Nozzles add-on estimates the throat heat flux. Cooling or ablative mass is not included in the weight.|El complement Toveres estima el flux de calor a la gola. La massa de refrigeració o ablatiu no està inclosa en el pes.
+Presión de cámara de * bar*|Chamber pressure of * bar*|Pressió de cambra de * bar*
+Supera tu máximo de * bar. La presión crece con Kn elevado a 1/(1-n).|Above your maximum of * bar. Pressure grows with Kn to the power 1/(1-n).|Supera el teu màxim de * bar. La pressió creix amb Kn elevat a 1/(1-n).
+Abrir la garganta a * mm|Open the throat to * mm|Obrir la gola a * mm
+Solo * bar de presión de cámara*|Only * bar of chamber pressure*|Només * bar de pressió de cambra*
+Con tan poca presión el quemado puede apagarse o ir a tirones.|With so little pressure the burn may go out or chuff.|Amb tan poca pressió la combustió es pot apagar o anar a estrebades.
+Cerrar la garganta a * mm|Close the throat to * mm|Tancar la gola a * mm
+Garganta/canal de **|Throat/core of **|Gola/canal de **
+Por encima de 0,6 el gas barre el canal tan rápido que aumenta la velocidad de quemado (combustión erosiva): pico de presión al arranque.|Above 0.6 the gas sweeps the core so fast that it raises the burn rate (erosive burning): pressure peak at start.|Per sobre de 0,6 el gas escombra el canal tan ràpid que augmenta la velocitat de combustió (combustió erosiva): pic de pressió a l'arrencada.
+Ensanchar el canal|Widen the core|Eixamplar el canal
+La tobera se desprende al despegar|Flow separates in the nozzle at liftoff|La tovera es desprèn a l'enlairament
+Expande hasta * bar; por debajo de unos * bar el chorro se separa de la pared a nivel de suelo.|It expands to * bar; below about * bar the jet separates from the wall at ground level.|Expandeix fins a * bar; per sota d'uns * bar el raig se separa de la paret a nivell de terra.
+Diseñarla para 0,6 bar a la salida|Design it for 0.6 bar at the exit|Dissenyar-la per a 0,6 bar a la sortida
+Cambiar a ojiva von Kármán|Switch to a von Kármán nose|Canviar a ogiva von Kármán
+Biselar las aletas|Bevel the fins|Bisellar les aletes
+Alargar la ojiva a 5 calibres|Lengthen the nose to 5 calibers|Allargar l'ogiva a 5 calibres
+Afinar la cola un 20 %|Taper the tail by 20 %|Afinar la cua un 20 %
+Pulir la superficie (rugosidad 5 µm)|Polish the surface (5 µm roughness)|Polir la superfície (rugositat 5 µm)
+Usar 3 aletas|Use 3 fins|Fer servir 3 aletes
+Fuselaje de fibra de carbono|Carbon fiber body|Fuselatge de fibra de carboni
+Altura gratis con cambios de forma|Free altitude from shape changes|Alçada gratis amb canvis de forma
+Probados uno a uno en el simulador, sin incumplir ningún límite.|Tried one by one in the simulator, without breaking any limit.|Provats un a un al simulador, sense incomplir cap límit.
+apogeo +* %|apogee +* %|apogeu +* %
+Quemar * s en lugar de * s|Burn * s instead of * s|Cremar * s en lloc de * s
+* los segmentos a * cm|* the segments to * cm|* els segments a * cm
+Alargar|Lengthen|Allargar
+Acortar|Shorten|Escurçar
+Faltan * km para el objetivo|* km short of the target|Falten * km per a l'objectiu
+Te pasas * km del objetivo|* km over the target|Et passes * km de l'objectiu
+Apogeo previsto de * km frente a * km. *|Predicted apogee of * km against * km. *|Apogeu previst de * km davant de * km. *
+Busca otro motor o deja que el optimizador ajuste la forma.|Look for another motor or let the optimizer adjust the shape.|Busca un altre motor o deixa que l'optimitzador ajusti la forma.
+El optimizador puede cuadrarlo con la mínima masa.|The optimizer can match it with the lowest mass.|L'optimitzador ho pot quadrar amb la mínima massa.
+Empieza por la ojiva|Start with the nose cone|Comença per l'ogiva
+Entre 4 y 5 calibres de largo va bien hasta Mach 2. Von Kármán es la de menor resistencia de onda.|4 to 5 calibers long works well up to Mach 2. Von Kármán has the lowest wave drag.|Entre 4 i 5 calibres de llargada va bé fins a Mach 2. Von Kármán és la de menor resistència d'ona.
+Añadir una von Kármán de * cm|Add a * cm von Kármán|Afegir una von Kármán de * cm
+Añade el fuselaje|Add the body tube|Afegeix el fuselatge
+Con el largo automático crece o encoge según lo que metas dentro.|With automatic length it grows or shrinks with what you put inside.|Amb la llargada automàtica creix o encongeix segons el que hi posis.
+Añadir un fuselaje de largo automático|Add a body with automatic length|Afegir un fuselatge de llargada automàtica
+Mete la carga|Put the payload in|Posa-hi la càrrega
+Carga útil, aviónica y recuperación fijan el centro de gravedad: conviene ponerlas antes de dimensionar aletas.|Payload, avionics and recovery set the center of gravity: place them before sizing the fins.|Càrrega útil, aviònica i recuperació fixen el centre de gravetat: convé posar-les abans de dimensionar aletes.
+Añadir carga de 1 kg, aviónica y recuperación|Add 1 kg payload, avionics and recovery|Afegir càrrega d'1 kg, aviònica i recuperació
+Aviónica|Avionics|Aviònica
+Falta el motor|Motor missing|Falta el motor
+Para * km harán falta unos * kN·s. Puedes elegir uno comercial en Motores, diseñar tu grano o montar un líquido.|For * km you need about * kN·s. You can pick a commercial one in Motor, design your grain or build a liquid engine.|Per a * km caldran uns * kN·s. Pots triar-ne un de comercial a Motor, dissenyar el teu gra o muntar un líquid.
+Añadir un grano BATES a medida|Add a tailored BATES grain|Afegir un gra BATES a mida
+Sin aletas ni TVC no se mantiene recto|Without fins or TVC it does not fly straight|Sense aletes ni TVC no es manté recte
+Las aletas llevan el centro de presión por detrás del centro de gravedad.|Fins move the center of pressure behind the center of gravity.|Les aletes porten el centre de pressió darrere del centre de gravetat.
+Añadir 4 aletas dimensionadas para 2 calibres|Add 4 fins sized for 2 calibers|Afegir 4 aletes dimensionades per a 2 calibres
+Paracaídas principal|Main parachute|Paracaigudes principal
+Fin de combustión (*)|Burnout (*)|Fi de combustió (*)
+Separación|Separation|Separació
+Aterrizaje|Landing|Aterratge
+KNSB (KNO3/sorbitol)|KNSB (KNO3/sorbitol)|KNSB (KNO3/sorbitol)
+Coeficientes publicados por R. Nakka|Coefficients published by R. Nakka|Coeficients publicats per R. Nakka
+KNDX (KNO3/dextrosa)|KNDX (KNO3/dextrose)|KNDX (KNO3/dextrosa)
+KNSU (KNO3/sacarosa)|KNSU (KNO3/sucrose)|KNSU (KNO3/sacarosa)
+AP/HTPB/Al, valores típicos|AP/HTPB/Al, typical values|AP/HTPB/Al, valors típics
+Orden de magnitud: 7,6 mm/s a 6,9 MPa. Sustitúyelo por datos de tu lote|Order of magnitude: 7.6 mm/s at 6.9 MPa. Replace it with data from your batch|Ordre de magnitud: 7,6 mm/s a 6,9 MPa. Substitueix-lo per dades del teu lot
+Proyecto UPC de cohete sonda; velocidad de Gettwert et al. (2017)|UPC sounding rocket project; burn rate from Gettwert et al. (2017)|Projecte UPC de coet sonda; velocitat de Gettwert et al. (2017)
+Neutro o algo regresivo|Neutral or slightly regressive|Neutre o una mica regressiu
+El más sencillo y predecible. Con L ≈ 1,5·D + 0,5·d queda casi neutro.|The simplest and most predictable. With L ≈ 1.5·D + 0.5·d it is almost neutral.|El més senzill i predictible. Amb L ≈ 1,5·D + 0,5·d queda quasi neutre.
+Tubular (extremos inhibidos)|Tubular (inhibited ends)|Tubular (extrems inhibits)
+Progresivo|Progressive|Progressiu
+El empuje crece mientras el cohete pierde masa: vigila la aceleración final.|Thrust grows as the rocket loses mass: watch the final acceleration.|L'empenta creix mentre el coet perd massa: vigila l'acceleració final.
+Combustión frontal (perpendicular)|End burner|Combustió frontal (perpendicular)
+Neutro, empuje bajo y largo|Neutral, low and long thrust|Neutre, empenta baixa i llarga
+Quema como un cigarrillo. Fracción de carga máxima; la pared queda expuesta mucho tiempo.|Burns like a cigarette. Highest loading; the wall is exposed for a long time.|Crema com una cigarreta. Fracció de càrrega màxima; la paret queda exposada molta estona.
+Estrella|Star|Estrella
+Neutro|Neutral|Neutre
+Mucha área con canal pequeño; deja residuo en las puntas.|Large area with a small core; leaves residue at the points.|Molta àrea amb canal petit; deixa residu a les puntes.
+Finocyl (ranuras radiales)|Finocyl (radial slots)|Finocyl (ranures radials)
+Progresivo, con arranque fuerte|Progressive, with a strong start|Progressiu, amb arrencada forta
+Permite dos niveles de empuje según ancho y profundidad de ranura.|Allows two thrust levels depending on slot width and depth.|Permet dos nivells d'empenta segons amplada i profunditat de ranura.
+Excéntrico (moon burner)|Moon burner|Excèntric (moon burner)
+Progresivo al principio y regresivo al final|Progressive at first and regressive at the end|Progressiu al principi i regressiu al final
+Quemado largo con poco empuje; el CG se desplaza lateralmente.|Long burn with little thrust; the CG shifts sideways.|Combustió llarga amb poca empenta; el CG es desplaça lateralment.
+Ranura en C|C-slot|Ranura en C
+Regresivo|Regressive|Regressiu
+Fácil de mecanizar; expone la carcasa pronto.|Easy to machine; exposes the case early.|Fàcil de mecanitzar; exposa la carcassa aviat.
+Varilla y tubo|Rod and tube|Vareta i tub
+Muy neutro|Very neutral|Molt neutre
+Necesita sujetar la varilla central.|Needs the central rod to be held.|Cal subjectar la vareta central.
+La garganta es demasiado grande para el canal (J > 0,6): habrá combustión erosiva|The throat is too large for the core (J > 0.6): there will be erosive burning|La gola és massa gran per al canal (J > 0,6): hi haurà combustió erosiva
+Canal casi cerrado|Core almost closed|Canal quasi tancat
+Exponente n alto: presión inestable|High exponent n: unstable pressure|Exponent n alt: pressió inestable
+Presión por debajo de 10 bar: el quemado puede apagarse|Pressure below 10 bar: the burn may go out|Pressió per sota de 10 bar: la combustió es pot apagar
+cortadura del tornillo|screw shear|cisallament del cargol
+aplastamiento del tubo|tube bearing|aixafament del tub
+desgarro hasta el borde|tear-out to the edge|esquinçament fins a la vora
+flector en el acople|bending at the coupler|flector a l'acoblament
+encaje corto|short engagement|encaix curt
+El encaje debe medir al menos un calibre.|Engagement should be at least one caliber.|L'encaix ha de mesurar almenys un calibre.
+Ojiva y fuselaje|Nose and body|Ogiva i fuselatge
+Pasadores de la ojiva|Nose shear pins|Passadors de l'ogiva
+tirón antes de tiempo|early separation|estrebada abans d'hora
+cortadura del nailon|nylon shear|cisallament del niló
+Tornillos del acople|Coupler screws|Cargols de l'acoblament
+tirón del paracaídas principal|main parachute shock|estrebada del paracaigudes principal
+flector en vuelo|bending in flight|flector en vol
+Fuselaje e interetapa|Body and interstage|Fuselatge i interetapa
+Bancada del motor|Thrust mount|Bancada del motor
+Aros del soporte del motor|Motor mount rings|Anells del suport del motor
+cortadura del adhesivo|adhesive shear|cisallament de l'adhesiu
+Pegado de aletas, 1.ª etapa|Fin bond, 1st stage|Enganxat d'aletes, 1a etapa
+Pegado de aletas|Fin bond|Enganxat d'aletes
+flector en la raíz|root bending|flector a l'arrel
+rotura del adhesivo|adhesive failure|trencament de l'adhesiu
+cáncamo|eyebolt|armella
+flexión del mamparo|bulkhead bending|flexió de la mampara
+pegado del mamparo|bulkhead bond|enganxat de la mampara
+Anclaje del paracaídas|Parachute anchor|Ancoratge del paracaigudes
+apertura del principal|main opening|obertura del principal
+Etanol|Ethanol|Etanol
+Autopresurizable y sin criogenia|Self-pressurizing and no cryogenics|Autopressuritzable i sense criogènia
+Más Isp; el LOX exige criogenia|More Isp; LOX needs cryogenics|Més Isp; el LOX exigeix criogènia
+Denso y con buen Isp|Dense and with good Isp|Dens i amb bon Isp
+Mejor Isp; dos criogénicos|Best Isp; two cryogenics|Millor Isp; dos criogènics
+oxidante agotado|oxidizer depleted|oxidant esgotat
+combustible agotado|fuel depleted|combustible esgotat
+Interetapa y fuselaje, 1.ª etapa|Interstage and body, 1st stage|Interetapa i fuselatge, 1a etapa
+flexión en la raíz|root bending|flexió a l'arrel
+Interetapa y 1.ª etapa|Interstage and 1st stage|Interetapa i 1a etapa
+Velocidad máxima|Max velocity|Velocitat màxima
+Presión dinámica máxima|Max dynamic pressure|Pressió dinàmica màxima
+Tiempo hasta el apogeo|Time to apogee|Temps fins a l'apogeu
+Velocidad en el apogeo|Velocity at apogee|Velocitat a l'apogeu
+Inclinación al apagado|Tilt at burnout|Inclinació a l'apagada
+Pérdida por resistencia|Drag loss|Pèrdua per resistència
+Velocidad de salida del raíl|Rail exit velocity|Velocitat de sortida del raïl
+Empuje/peso al despegar|Thrust-to-weight at liftoff|Empenta/pes a l'enlairament
+Distancia de caída|Landing distance|Distància de caiguda
+Velocidad de aterrizaje|Landing velocity|Velocitat d'aterratge
+Tiempo total|Total time|Temps total
+Altura de separación|Separation altitude|Alçada de separació
+Velocidad de separación|Separation velocity|Velocitat de separació
+Velocidad al encender la 2.ª etapa|Velocity at 2nd stage ignition|Velocitat en encendre la 2a etapa
+Margen estático mínimo|Min static margin|Marge estàtic mínim
+En todo el vuelo propulsado y balístico, con el CP de cada Mach|Over the whole powered and ballistic flight, with the CP at each Mach|En tot el vol propulsat i balístic, amb el CP de cada Mach
+Margen estático máximo|Max static margin|Marge estàtic màxim
+Margen al salir del raíl|Margin at rail exit|Marge en sortir del raïl
+Margen a Mach 1|Margin at Mach 1|Marge a Mach 1
+Margen en q máxima|Margin at max q|Marge a q màxima
+Mach del margen mínimo|Mach at minimum margin|Mach del marge mínim
+Amortiguamiento mínimo|Min damping|Esmorteïment mínim
+Fracción del crítico en cabeceo, en los primeros 3 km. De 0,05 a 0,3 es lo habitual; más arriba baja siempre porque el aire es menos denso|Fraction of critical in pitch, in the first 3 km. 0.05 to 0.3 is usual; higher up it always drops because the air is thinner|Fracció del crític en capcineig, en els primers 3 km. De 0,05 a 0,3 és l'habitual; més amunt sempre baixa perquè l'aire és menys dens
+Amortiguamiento máximo|Max damping|Esmorteïment màxim
+Frecuencia de cabeceo en el raíl|Pitch frequency at the rail|Freqüència de capcineig al raïl
+Ángulo de ataque al salir del raíl|Angle of attack at rail exit|Angle d'atac en sortir del raïl
+Separación giro-cabeceo|Roll-pitch separation|Separació gir-capcineig
+Distancia relativa entre la velocidad de giro y la frecuencia de cabeceo. Cerca de 0 hay resonancia|Relative distance between spin rate and pitch frequency. Near 0 there is resonance|Distància relativa entre la velocitat de gir i la freqüència de capcineig. A prop de 0 hi ha ressonància
+CG al despegar|CG at liftoff|CG a l'enlairament
+CP a Mach *|CP at Mach *|CP a Mach *
+Cd a Mach *|Cd at Mach *|Cd a Mach *
+CNα a Mach *|CNα at Mach *|CNα a Mach *
+Factor de flameo|Flutter factor|Factor de flameig
+Velocidad de flameo entre velocidad de vuelo (NACA TN 4197)|Flutter speed over flight speed (NACA TN 4197)|Velocitat de flameig entre velocitat de vol (NACA TN 4197)
+Temperatura de remanso|Stagnation temperature|Temperatura de remans
+Temperatura de la ojiva|Nose temperature|Temperatura de l'ogiva
+Piel a un 30 % del largo, con el calentamiento transitorio de todo el vuelo|Skin at 30 % of the length, with transient heating over the whole flight|Pell a un 30 % de la llargada, amb l'escalfament transitori de tot el vol
+Temperatura de las aletas|Fin temperature|Temperatura de les aletes
+Piel; el borde de ataque se calienta más|Skin; the leading edge gets hotter|Pell; la vora d'atac s'escalfa més
+Margen térmico|Thermal margin|Marge tèrmic
+Límite del material menos la temperatura máxima de la piel; la peor pieza|Material limit minus the highest skin temperature; the worst part|Límit del material menys la temperatura màxima de la pell; la pitjor peça
+Masa y tamaño|Mass and size|Massa i mida
+Masa en vacío (última etapa)|Dry mass (upper stage)|Massa en buit (última etapa)
+Longitud total|Total length|Longitud total
+Masa de propulsante|Propellant mass|Massa de propel·lent
+Fracción de propulsante|Propellant fraction|Fracció de propel·lent
+Presión máxima de cámara|Max chamber pressure|Pressió màxima de cambra
+Salida/ambiente al despegar|Exit/ambient at liftoff|Sortida/ambient a l'enlairament
+Presión de salida de la tobera entre la ambiente. Por debajo de 0,4 el chorro se separa de la pared|Nozzle exit pressure over ambient. Below 0.4 the jet separates from the wall|Pressió de sortida de la tovera entre l'ambient. Per sota de 0,4 el raig se separa de la paret
+Garganta/canal (grano propio)|Throat/core (custom grain)|Gola/canal (gra propi)
+Por encima de 0,6 aparece combustión erosiva|Above 0.6 erosive burning appears|Per sobre de 0,6 apareix combustió erosiva
+Progresividad del grano|Grain progressivity|Progressivitat del gra
+Área de quemado máxima entre inicial|Max burning area over initial|Àrea de combustió màxima entre inicial
+Velocidad característica|Characteristic velocity|Velocitat característica
+Reserva estructural del fuselaje|Body safety factor|Reserva estructural del fuselatge
+Resistencia o abolladura entre la carga máxima, con la ráfaga de diseño. No incluye uniones|Strength or buckling over maximum load, with the design gust. Joints not included|Resistència o abonyegament entre la càrrega màxima, amb la ràfega de disseny. No inclou unions
+Reserva estructural de las aletas|Fin safety factor|Reserva estructural de les aletes
+Flexión en la raíz con la ráfaga de diseño. No incluye el pegado|Root bending with the design gust. Bond not included|Flexió a l'arrel amb la ràfega de disseny. No inclou l'enganxat
+Magnitud desconocida:|Unknown quantity:|Magnitud desconeguda:
+Sonda * km|* km sounding rocket|Sonda * km
+Diseño de * etapa*|*-stage design*|Disseny de * etapa*
+Corrigiendo restricciones|Fixing constraints|Corregint restriccions
+Afinando|Refining|Afinant
+Con dos etapas no ha salido un diseño que cumpla todos los límites; con una sí.|With two stages no design met every limit; with one it did.|Amb dues etapes no ha sortit un disseny que compleixi tots els límits; amb una sí.
+Con una sola etapa no se cumple todo (*); con dos sí.|With a single stage not everything is met (*); with two it is.|Amb una sola etapa no es compleix tot (*); amb dues sí.
+no llega a la altura|does not reach the altitude|no arriba a l'alçada
+Dos etapas pesan * kg frente a * kg: el ahorro compensa la separación y el segundo encendido.|Two stages weigh * kg against * kg: the saving makes up for separation and the second ignition.|Dues etapes pesen * kg davant de * kg: l'estalvi compensa la separació i la segona encesa.
+Dos etapas pesarían * kg frente a * kg: no compensa añadir separación y un encendido en vuelo.|Two stages would weigh * kg against * kg: adding separation and an in-flight ignition is not worth it.|Dues etapes pesarien * kg davant de * kg: no compensa afegir separació i una encesa en vol.
+Grafito|Graphite|Grafit
+Carbono-fenólico|Carbon-phenolic|Carboni-fenòlic
+Acero|Steel|Acer
+Cobre|Copper|Coure
+Cono de 15°|15° cone|Con de 15°
+Cono de 20°|20° cone|Con de 20°
+Campana de 60 %|60 % bell|Campana de 60 %
+Campana de 80 %|80 % bell|Campana de 80 %
+Campana de 90 %|90 % bell|Campana de 90 %
+El chorro se separa durante * s. En ese tramo hay cargas laterales asimétricas y calentamiento donde vuelve a pegarse: conviene bajar la relación de áreas.|The jet separates for * s. During that time there are uneven side loads and heating where it reattaches: lower the expansion ratio.|El raig se separa durant * s. En aquest tram hi ha càrregues laterals asimètriques i escalfament on es torna a enganxar: convé baixar la relació d'àrees.
+No hay desprendimiento en ningún momento del quemado con el criterio elegido.|No flow separation at any moment of the burn with the chosen criterion.|No hi ha despreniment en cap moment de la combustió amb el criteri triat.
+Se adaptaría a * km, por encima de donde se apaga el motor (* km): trabaja siempre sobreexpandida.|It would adapt at * km, above where the motor burns out (* km): it always works overexpanded.|S'adaptaria a * km, per sobre d'on s'apaga el motor (* km): treballa sempre sobreexpandida.
+Trabaja adaptada a * km. Por debajo va sobreexpandida y por encima subexpandida.|Adapted at * km. Below that it is overexpanded and above, underexpanded.|Treballa adaptada a * km. Per sota va sobreexpandida i per sobre subexpandida.
+La presión de salida supera la ambiente en el suelo: va subexpandida todo el vuelo.|Exit pressure is above ambient on the ground: underexpanded the whole flight.|La pressió de sortida supera l'ambient a terra: va subexpandida tot el vol.
+Con ε = * no se desprende y el apogeo queda en * km (ahora * km, un valor poco fiable porque el modelo no incluye las cargas ni las pérdidas del chorro separado).|With ε = * it does not separate and apogee is * km (now * km, an unreliable value because the model leaves out the loads and losses of the separated jet).|Amb ε = * no es desprèn i l'apogeu queda en * km (ara * km, un valor poc fiable perquè el model no inclou les càrregues ni les pèrdues del raig separat).
+Con ε = * en lugar de * el apogeo sube un * %.|With ε = * instead of * the apogee rises * %.|Amb ε = * en lloc de * l'apogeu puja un * %.
+La relación de áreas actual (ε = *) está a menos de un 0,5 % del mejor apogeo.|The current expansion ratio (ε = *) is within 0.5 % of the best apogee.|La relació d'àrees actual (ε = *) és a menys d'un 0,5 % del millor apogeu.
+* gana un * % de apogeo.|* gains * % of apogee.|* guanya un * % d'apogeu.
+La garganta de * llegaría a * °C y su límite es * °C: usa otro material o refrigérala.|The * throat would reach * °C and its limit is * °C: use another material or cool it.|La gola de * arribaria a * °C i el seu límit és * °C: fes servir un altre material o refrigera-la.
+Forma de ojiva|Nose shape|Forma d'ogiva
+Espesor del tubo|Tube thickness|Gruix del tub
+Material de ojiva|Nose material|Material d'ogiva
+Material del fuselaje|Body material|Material del fuselatge
+Número de aletas|Number of fins|Nombre d'aletes
+Estrechamiento|Taper|Estrenyiment
+Calado (giro)|Cant (spin)|Calatge (gir)
+Material de aletas|Fin material|Material d'aletes
+Lastre en la ojiva|Nose ballast|Llast a l'ogiva
+Posición de la carga|Payload position|Posició de la càrrega
+Autopresión N2O|N2O self-pressurized|Autopressió N2O
+Material de depósitos|Tank material|Material de dipòsits
+Aluminio|Aluminum|Alumini
+Carbono|Carbon|Carboni
+Diámetro del grano|Grain diameter|Diàmetre del gra
+Canal / diámetro|Core / diameter|Canal / diàmetre
+Garganta / canal (J)|Throat / core (J)|Gola / canal (J)
+Diámetro de garganta|Throat diameter|Diàmetre de gola
+Profundidad de punta o ranura|Point or slot depth|Profunditat de punta o ranura
+Tipo de tobera|Nozzle type|Tipus de tovera
+Longitud de campana|Bell length|Longitud de campana
+Motor comercial|Commercial motor|Motor comercial
+Retardo de separación|Separation delay|Retard de separació
+Retardo de encendido|Ignition delay|Retard d'encesa
+Motor, 1.ª etapa|Motor, 1st stage|Motor, 1a etapa
+Inclinación del raíl|Rail tilt|Inclinació del raïl
+CdS del principal|Main CdS|CdS del principal
+CdS del de frenado|Drogue CdS|CdS del de frenada
+Altura de apertura|Opening altitude|Alçada d'obertura
+Variable desconocida:|Unknown variable:|Variable desconeguda:
+Las aletas caben en el tubo|The fins fit on the tube|Les aletes caben al tub
+Punta de aleta sin voladizo excesivo|Fin tip without too much overhang|Punta d'aleta sense voladís excessiu
+Hay motor|There is a motor|Hi ha motor
+Carga y motor caben en el tubo|Payload and motor fit in the tube|Càrrega i motor caben al tub
+El motor cabe en la 1.ª etapa|The motor fits in the 1st stage|El motor cap a la 1a etapa
+Interetapa sin escalón brusco|Interstage without a sharp step|Interetapa sense graó brusc
+El motor entra en el diámetro del tubo|The motor fits the tube diameter|El motor entra al diàmetre del tub
+La carga cabe en la ojiva|The payload fits in the nose|La càrrega cap a l'ogiva
+Caída de presión en el inyector ≥ 15 %|Injector pressure drop ≥ 15 %|Caiguda de pressió a l'injector ≥ 15 %
+La tobera cabe en la base|The nozzle fits in the base|La tovera cap a la base
+Geometría del grano válida|Valid grain geometry|Geometria del gra vàlida
+Presión de cámara suficiente|Enough chamber pressure|Pressió de cambra suficient
+Cola sin estrechamiento brusco|Tail without a sharp taper|Cua sense estrenyiment brusc
+Despega y sale del raíl|Lifts off and leaves the rail|S'enlaira i surt del raïl
+el archivo está dañado o no es un .ork|the file is damaged or is not a .ork|el fitxer està malmès o no és un .ork
+el archivo es demasiado grande|the file is too large|el fitxer és massa gran
+dentro no hay ningún diseño|there is no design inside|a dins no hi ha cap disseny
+no parece un archivo de OpenRocket|it does not look like an OpenRocket file|no sembla un fitxer d'OpenRocket
+el diseño no tiene etapas|the design has no stages|el disseny no té etapes
+El archivo tiene varias configuraciones de motor: se ha leído la predeterminada.|The file has several motor configurations: the default one was read.|El fitxer té diverses configuracions de motor: s'ha llegit la predeterminada.
+La sección superior sin motor se ha unido a la etapa que la lleva.|The upper section without a motor was joined to the stage that carries it.|La secció superior sense motor s'ha unit a l'etapa que la porta.
+Tiene * etapas: se han leído las dos superiores.|It has * stages: the top two were read.|Té * etapes: s'han llegit les dues superiors.
+Las aletas de tubo no tienen equivalente y se han omitido: revisa la estabilidad.|Tube fins have no equivalent and were left out: check stability.|Les aletes de tub no tenen equivalent i s'han omès: revisa l'estabilitat.
+Las etapas laterales y los módulos externos no tienen equivalente y se han omitido.|Side stages and external pods have no equivalent and were left out.|Les etapes laterals i els mòduls externs no tenen equivalent i s'han omès.
+Pieza sin equivalente omitida: *.|Part without equivalent left out: *.|Peça sense equivalent omesa: *.
+La etapa llevaba una masa total impuesta: se ha respetado repartiéndola entre las piezas.|The stage had an overridden total mass: it was kept by spreading it over the parts.|L'etapa portava una massa total imposada: s'ha respectat repartint-la entre les peces.
+El motor * * no está en el catálogo ni en el archivo: elígelo en la pestaña Motor.|Motor * * is not in the catalog or the file: choose it in the Motor tab.|El motor * * no és al catàleg ni al fitxer: tria'l a la pestanya Motor.
+Hay motores distintos en la misma etapa: se ha usado solo el primero.|There are different motors in one stage: only the first was used.|Hi ha motors diferents a la mateixa etapa: s'ha fet servir només el primer.
+Aletas elípticas aproximadas por un trapecio de la misma área.|Elliptical fins approximated by a trapezoid of equal area.|Aletes el·líptiques aproximades per un trapezi de la mateixa àrea.
+Aletas de forma libre aproximadas por un trapecio de la misma área y centro.|Freeform fins approximated by a trapezoid of equal area and center.|Aletes de forma lliure aproximades per un trapezi de la mateixa àrea i centre.
+De OpenRocket|From OpenRocket|D'OpenRocket
+Ojiva de ley de potencia aproximada por una parabólica.|Power-law nose approximated by a parabolic one.|Ogiva de llei de potència aproximada per una de parabòlica.
+Ojiva de Haack aproximada por von Kármán.|Haack nose approximated by von Kármán.|Ogiva de Haack aproximada per von Kármán.
+El fuselaje cambia de diámetro: aquí es un solo tubo con el diámetro mayor.|The body changes diameter: here it is a single tube with the largest diameter.|El fuselatge canvia de diàmetre: aquí és un sol tub amb el diàmetre més gran.
+Hay varios juegos de aletas: se ha usado el más trasero y los demás van como masa.|There are several fin sets: the rearmost was used and the others count as mass.|Hi ha diversos jocs d'aletes: s'ha fet servir el més endarrerit i la resta van com a massa.
+Racimo de * motores convertido en uno equivalente.|Cluster of * motors turned into one equivalent.|Raïm de * motors convertit en un d'equivalent.
+Estructura interna y ajuste|Internal structure and adjustment|Estructura interna i ajust
+Las piezas de este programa pesan * g más que en OpenRocket: baja el grosor o cambia el material.|This program's parts weigh * g more than in OpenRocket: lower the thickness or change the material.|Les peces d'aquest programa pesen * g més que a OpenRocket: baixa el gruix o canvia el material.
+El motor es propio y OpenRocket no lo conoce: descarga también su curva .eng en la pestaña Motor, cópiala en la carpeta ThrustCurves de OpenRocket y reinícialo.|The motor is custom and OpenRocket does not know it: also download its .eng curve in the Motor tab, copy it to OpenRocket's ThrustCurves folder and restart it.|El motor és propi i OpenRocket no el coneix: descarrega també la seva corba .eng a la pestanya Motor, copia-la a la carpeta ThrustCurves d'OpenRocket i reinicia'l.
+Interetapa|Interstage|Interetapa
+Fuselaje (1.ª etapa)|Body (1st stage)|Fuselatge (1a etapa)
+Aletas (1.ª etapa)|Fins (1st stage)|Aletes (1a etapa)
+OpenRocket no tiene aletas biseladas: van como perfil redondeado y con su masa real.|OpenRocket has no beveled fins: they go as a rounded profile with their real mass.|OpenRocket no té aletes bisellades: van com a perfil arrodonit i amb la seva massa real.
+El control del empuje no existe en OpenRocket.|Thrust vector control does not exist in OpenRocket.|El control de l'empenta no existeix a OpenRocket.
+Peso y largo con válvula|Weight and length with valve|Pes i llargada amb vàlvula
+Peso publicado para el 873-400, mismo cuerpo|Weight published for the 873-400, same body|Pes publicat per al 873-400, mateix cos
+Carga por domo|Dome loaded|Càrrega per dom
+Carga por domo; común en banco|Dome loaded; common on test stands|Càrrega per dom; comú en banc
+Botella de N2|N2 bottle|Ampolla d'N2
+≥ * L a 300 bar y Ø ≤ * cm|≥ * L at 300 bar and Ø ≤ * cm|≥ * L a 300 bar i Ø ≤ * cm
+volumen insuficiente|not enough volume|volum insuficient
+no entra en el tubo|does not fit in the tube|no entra al tub
+Regulador de N2|N2 regulator|Regulador d'N2
+Cv ≥ * con salida a * bar|Cv ≥ * with outlet at * bar|Cv ≥ * amb sortida a * bar
+Cv insuficiente|Cv too low|Cv insuficient
+fuera de su rango de salida|outside its outlet range|fora del seu rang de sortida
+Válvula principal de oxidante|Main oxidizer valve|Vàlvula principal d'oxidant
+Cv ≥ * a * bar|Cv ≥ * at * bar|Cv ≥ * a * bar
+presión nominal justa (menos de 1,5 veces)|tight rated pressure (under 1.5 times)|pressió nominal justa (menys d'1,5 vegades)
+confirmar servicio criogénico y limpieza de oxígeno|confirm cryogenic service and oxygen cleaning|confirmar servei criogènic i neteja d'oxigen
+Válvula principal de combustible|Main fuel valve|Vàlvula principal de combustible
+Cohete nuevo|New rocket|Coet nou
+Sin título|Untitled|Sense títol
+Las dos etapas juntas|Both stages together|Les dues etapes juntes
+Cohete completo|Whole rocket|Coet complet
+error máximo|max error|error màxim
+error al apagado|error at burnout|error a l'apagada
+(2.ª etapa)|(2nd stage)|(2a etapa)
+Sin control es inestable: duplica una perturbación en * s.|Without control it is unstable: it doubles a disturbance in * s.|Sense control és inestable: duplica una pertorbació en * s.
+Con el viento y la ráfaga dados, la deflexión máxima no alcanza para compensar el momento aerodinámico en algún instante. Hace falta más ángulo, menos aleta o más velocidad al salir del raíl.|With the given wind and gust, the maximum deflection cannot make up for the aerodynamic moment at some instant. It needs more angle, less fin or more speed off the rail.|Amb el vent i la ràfega donats, la deflexió màxima no arriba a compensar el moment aerodinàmic en algun instant. Cal més angle, menys aleta o més velocitat en sortir del raïl.
+El lazo es inestable en el * % de la combustión, incluso con el cohete rígido y sin saturar: el actuador (* ms) y el retardo son lentos frente a la inestabilidad aerodinámica. Hacen falta aletas, un actuador más rápido o menos velocidad.|The loop is unstable for * % of the burn, even with a rigid rocket and no saturation: the actuator (* ms) and the delay are slow against the aerodynamic instability. It needs fins, a faster actuator or less speed.|El llaç és inestable en el * % de la combustió, fins i tot amb el coet rígid i sense saturar: l'actuador (* ms) i el retard són lents davant de la inestabilitat aerodinàmica. Calen aletes, un actuador més ràpid o menys velocitat.
+Margen de fase de *°: el actuador o el retardo son lentos para esas ganancias. Se recomienda más de 30° (mejor 45°).|Phase margin of *°: the actuator or delay is slow for those gains. Over 30° is advised (45° is better).|Marge de fase de *°: l'actuador o el retard són lents per a aquests guanys. Es recomana més de 30° (millor 45°).
+La maniobra ya se cumple sin mover la tobera: las aletas bastan.|The maneuver is already met without moving the nozzle: the fins are enough.|La maniobra ja es compleix sense moure la tovera: amb les aletes n'hi ha prou.
+El actuador está saturado el * % del tiempo.|The actuator is saturated * % of the time.|L'actuador està saturat el * % del temps.
+La flexión del fuselaje se acopla con el control: el lazo es inestable para alguna frecuencia dentro de la tolerancia. Hace falta un filtro, mover la unidad inercial, bajar el ancho de banda o un fuselaje más rígido.|Body bending couples with the control: the loop is unstable for some frequency within tolerance. It needs a filter, moving the inertial unit, less bandwidth or a stiffer body.|La flexió del fuselatge s'acobla amb el control: el llaç és inestable per a alguna freqüència dins de la tolerància. Cal un filtre, moure la unitat inercial, baixar l'amplada de banda o un fuselatge més rígid.
+La primera flexión está solo * veces por encima del ancho de banda del control. Por encima de 5 se puede tratar el cohete como rígido; aquí conviene medir la frecuencia real antes de volar.|The first bending mode is only * times above the control bandwidth. Above 5 the rocket can be treated as rigid; here, measure the real frequency before flying.|La primera flexió és només * vegades per sobre de l'amplada de banda del control. Per sobre de 5 es pot tractar el coet com a rígid; aquí convé mesurar la freqüència real abans de volar.
+El líquido del depósito de * se acopla con el control y lo desestabiliza. *|The liquid in the * tank couples with the control and destabilizes it. *|El líquid del dipòsit de * s'acobla amb el control i el desestabilitza. *
+Hace falta un amortiguamiento del * % (liso tiene un * %): anillos de unos * mm de ancho cada 0,2 radios, o espuma antichapoteo.|It needs * % damping (smooth has * %): rings about * mm wide every 0.2 radii, or anti-slosh foam.|Cal un esmorteïment del * % (llis en té un * %): anells d'uns * mm d'amplada cada 0,2 radis, o escuma antixipolleig.
+No basta con anillos: cambia el orden de los depósitos o baja el ancho de banda.|Rings are not enough: change the tank order or lower the bandwidth.|No n'hi ha prou amb anells: canvia l'ordre dels dipòsits o baixa l'amplada de banda.
+Entre el apagado de la primera etapa y el encendido de la segunda no hay empuje, así que la tobera no controla: sin aletas hace falta otro actuador (gas frío, por ejemplo) o encender antes de separar.|Between first stage burnout and second stage ignition there is no thrust, so the nozzle does not control: without fins you need another actuator (cold gas, for example) or to ignite before separating.|Entre l'apagada de la primera etapa i l'encesa de la segona no hi ha empenta, així que la tovera no controla: sense aletes cal un altre actuador (gas fred, per exemple) o encendre abans de separar.
+Con un motor comercial habría que girar el motor entero o usar aletas en el chorro: su tobera no pivota.|With a commercial motor you would have to gimbal the whole motor or use jet vanes: its nozzle does not pivot.|Amb un motor comercial caldria girar el motor sencer o fer servir aletes al raig: la seva tovera no pivota.
+Fibra de vidrio (G10)|Fiberglass (G10)|Fibra de vidre (G10)
+Fibra de carbono|Carbon fiber|Fibra de carboni
+Aluminio 6061-T6|Aluminum 6061-T6|Alumini 6061-T6
+Acero inox. 304|Stainless steel 304|Acer inox. 304
+Cartón fenólico|Phenolic cardboard|Cartró fenòlic
+Contrachapado de abedul|Birch plywood|Contraxapat de bedoll
+no encuentro columnas de números|I find no columns of numbers|no trobo columnes de nombres
+hay muy pocas muestras de tiempo y altura|there are very few time and height samples|hi ha molt poques mostres de temps i alçada
+tiempo en milisegundos|time in milliseconds|temps en mil·lisegons
+altura en pies|height in feet|alçada en peus
+la altura no sube: revisa las columnas|the height does not rise: check the columns|l'alçada no puja: revisa les columnes
+Depósito combustible|Fuel tank|Dipòsit combustible
+Depósito oxidante|Oxidizer tank|Dipòsit oxidant
+Carcasa motor|Motor case|Carcassa motor
+Depósito|Tank|Dipòsit
+Cola (1.ª etapa)|Tail (1st stage)|Cua (1a etapa)
+Recuperación y separación (1.ª etapa)|Recovery and separation (1st stage)|Recuperació i separació (1a etapa)
+2.ª etapa|2nd stage|2a etapa
+hacen falta al menos dos alturas por encima del raíl, con velocidad y dirección|at least two heights above the rail are needed, with speed and direction|calen almenys dues alçades per sobre del raïl, amb velocitat i direcció
+viento en superficie de * m/s, por encima del límite de 8,9|surface wind of * m/s, above the 8.9 limit|vent en superfície de * m/s, per sobre del límit de 8,9
+rachas de * m/s|gusts of * m/s|ràfegues de * m/s
+sale del raíl con *° de ángulo de ataque|leaves the rail at *° angle of attack|surt del raïl amb *° d'angle d'atac
+un * % cae fuera de la zona de seguridad|* % land outside the safety zone|un * % cau fora de la zona de seguretat
+cielo muy cubierto|very cloudy sky|cel molt cobert
+es de noche|it is night|és de nit
+Programa para diseñar, simular y optimizar cohetes sonda. Hecho por|A program to design, simulate and optimize sounding rockets. Made by|Programa per dissenyar, simular i optimitzar coets sonda. Fet per
+, ingeniero aeroespacial. Todo se calcula en tu navegador y tus diseños se guardan solo en él. Si eliges un lugar de lanzamiento, el mapa se descarga de OpenFreeMap o del Instituto Geográfico Nacional, que reciben la zona que miras. Si pides la previsión de viento, Open-Meteo recibe las coordenadas.|, aerospace engineer. Everything is computed in your browser and your designs are saved only there. If you pick a launch site, the map is downloaded from OpenFreeMap or the Instituto Geográfico Nacional, which receive the area you look at. If you ask for the wind forecast, Open-Meteo receives the coordinates.|, enginyer aeroespacial. Tot es calcula al teu navegador i els teus dissenys es desen només en ell. Si tries un lloc de llançament, el mapa es descarrega d'OpenFreeMap o de l'Instituto Geográfico Nacional, que reben la zona que mires. Si demanes la previsió de vent, Open-Meteo rep les coordenades.
+Hasta dónde fiarse|How far to trust it|Fins on fiar-se'n
+Sirve para diseño conceptual. No sustituye ensayos, una revisión de seguridad ni los permisos para volar. En 13 vuelos reales el error medio de apogeo es del 5 %, hasta Mach 1,4. El de la resistencia contra 38 modelos de la NASA en vuelo libre es del 5 al 10 % según el Mach. Las bajadas con paracaídas se han comparado con altímetros y GPS. TVC, flexión, chapoteo, erosión, temperaturas, cargas y uniones no están contrastados con ensayos.|It is meant for conceptual design. It does not replace tests, a safety review or flight permits. Over 13 real flights the average apogee error is 5 %, up to Mach 1.4. Drag error against 38 NASA free-flight models is 5 to 10 % depending on Mach. Parachute descents have been compared with altimeters and GPS. TVC, bending, slosh, erosion, temperatures, loads and joints have not been checked against tests.|Serveix per a disseny conceptual. No substitueix assajos, una revisió de seguretat ni els permisos per volar. En 13 vols reals l'error mitjà d'apogeu és del 5 %, fins a Mach 1,4. El de la resistència contra 38 models de la NASA en vol lliure és del 5 al 10 % segons el Mach. Les baixades amb paracaigudes s'han comparat amb altímetres i GPS. TVC, flexió, xipolleig, erosió, temperatures, càrregues i unions no estan contrastats amb assajos.
+Datos de terceros|Third-party data|Dades de tercers
+Motores comerciales:|Commercial motors:|Motors comercials:
+, a través de thrustcurve-db (ISC).|, through thrustcurve-db (ISC).|, a través de thrustcurve-db (ISC).
+Combustión de líquidos: tablas calculadas con NASA CEA.|Liquid combustion: tables computed with NASA CEA.|Combustió de líquids: taules calculades amb NASA CEA.
+Balística de sólidos: ley de Vieille, con coeficientes de Richard Nakka para KNSB, KNDX y KNSU.|Solid ballistics: Vieille's law, with Richard Nakka's coefficients for KNSB, KNDX and KNSU.|Balística de sòlids: llei de Vieille, amb coeficients de Richard Nakka per a KNSB, KNDX i KNSU.
+Validación aerodinámica: informes de la NASA y la NACA, en parte digitalizados por lo-fi-rocket (MIT).|Aerodynamic validation: NASA and NACA reports, partly digitized by lo-fi-rocket (MIT).|Validació aerodinàmica: informes de la NASA i la NACA, en part digitalitzats per lo-fi-rocket (MIT).
+Viento por alturas:|Wind by altitude:|Vent per alçades:
+(CC BY 4.0), con el modelo IFS del ECMWF.|(CC BY 4.0), with ECMWF's IFS model.|(CC BY 4.0), amb el model IFS de l'ECMWF.
+Vuelos reales: ejemplos de|Real flights: examples from|Vols reals: exemples de
+(MIT), cedidos por cada equipo.|(MIT), provided by each team.|(MIT), cedits per cada equip.
+Mapa y zonas habitadas: © colaboradores de OpenStreetMap (ODbL), en teselas de|Map and populated areas: © OpenStreetMap contributors (ODbL), in tiles from|Mapa i zones habitades: © col·laboradors d'OpenStreetMap (ODbL), en tessel·les de
+con el esquema de © OpenMapTiles. Foto aérea: PNOA, © Instituto Geográfico Nacional (CC-BY 4.0).|with the © OpenMapTiles schema. Aerial photo: PNOA, © Instituto Geográfico Nacional (CC-BY 4.0).|amb l'esquema de © OpenMapTiles. Foto aèria: PNOA, © Instituto Geográfico Nacional (CC-BY 4.0).
+Avisos de licencia completos|Full license notices|Avisos de llicència complets
+El código, la validación completa y las referencias están en|The code, the full validation and the references are on|El codi, la validació completa i les referències són a
+lun|Mon|dl.
+mar|Tue|dt.
+mié|Wed|dc.
+jue|Thu|dj.
+vie|Fri|dv.
+sáb|Sat|ds.
+dom|Sun|dg.
+lun *|Mon *|dl. *
+mar *|Tue *|dt. *
+mié *|Wed *|dc. *
+jue *|Thu *|dj. *
+vie *|Fri *|dv. *
+sáb *|Sat *|ds. *
+dom *|Sun *|dg. *
+O|W|O
+N|N|N
+E|E|E
+S|S|S
+NE|NE|NE
+SE|SE|SE
+SO|SW|SO
+NO|NW|NO
+1.ª|1st|1a
+2.ª|2nd|2a
+Idioma|Language|Idioma
+* límite no se cumple.|* limit not met.|* límit no es compleix.
+* límites no se cumplen.|* limits not met.|* límits no es compleixen.
+* opciones|* options|* opcions
+* variables|* variables|* variables
+* variable|* variable|* variable
+calibres|calibers|calibres
+cuerda|chord|corda
+nada|nothing|res
+recomendada|recommended|recomanada
+los dos paracaídas salieron en el apogeo|both parachutes came out at apogee|els dos paracaigudes van sortir a l'apogeu
+sin paracaídas abierto|no parachute opened|sense paracaigudes obert
+solo actuó el freno|only the drogue worked|només va actuar el de frenada
+solo se ve abrir el freno|only the drogue opening is seen|només es veu obrir el de frenada
+margen * → * cal|margin * → * cal|marge * → * cal
+apogeo * → * km|apogee * → * km|apogeu * → * km
+masa * → * kg|mass * → * kg|massa * → * kg
+Ahora vale *|Now it is *|Ara val *
+Diseño a|Design A|Disseny A
+Diseño b|Design B|Disseny B
+al menos *|at least *|almenys *
+como mucho *|at most *|com a molt *
+Cd a Mach *|Cd at Mach *|Cd a Mach *
+Datos:|Data:|Dades:
+* m² de CdS|* m² of CdS|* m² de CdS
+Primer vuelo, 1 km|First flight, 1 km|Primer vol, 1 km
+Grano propio en dos etapas, 10 km|Two-stage custom grain, 10 km|Gra propi en dues etapes, 10 km
+N2O y etanol, 5 km|N2O and ethanol, 5 km|N2O i etanol, 5 km
+LOX y queroseno, 30 km|LOX and kerosene, 30 km|LOX i querosè, 30 km
+LOX/Etanol|LOX/Ethanol|LOX/Etanol
+Longitud​|Longitude|Longitud
+el mínimo|the minimum|el mínim
+* escenarios.|* scenarios.|* escenaris.
+.json o .ork|.json or .ork|.json o .ork
+mejorando|improving|millorant
+* más|* more|* més
+llegando a * km|reaching * km|arribant a * km
+* cohetes probados|* rockets tried|* coets provats
+de * a * lo lleva a *|from * to * takes it to *|de * a * ho porta a *
+viento en superficie|surface wind|vent en superfície
+rachas|gusts|ràfegues
+* m/s, por encima del límite de *|* m/s, above the * limit|* m/s, per sobre del límit de *
+* m/s, salida del raíl con ángulo de ataque aceptable|* m/s, rail exit at an acceptable angle of attack|* m/s, sortida del raïl amb angle d'atac acceptable
+* m/s a * m|* m/s at * m|* m/s a * m
+confirmar servicio criogénico y limpieza|confirm cryogenic service and cleaning|confirmar servei criogènic i neteja
+combustión|combustion|combustió
+segmento|segment|segment
+lluvia)|rain)|pluja)
+motor…|motor…|motor…
+Falta fijar una zona de seguridad o elegir el lugar para mirar las poblaciones|Set a safety zone or pick the site to check nearby towns|Falta fixar una zona de seguretat o triar el lloc per mirar les poblacions

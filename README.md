@@ -1,15 +1,17 @@
 # Rocket Designer
 
-**[Abrir la aplicación](https://pablourioste.github.io/rocket-designer/)**
+**[Open the app](https://pablourioste.github.io/rocket-designer/)** · **[Abrir la aplicación](https://pablourioste.github.io/rocket-designer/)**
+
+*Design, simulate and optimize sounding rockets in the browser. The app is available in English, Catalan and Spanish; this document is in Spanish.*
 
 ![Simulación de un cohete de dos etapas](web/portada.png)
 
 Diseño, simulación y optimización de cohetes sonda en el navegador. Núcleo propio en TypeScript, sin dependencias en ejecución.
-Versión 0.7, para diseño conceptual: no sustituye una revisión de seguridad ni ensayos.
+Interfaz en inglés (por defecto), catalán y castellano. Versión 0.8, para diseño conceptual: no sustituye una revisión de seguridad ni ensayos.
 
 ```bash
 npm install
-npm test           # 31 pruebas (alrededor de 1 min)
+npm test           # 32 pruebas (alrededor de 1 min)
 npm run build      # deja la web en dist/ (sírvela con cualquier servidor estático)
 node validation/aero_wt.ts      # túnel de viento; -v para el detalle
 node validation/free_flight.ts  # 38 modelos de la NASA en vuelo libre
@@ -18,6 +20,7 @@ node validation/caidas.ts       # bajada de 11 vuelos, con altímetro y GPS
 node validation/n2o_iny.ts      # inyector de N2O
 node validation/bench_opt.ts    # comparación de optimizadores (unos 4 min)
 node tools/examples.ts          # rehace los ejemplos de la pantalla de inicio
+node tools/textos.mjs --faltan   # textos de la interfaz sin traducir
 node tools/make_motors.mjs      # rehace el catálogo de motores
 npm run deploy                  # publica dist/ en la rama gh-pages
 ```
@@ -51,6 +54,7 @@ npm run deploy                  # publica dist/ en la rama gh-pages
 | `web/src/gl.js` | Cohete en 3D, entero o abierto (WebGL, sin bibliotecas) |
 | `web/src/plus.js` | Previsión, vuelos reales, OpenRocket e informe en PDF |
 | `web/src/map.js`, `mvt.js` | Mapa de caídas con teselas vectoriales de OpenFreeMap: dibujo, densidad y qué hay debajo de cada caída |
+| `web/src/i18n.js`, `textos.txt` | Idiomas: tabla castellano, inglés y catalán que se aplica al pintar |
 | `web/src/draw.js`, `scene.js` | Dibujos acotados y arrastrables; animaciones del vuelo, el grano y el chorro |
 
 ## Cómo se usa
@@ -66,6 +70,8 @@ Los diseños y configuraciones se guardan solo en tu navegador.
 
 - Variable: una línea `add({ id, label, group, unit, k, min, max, get, set })` en `optimize.ts` (o `cat(...)` si es de elección). Aparece sola en la tabla de Optimización.
 - Magnitud: una línea `fl(...)` (sale del vuelo) o `st(...)` (sale del diseño) en `metrics.ts`. Queda disponible como criterio, restricción, Monte Carlo y sensibilidad.
+
+- Texto: escríbelo en castellano en el código y añade una línea `castellano|inglés|catalán` en `web/src/textos.txt`; `*` marca la parte que cambia.
 
 ## Validación
 
