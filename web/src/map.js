@@ -31,7 +31,7 @@ async function load(t) { if (t.l === 'mapa') { const r = await MV.ask({ z: t.z, 
 const redraw = () => { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; if (MV.el?.isConnected && MV.o) drawMap(MV.el, MV.w, MV.h, MV.o); }); };
 /** Encuadra el raíl y casi todos los puntos. */
 export function fit(site, X, Y, zone = 0) { const q = (a, p) => { const s = Float64Array.from(a).sort(); return s[Math.floor(p * (s.length - 1))] ?? 0; }, x0 = Math.min(-zone, 0, q(X, .005)), x1 = Math.max(zone, 0, q(X, .995)), y0 = Math.min(-zone, 0, q(Y, .005)), y1 = Math.max(zone, 0, q(Y, .995)), [la, lo] = toLL(site, (x0 + x1) / 2, (y0 + y1) / 2), W = Math.max(400, x1 - x0) * 1.25, H = Math.max(400, y1 - y0) * 1.3, k = Math.max(W / Math.max(200, MV.w || 800), H / Math.max(200, MV.h || 480)); MV.lat = la; MV.lon = lo; MV.z = Math.max(3, Math.min(16, Math.log2(2 * Math.PI * R * Math.cos(la * D) / 256 / k))); }
-const NAMES = { urbano: 'Zona habitada', via: 'Carretera o tren', agua: 'Mar o agua', libre: 'Campo libre', nada: 'Sin datos' };
+const NAMES = { urbano: 'Edificios o zona habitada', via: 'Carretera o tren', agua: 'Mar o agua', libre: 'Campo libre', nada: 'Sin datos' };
 export const COL = { urbano: '#d4351c', via: '#c97a00', agua: '#0a8fb0', libre: '#1d5fd1', nada: '#7a8087' };
 /** Pinta el mapa dentro de el (se reutiliza entre llamadas). */
 export function drawMap(el, w, h, o) {
