@@ -21,7 +21,7 @@ export interface GrainProp { type: 'grano'; grain: { kind: GrainKind; /** Diáme
 export interface Propellant { name: string; rho: number; T: number; M: number; k: number; tabs: { p1: number; a: number; n: number }[]; note?: string }
 export type Prop = SolidProp | LiquidProp | GrainProp | NoProp;
 /** Primera etapa. La interetapa une el fuselaje superior con el del impulsor y puede ensancharse. */
-export interface Booster { body: { dia: number; len: number; mat: string; wall: number; auto?: boolean }; inter: number; tail: { len: number; dia: number }; fins: Fins; prop: Prop; extra: number; cds: number; sepDelay: number; ignDelay: number }
+export interface Booster { body: { dia: number; len: number; mat: string; wall: number; auto?: boolean }; inter: number; tail: { len: number; dia: number }; fins: Fins; prop: Prop; extra: number; /** Paracaídas de la primera etapa: CdS [m²] y altura a la que abre bajando [m]; 0 u omitida, en su apogeo. */ cds: number; open?: number; sepDelay: number; ignDelay: number }
 export interface TVC { on: boolean; max: number; rate: number; kp: number; kd: number }
 export interface Design {
   name: string;

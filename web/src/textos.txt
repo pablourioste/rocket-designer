@@ -1691,3 +1691,334 @@ segmento|segment|segment
 lluvia)|rain)|pluja)
 motor…|motor…|motor…
 Falta fijar una zona de seguridad o elegir el lugar para mirar las poblaciones|Set a safety zone or pick the site to check nearby towns|Falta fixar una zona de seguretat o triar el lloc per mirar les poblacions
+Animación|Animation|Animació
+Trayectoria en 3D|3D trajectory|Trajectòria en 3D
+Elige un lugar en Monte Carlo para verla sobre el mapa.|Pick a site in Monte Carlo to see it on the map.|Tria un lloc a Monte Carlo per veure-la sobre el mapa.
+Arrastra para girarla, rueda para acercarte.|Drag to rotate, scroll to zoom.|Arrossega per girar-la, roda per acostar-t'hi.
+de * vuelos|of * flights|de * vols
+Cada uno con su viento, su motor y sus tolerancias. Cada punto naranja es una caída.|Each one with its own wind, motor and tolerances. Every orange dot is a landing.|Cadascun amb el seu vent, el seu motor i les seves toleràncies. Cada punt taronja és una caiguda.
+Ver el resultado|See the result|Veure el resultat
+Compartir con un enlace|Share with a link|Compartir amb un enllaç
+Usar sin conexión|Use offline|Fer servir sense connexió
+Tutorial|Tutorial|Tutorial
+Google Earth|Google Earth|Google Earth
+Apogeos|Apogees|Apogeus
+demasiado grande|too large|massa gran
+La primera etapa alcanza a la de arriba antes de encender: llega a adelantarla * m. Enciende antes o frena más la primera.|The first stage catches up with the upper one before ignition: it gets * m ahead. Ignite earlier or add drag to the first stage.|La primera etapa atrapa la de dalt abans d'encendre: l'arriba a avançar * m. Encén abans o frena més la primera.
+Solo las separan * m cuando enciende la segunda.|They are only * m apart when the second stage ignites.|Només les separen * m quan encén la segona.
+Sin paracaídas llega al suelo a * m/s.|Without a parachute it hits the ground at * m/s.|Sense paracaigudes arriba a terra a * m/s.
+Llega al suelo a * m/s: necesita un paracaídas mayor.|It lands at * m/s: it needs a larger parachute.|Arriba a terra a * m/s: necessita un paracaigudes més gran.
+El paracaídas se abre a * m/s y puede romperse. Ábrelo más arriba o pon uno de frenado.|The parachute opens at * m/s and may tear. Open it higher up or add a drogue.|El paracaigudes s'obre a * m/s i es pot trencar. Obre'l més amunt o posa'n un de frenada.
+Cae a *, fuera de la zona de seguridad.|It lands * away, outside the safety zone.|Cau a *, fora de la zona de seguretat.
+Abre en su apogeo, a *, y el viento la lleva a *. Si abre más abajo cae más cerca, a cambio de abrirse más deprisa.|It opens at its apogee, at *, and the wind carries it * away. Opening lower lands it closer, at the cost of a faster opening.|S'obre al seu apogeu, a *, i el vent la porta a *. Si s'obre més avall cau més a prop, a canvi d'obrir-se més de pressa.
+Paracaídas de la primera etapa|First-stage parachute|Paracaigudes de la primera etapa
+Cuando se queda con menos de medio calibre de margen, se supone que da tumbos.|Below half a caliber of margin it is assumed to tumble.|Amb menys de mig calibre de marge se suposa que fa tombs.
+Paracaídas, CdS|Parachute, CdS|Paracaigudes, CdS
+Abre bajando a|Opens descending at|S'obre baixant a
+0: en el punto más alto de la primera etapa|0: at the first stage's highest point|0: al punt més alt de la primera etapa
+Distancia al raíl|Distance from the rail|Distància al raïl
+Separación al encender|Gap at ignition|Separació en encendre
+Cae|Falls|Cau
+Tarda|Takes|Triga
+dando tumbos|tumbling|fent tombs
+de frente|nose-first|de cara
+Calculando su caída…|Computing its descent…|Calculant la seva caiguda…
+Qué hace la primera etapa|What the first stage does|Què fa la primera etapa
+Se separa limpia y vuelve entera.|It separates cleanly and comes back in one piece.|Se separa neta i torna sencera.
+Sube hasta|Climbs to|Puja fins a
+Baja|Descends|Baixa
+de frente, estable|nose-first, stable|de cara, estable
+abre a *, a * m/s|opens at *, at * m/s|s'obre a *, a * m/s
+no lleva|none|no en porta
+Llega al suelo|Landing|Arriba a terra
+a * m/s, a los * s|at * m/s, after * s|a * m/s, als * s
+Cae a|Lands|Cau a
+* del raíl|* from the rail|* del raïl
+Cambiar su paracaídas|Change its parachute|Canviar el seu paracaigudes
+Mi ensayo|My test|El meu assaig
+Ensayo en banco|Static test|Assaig en banc
+Carga el CSV de tu célula de carga: tiempo y empuje, en N, kN, kgf, g o lbf. Sirve para volar con tu curva real o para ajustar tu grano a lo que has medido.|Load the CSV from your load cell: time and thrust, in N, kN, kgf, g or lbf. Use it to fly your real curve or to fit your grain to what you measured.|Carrega el CSV de la teva cèl·lula de càrrega: temps i empenta, en N, kN, kgf, g o lbf. Serveix per volar amb la corba real o per ajustar el teu gra al que has mesurat.
+Abrir ensayo (CSV)|Open test (CSV)|Obrir assaig (CSV)
+Ver un ejemplo|See an example|Veure un exemple
+Ejemplo|Example|Exemple
+No he podido leerlo: *.|I couldn't read it: *.|No l'he pogut llegir: *.
+Unidad del empuje|Thrust unit|Unitat de l'empenta
+Abrir otro|Open another|Obrir-ne un altre
+Volar con esta curva|Fly this curve|Volar amb aquesta corba
+Pone el motor del cohete con lo medido y las masas de la izquierda.|Sets the rocket's motor from the measurement and the masses on the left.|Posa el motor del coet amb el que s'ha mesurat i les masses de l'esquerra.
+Empuje máximo|Peak thrust|Empenta màxima
+Empuje medido y calculado|Measured and computed thrust|Empenta mesurada i calculada
+Tu grano ahora|Your grain now|El teu gra ara
+Grano ajustado|Fitted grain|Gra ajustat
+Medido|Measured|Mesurat
+Leído con: *.|Read with: *.|Llegit amb: *.
+Propulsante quemado|Propellant burned|Propel·lent cremat
+Masa total cargado|Loaded mass|Massa total carregat
+Usar como motor|Use as motor|Fer servir com a motor
+Ajustar mi grano|Fit my grain|Ajustar el meu gra
+Rendimiento de combustión * (tenías *) y velocidad de quemado × *.|Combustion efficiency * (you had *) and burn rate × *.|Rendiment de combustió * (tenies *) i velocitat de cremat × *.
+Rendimiento de combustión * (tenías *) y velocidad de quemado × *. Un rendimiento mayor que 1 no es físico: revisa el calibrado de la célula o la masa de propulsante.|Combustion efficiency * (you had *) and burn rate × *. An efficiency above 1 is not physical: check the load-cell calibration or the propellant mass.|Rendiment de combustió * (tenies *) i velocitat de cremat × *. Un rendiment més gran que 1 no és físic: revisa el calibratge de la cèl·lula o la massa de propel·lent.
+La curva se parece ahora con un * % de error medio (antes * %).|The curve now matches with a * % average error (was * %).|La corba ara s'assembla amb un * % d'error mitjà (abans * %).
+No consigo igualar impulso y duración a la vez: revisa las medidas del grano y la garganta.|I can't match impulse and duration at the same time: check the grain and throat dimensions.|No aconsegueixo igualar impuls i durada alhora: revisa les mides del gra i la gola.
+Usar este ajuste|Use this fit|Fer servir aquest ajust
+Busca el rendimiento y la velocidad de quemado que reproducen el ensayo.|Finds the efficiency and burn rate that reproduce the test.|Busca el rendiment i la velocitat de cremat que reprodueixen l'assaig.
+Ajustar a este ensayo|Fit to this test|Ajustar a aquest assaig
+La del archivo|The file's|La del fitxer
+* iguales, de * mm|* identical, * mm thick|* iguals, de * mm
+* iguales, de * mm, con lengüeta de * mm|* identical, * mm thick, with a * mm tab|* iguals, de * mm, amb llengüeta de * mm
+Hueca, con casquillo de * mm para encajar en el tubo|Hollow, with a * mm shoulder to fit in the tube|Buida, amb casquet de * mm per encaixar al tub
+Tobera de la primera etapa|First-stage nozzle|Tovera de la primera etapa
+Contorno real por dentro. Impresa vale para molde o maqueta; la de verdad se mecaniza|True inner contour. Printed, it works as a mold or mock-up; the real one is machined|Contorn real per dins. Impresa serveix per a motlle o maqueta; la de debò es mecanitza
+Aros centradores|Centering rings|Anells centradors
+*, de * por fuera y * mm por dentro|*, * outer and * mm inner diameter|*, de * per fora i * mm per dins
+Mamparo de recuperación|Recovery bulkhead|Mampara de recuperació
+Disco de * mm con el agujero del cáncamo *|* mm disc with the hole for the * eye bolt|Disc de * mm amb el forat del cargol d'ull *
+Fabricar|Build|Fabricar
+Dimensionando las uniones para sacar las piezas…|Sizing the joints to generate the parts…|Dimensionant les unions per treure les peces…
+Pon un motor: hacen falta las cargas del vuelo para dimensionar uniones y encajes.|Add a motor: the flight loads are needed to size joints and fits.|Posa un motor: calen les càrregues del vol per dimensionar unions i encaixos.
+Archivos para imprimir en 3D, cortar o mecanizar, en milímetros y a escala real. Salen del diseño de ahora mismo.|Files to 3D print, cut or machine, in millimeters and at full scale. They come from the current design.|Fitxers per imprimir en 3D, tallar o mecanitzar, en mil·límetres i a escala real. Surten del disseny d'ara mateix.
+Los encajes llevan * mm de holgura en diámetro. Haz antes una prueba corta: cada impresora y cada tubo se desvían un poco. La plantilla se imprime al 100 % y se enrolla en el tubo; comprueba la línea de 50 mm con una regla.|Fits have * mm of clearance on diameter. Make a short test piece first: every printer and every tube is slightly off. Print the template at 100 % and wrap it around the tube; check the 50 mm line with a ruler.|Els encaixos porten * mm de joc en diàmetre. Fes abans una prova curta: cada impressora i cada tub es desvien una mica. La plantilla s'imprimeix al 100 % i s'enrotlla al tub; comprova la línia de 50 mm amb un regle.
+Lista de materiales|Bill of materials|Llista de materials
+Unidades|Quantity|Unitats
+Medidas|Dimensions|Mides
+Total|Total|Total
+Precio por unidad (€)|Price per unit (€)|Preu per unitat (€)
+Los precios los pones tú y se guardan con el diseño. La masa no incluye adhesivo, pintura, cables ni paracaídas si no los has añadido como carga.|You enter the prices and they are saved with the design. The mass leaves out glue, paint, wiring and parachutes unless you added them as payload.|Els preus els poses tu i es desen amb el disseny. La massa no inclou adhesiu, pintura, cables ni paracaigudes si no els has afegit com a càrrega.
+Plantilla del tubo|Tube template|Plantilla del tub
+Precio de *|Price of *|Preu de *
+* de * con precio|* of * priced|* de * amb preu
+Lista en CSV|List as CSV|Llista en CSV
+Precio (€)|Price (€)|Preu (€)
+Compartir este cohete|Share this rocket|Compartir aquest coet
+Quien abra el enlace verá una copia de tu diseño y podrá cambiarla sin tocar la tuya. El cohete viaja dentro del propio enlace: no se sube a ningún sitio.|Whoever opens the link gets a copy of your design and can change it without touching yours. The rocket travels inside the link itself: nothing is uploaded.|Qui obri l'enllaç veurà una còpia del teu disseny i la podrà canviar sense tocar la teva. El coet viatja dins del mateix enllaç: no es puja enlloc.
+Copiar enlace|Copy link|Copiar l'enllaç
+Copiado|Copied|Copiat
+Enviar…|Send…|Enviar…
+Incluye las coordenadas del lugar de lanzamiento.|It includes the launch site coordinates.|Inclou les coordenades del lloc de llançament.
+La previsión de viento no se incluye: quien lo abra puede volver a bajarla.|The wind forecast is left out: whoever opens it can download it again.|La previsió de vent no s'inclou: qui l'obri la pot tornar a baixar.
+El enlace tiene * letras y algunas aplicaciones lo cortarán. En ese caso, envía el archivo .json.|The link is * characters long and some apps will cut it. In that case, send the .json file.|L'enllaç té * lletres i algunes aplicacions el tallaran. En aquest cas, envia el fitxer .json.
+Te han pasado un cohete|Someone sent you a rocket|T'han passat un coet
+Al abrirlo sustituye al que tienes en pantalla; si no lo has guardado, compáralo primero.|Opening it replaces the one on screen; if you haven't saved it, compare them first.|En obrir-lo substitueix el que tens en pantalla; si no l'has desat, compara'l primer.
+Abrirlo|Open it|Obrir-lo
+Compararlo con el mío|Compare it with mine|Comparar-lo amb el meu
+Ese enlace está incompleto o dañado. Pide que te lo envíen otra vez o que te pasen el archivo.|That link is incomplete or damaged. Ask for it again, or for the file.|Aquest enllaç està incomplet o malmès. Demana que te'l tornin a enviar o que et passin el fitxer.
+Mapa del campo de vuelo|Map of the launch field|Mapa del camp de vol
+La previsión de viento y la foto aérea sí necesitan conexión. Baja la previsión antes de salir: se queda con el diseño.|The wind forecast and the aerial photo do need a connection. Download the forecast before leaving: it stays with the design.|La previsió de vent i la foto aèria sí que necessiten connexió. Baixa la previsió abans de sortir: es queda amb el disseny.
+La aplicación ya está guardada en este navegador: se abre y calcula sin internet.|The app is already stored in this browser: it opens and computes without internet.|L'aplicació ja està desada en aquest navegador: s'obre i calcula sense internet.
+La aplicación se guarda sola la primera vez. Recarga la página una vez con conexión y ya podrás abrirla sin internet.|The app stores itself on the first visit. Reload the page once while online and you can then open it without internet.|L'aplicació es desa sola la primera vegada. Recarrega la pàgina un cop amb connexió i ja la podràs obrir sense internet.
+Instalar como aplicación|Install as an app|Instal·lar com a aplicació
+Para tenerla con su icono, usa «Instalar» o «Añadir a pantalla de inicio» en el menú del navegador.|To get its own icon, use “Install” or “Add to home screen” in the browser menu.|Per tenir-la amb la seva icona, fes servir «Instal·la» o «Afegeix a la pantalla d'inici» al menú del navegador.
+Guarda el mapa de tu lugar de lanzamiento para ver dónde caería aunque allí no haya cobertura.|Save the map of your launch site to see where it would land even with no coverage there.|Desa el mapa del teu lloc de llançament per veure on cauria encara que allà no hi hagi cobertura.
+Guardar el mapa de la zona|Save the map of the area|Desar el mapa de la zona
+Elige antes un lugar de lanzamiento en Monte Carlo.|Pick a launch site in Monte Carlo first.|Tria abans un lloc de llançament a Monte Carlo.
+Es un ensayo inventado a partir de tu motor, para que veas cómo funciona.|This is a made-up test based on your motor, so you can see how it works.|És un assaig inventat a partir del teu motor, perquè vegis com funciona.
+La masa total tiene que ser mayor que la de propulsante.|The loaded mass must be greater than the propellant mass.|La massa total ha de ser més gran que la de propel·lent.
+El cohete vuela ahora con «*».|The rocket now flies on “*”.|El coet ara vola amb «*».
+Tu grano usa ahora lo medido en el banco.|Your grain now uses what you measured on the stand.|El teu gra ara fa servir el que s'ha mesurat al banc.
+Guardado para Google Earth.|Saved for Google Earth.|Desat per a Google Earth.
+Guardado: * a la redonda.|Saved: * around the site.|Desat: * a la rodona.
+No he podido bajarlo: *|I couldn't download it: *|No l'he pogut baixar: *
+La primera etapa vuelve entera|The first stage comes back in one piece|La primera etapa torna sencera
+según * y *|against * and *|segons * i *
+No cumple algún límite|Breaks a limit|No compleix algun límit
+Tu diseño|Your design|El teu disseny
+La mejor que cumple todo|Best one that meets everything|La millor que ho compleix tot
+La que has elegido|The one you picked|La que has triat
+No se puede construir.|It can't be built.|No es pot construir.
+No cumple: *.|Fails: *.|No compleix: *.
+Usar en el diseño|Use in the design|Fer servir al disseny
+Guardar como configuración|Save as configuration|Desar com a configuració
+Ninguna combinación cumple todos los límites en estos intervalos. Amplíalos o prueba con otra variable.|No combination meets every limit in these ranges. Widen them or try another variable.|Cap combinació compleix tots els límits en aquests intervals. Amplia'ls o prova amb una altra variable.
+Cruzar con otra variable|Cross with another variable|Creuar amb una altra variable
+No cruzar|Don't cross|No creuar
+Un mapa de color con todas las combinaciones de las dos.|A color map with every combination of the two.|Un mapa de color amb totes les combinacions de les dues.
+Archivos STL y DXF de cada pieza, plantillas a escala real y lista de materiales con precios.|STL and DXF files for each part, full-scale templates and a priced bill of materials.|Fitxers STL i DXF de cada peça, plantilles a escala real i llista de materials amb preus.
+Listo para exportar|Ready to export|A punt per exportar
+Dimensionar su paracaídas|Size its parachute|Dimensionar el seu paracaigudes
+Ver el tutorial completo|See the full tutorial|Veure el tutorial complet
+Todo bien aquí.|All good here.|Tot bé aquí.
+Combinación aplicada al diseño.|Combination applied to the design.|Combinació aplicada al disseny.
+Instituto Geográfico Nacional|Instituto Geográfico Nacional|Instituto Geográfico Nacional
+tesela dañada|damaged tile|tessel·la malmesa
+Trayectoria|Trajectory|Trajectòria
+Atrás|Back|Enrere
+Siguiente|Next|Següent
+Salir|Leave|Sortir
+Entendido|Got it|Entesos
+Hecho|Done|Fet
+Volver a mi cohete|Back to my rocket|Tornar al meu coet
+Diseñar el mío|Design my own|Dissenyar el meu
+Bienvenido a Rocket Designer|Welcome to Rocket Designer|Benvingut a Rocket Designer
+En dos minutos verás cómo se diseña un cohete, se hace volar y se mejora. Lo que quede iluminado funciona de verdad: puedes tocarlo mientras te lo explico.|In two minutes you'll see how to design a rocket, fly it and improve it. Whatever is lit up really works: you can use it while I explain.|En dos minuts veuràs com es dissenya un coet, es fa volar i es millora. El que quedi il·luminat funciona de debò: ho pots tocar mentre t'ho explico.
+Empieza por la altura|Start with the altitude|Comença per l'alçada
+Escribe hasta dónde quieres llegar o arrastra el cohete por la escala.|Type how high you want to go, or drag the rocket along the scale.|Escriu fins on vols arribar o arrossega el coet per l'escala.
+Qué lleva y con qué motor|What it carries and on which motor|Què porta i amb quin motor
+La carga que quieres subir y el tipo de motor. Con eso y el botón Diseñar, el programa propone un cohete completo, de una o dos etapas.|The payload you want to lift and the kind of motor. With that and the Design button, the program proposes a complete rocket with one or two stages.|La càrrega que vols pujar i el tipus de motor. Amb això i el botó Dissenyar, el programa proposa un coet complet, d'una o dues etapes.
+O parte de algo hecho|Or start from something ready|O parteix d'alguna cosa feta
+Puedes empezar en blanco, abrir un ejemplo o un archivo de OpenRocket. Para este recorrido abrimos un cohete sencillo de 1 km.|You can start blank, open an example or an OpenRocket file. For this tour we open a simple 1 km rocket.|Pots començar en blanc, obrir un exemple o un fitxer d'OpenRocket. Per a aquest recorregut obrim un coet senzill d'1 km.
+De izquierda a derecha|From left to right|D'esquerra a dreta
+Cada pestaña es una parte del trabajo: diseñar, elegir motor, simular, optimizar, ver dónde cae y comparar.|Each tab is one part of the job: design, choose a motor, simulate, optimize, see where it lands and compare.|Cada pestanya és una part de la feina: dissenyar, triar motor, simular, optimitzar, veure on cau i comparar.
+Tu cohete|Your rocket|El teu coet
+Pulsa una pieza para cambiarla y arrastra sus tiradores. Arriba tienes las vistas: corte, exterior, 3D y desde la cola.|Click a part to change it and drag its handles. The views are at the top: section, exterior, 3D and from the tail.|Clica una peça per canviar-la i arrossega els tiradors. A dalt tens les vistes: tall, exterior, 3D i des de la cua.
+Prueba: pulsa «3D».|Try it: click “3D”.|Prova-ho: clica «3D».
+Las medidas de la pieza elegida|The dimensions of the selected part|Les mides de la peça triada
+Cambia un número y todo se recalcula al momento: masa, estabilidad y vuelo.|Change a number and everything updates at once: mass, stability and flight.|Canvia un número i tot es recalcula al moment: massa, estabilitat i vol.
+Prueba: cambia la envergadura.|Try it: change the span.|Prova-ho: canvia l'envergadura.
+Estable en cada momento|Stable at every moment|Estable en cada moment
+Cada ficha es un momento del vuelo con su margen de estabilidad, en calibres. Verde está bien, amarillo es justo y rojo se da la vuelta. Pulsa una para ver el cohete en ese instante.|Each card is a moment of the flight with its stability margin, in calibers. Green is fine, yellow is tight and red flips over. Click one to see the rocket at that instant.|Cada fitxa és un moment del vol amb el seu marge d'estabilitat, en calibres. Verd està bé, groc és just i vermell es gira. Clica'n una per veure el coet en aquell instant.
+El resultado, siempre a la vista|The result, always in sight|El resultat, sempre a la vista
+Altura, velocidad, masa y margen. Lo que incumple un límite sale en rojo.|Altitude, speed, mass and margin. Anything that breaks a limit shows in red.|Alçada, velocitat, massa i marge. El que incompleix un límit surt en vermell.
+El motor|The motor|El motor
+Elige uno comercial, diseña tu grano o un motor líquido. También puedes cargar la curva de un ensayo en banco.|Pick a commercial one, design your own grain or a liquid engine. You can also load the curve from a static test.|Tria'n un de comercial, dissenya el teu gra o un motor líquid. També pots carregar la corba d'un assaig en banc.
+Míralo volar|Watch it fly|Mira'l volar
+Seis grados de libertad, con viento y paracaídas. Cambia a la trayectoria en 3D para verla a escala, sobre el mapa real si has elegido un lugar.|Six degrees of freedom, with wind and parachutes. Switch to the 3D trajectory to see it to scale, on the real map if you picked a site.|Sis graus de llibertat, amb vent i paracaigudes. Canvia a la trajectòria en 3D per veure-la a escala, sobre el mapa real si has triat un lloc.
+Prueba variantes|Try variants|Prova variants
+En Barrido cambias una variable, o dos a la vez, y vuelas todas las combinaciones. Las que te gusten se guardan en Configuraciones.|In Sweep you change one variable, or two at once, and fly every combination. The ones you like are saved in Configurations.|A Escombrat canvies una variable, o dues alhora, i voles totes les combinacions. Les que t'agradin es desen a Configuracions.
+Que lo mejore el programa|Let the program improve it|Que el millori el programa
+Di qué buscas, qué puede cambiar y qué límites respetar. Prueba miles de cohetes en unos segundos y te enseña el mejor.|Say what you want, what may change and which limits to respect. It tries thousands of rockets in seconds and shows you the best.|Digues què busques, què pot canviar i quins límits respectar. Prova milers de coets en uns segons i t'ensenya el millor.
+Dónde puede caer|Where it may land|On pot caure
+Monte Carlo repite el vuelo miles de veces con viento y errores de fabricación. Elige una base a la izquierda y verás las caídas sobre el mapa.|Monte Carlo repeats the flight thousands of times with wind and build errors. Pick a site on the left to see the landings on the map.|Monte Carlo repeteix el vol milers de vegades amb vent i errors de fabricació. Tria una base a l'esquerra i veuràs les caigudes sobre el mapa.
+Si te atascas|If you get stuck|Si t'encalles
+Ayuda te dice qué falta y lo arregla si quieres. Pregúntale cómo se hace algo y te lo señalará en la pantalla, como ahora.|Help tells you what's missing and fixes it if you like. Ask how to do something and it will point it out on the screen, just like now.|Ajuda et diu què falta i ho arregla si vols. Pregunta-li com es fa alguna cosa i t'ho assenyalarà a la pantalla, com ara.
+Hacer el cohete más estable|Make the rocket more stable|Fer el coet més estable
+estabilidad margen calibres cp cg inestable vuelca aletas gira|stability stable margin calibers cp cg unstable flips fins tumble|estabilitat estable marge calibres cp cg inestable bolca aletes gira
+Busca el peor momento|Find the worst moment|Busca el pitjor moment
+La ficha en rojo o amarillo es donde falla. Púlsala para ver qué etapa vuela y dónde están el CG y el CP.|The red or yellow card is where it fails. Click it to see which stage is flying and where the CG and CP are.|La fitxa en vermell o groc és on falla. Clica-la per veure quina etapa vola i on són el CG i el CP.
+Agranda las aletas|Enlarge the fins|Engrandeix les aletes
+Más envergadura o más cuerda llevan el CP hacia atrás. Sube poco a poco y mira las fichas.|More span or chord moves the CP aft. Go up little by little and watch the cards.|Més envergadura o més corda porten el CP enrere. Puja de mica en mica i mira les fitxes.
+O adelanta el peso|Or move weight forward|O avança el pes
+Mover una masa hacia la ojiva adelanta el CG. Pulsa una carga y cambia su posición.|Moving a mass toward the nose shifts the CG forward. Click a payload and change its position.|Moure una massa cap a l'ogiva avança el CG. Clica una càrrega i canvia'n la posició.
+O deja que lo arregle|Or let it fix it|O deixa que ho arregli
+La revisión propone cambios ya probados en el simulador. Pulsa el que te convenza.|The review suggests changes already flown in the simulator. Click the one you like.|La revisió proposa canvis ja provats al simulador. Clica el que et convenci.
+Llegar más alto|Go higher|Arribar més amunt
+apogeo altura subir kilometros mas motor potencia|apogee altitude higher climb kilometers more motor power|apogeu alçada pujar quilometres mes motor potencia
+De dónde partes|Where you start|D'on parteixes
+El apogeo está aquí abajo, siempre a la vista.|The apogee is down here, always in sight.|L'apogeu és aquí baix, sempre a la vista.
+Más impulso|More impulse|Més impuls
+Con motor comercial, el buscador vuela tu cohete con todo el catálogo. Con grano propio, alarga los segmentos.|With a commercial motor, the finder flies your rocket on the whole catalog. With a custom grain, lengthen the segments.|Amb motor comercial, el cercador vola el teu coet amb tot el catàleg. Amb gra propi, allarga els segments.
+O que lo busque el optimizador|Or let the optimizer find it|O que ho busqui l'optimitzador
+Elige «Más alto», deja activas las variables que te permitas cambiar y pulsa Optimizar.|Choose “Highest”, keep active the variables you can change and click Optimize.|Tria «El més alt», deixa actives les variables que et permetis canviar i clica Optimitzar.
+Probar distintos granos y compararlos|Try different grains and compare them|Provar diferents grans i comparar-los
+grano motor bates estrella finocyl tubular propelente solido variar|grain motor bates star finocyl tubular propellant solid vary|gra motor bates estrella finocyl tubular propel·lent solid variar
+Elige la forma|Pick the shape|Tria la forma
+Cada grano da una curva de empuje distinta: neutra, progresiva o regresiva.|Each grain gives a different thrust curve: neutral, progressive or regressive.|Cada gra dona una corba d'empenta diferent: neutra, progressiva o regressiva.
+Guarda cada prueba|Save each trial|Desa cada prova
+«Comprobar y guardar» revisa el cohete y lo guarda como configuración. Luego cambia el grano y guarda otra vez.|“Check and save” reviews the rocket and saves it as a configuration. Then change the grain and save again.|«Comprovar i desar» revisa el coet i el desa com a configuració. Després canvia el gra i desa un altre cop.
+O prueba todos de golpe|Or try them all at once|O prova'ls tots de cop
+En Barrido, elige el tipo de grano: vuela los ocho y los pone en la misma gráfica.|In Sweep, choose the grain type: it flies all eight and puts them on one chart.|A Escombrat, tria el tipus de gra: vola els vuit i els posa a la mateixa gràfica.
+Aquí se elige qué variar|Choose what to vary here|Aquí es tria què variar
+Busca «Tipo de grano» en la lista.|Look for “Grain type” in the list.|Busca «Tipus de gra» a la llista.
+Cruzar dos variables en un mapa de color|Cross two variables in a color map|Creuar dues variables en un mapa de color
+barrido mapa calor dos variables combinaciones heat map sensibilidad|sweep heat map two variables combinations sensitivity|escombrat mapa calor dues variables combinacions sensibilitat
+La primera variable|The first variable|La primera variable
+La que irá en horizontal. Debajo eliges desde qué valor y hasta cuál.|The horizontal one. Below it you choose the range.|La que anirà en horitzontal. A sota tries des de quin valor i fins a quin.
+La segunda|The second one|La segona
+Al elegirla se vuelan todas las combinaciones.|Choosing it flies every combination.|En triar-la es volen totes les combinacions.
+Prueba: elige una variable.|Try it: choose a variable.|Prova-ho: tria una variable.
+Lee el mapa|Read the map|Llegeix el mapa
+Más oscuro es más. El rayado no cumple algún límite y el recuadro naranja es la mejor combinación que sí cumple. Pulsa una casilla para usarla.|Stronger color means more. Hatched cells break a limit and the orange frame is the best combination that meets them all. Click a cell to use it.|Més intens és més. El ratllat no compleix algun límit i el requadre taronja és la millor combinació que sí que compleix. Clica una casella per fer-la servir.
+Optimizar el cohete|Optimize the rocket|Optimitzar el coet
+optimizar mejorar automatico minimo peso ligero objetivo restricciones|optimize optimise improve automatic minimum weight lighter goal constraints|optimitzar millorar automatic minim pes lleuger objectiu restriccions
+Elige una tarjeta: más ligero, más alto, clavar la altura… Si quieres mezclar criterios, usa «A medida».|Pick a card: lightest, highest, hit the altitude… To mix criteria, use “Custom”.|Tria una targeta: més lleuger, més alt, clavar l'alçada… Si vols barrejar criteris, fes servir «A mida».
+Por partes|Step by step|Per parts
+Puedes encadenar pasos: primero la forma, luego el motor y al final todo junto. Cada paso sale del mejor del anterior.|You can chain steps: first the shape, then the motor and finally everything together. Each step starts from the best of the previous one.|Pots encadenar passos: primer la forma, després el motor i al final tot junt. Cada pas surt del millor de l'anterior.
+En marcha|Go|En marxa
+Pulsa Optimizar. Al acabar verás el antes y el después, y decides si lo aplicas. Si no hay solución, te dirá qué límite o variable tocar.|Click Optimize. When it ends you'll see before and after, and you decide whether to apply it. If there is no solution, it tells you which limit or variable to change.|Clica Optimitzar. En acabar veuràs l'abans i el després, i decideixes si ho apliques. Si no hi ha solució, et dirà quin límit o variable tocar.
+Saber dónde va a caer|Find out where it will land|Saber on caurà
+monte carlo caida mapa poblacion mar zona seguridad base lanzamiento donde|monte carlo landing land fall map town sea safety zone site launch where|monte carlo caiguda cau mapa poblacio mar zona seguretat base llançament on
+Elige el lugar|Choose the site|Tria el lloc
+Una base conocida o tus coordenadas.|A known site or your own coordinates.|Una base coneguda o les teves coordenades.
+Tu zona de seguridad|Your safety zone|La teva zona de seguretat
+El radio que te da el campo de vuelo. Verás qué parte de las caídas queda fuera.|The radius set by the launch field. You'll see what share of the landings falls outside.|El radi que et dona el camp de vol. Veuràs quina part de les caigudes queda fora.
+El mapa|The map|El mapa
+Cada punto es un vuelo. El color dice si cae en campo, agua, carretera o edificios. Gira la aguja del raíl en la brújula y mira cómo se mueven.|Each dot is a flight. The color tells whether it lands on open country, water, a road or buildings. Turn the rail needle on the compass and watch them move.|Cada punt és un vol. El color diu si cau en camp, aigua, carretera o edificis. Gira l'agulla del raïl a la brúixola i mira com es mouen.
+Volar con el viento previsto|Fly with the forecast wind|Volar amb el vent previst
+viento prevision tiempo meteorologia hora ventana lanzar|wind forecast weather hour window launch|vent previsio temps meteorologia hora finestra llançar
+Primero, el lugar|First, the site|Primer, el lloc
+La previsión se baja para esas coordenadas.|The forecast is downloaded for those coordinates.|La previsió es baixa per a aquelles coordenades.
+Pide la previsión|Ask for the forecast|Demana la previsió
+Trae el viento por alturas de los próximos cinco días y colorea las horas buenas para lanzar.|It brings the wind by altitude for the next five days and colors the hours that are good for launching.|Porta el vent per alçades dels pròxims cinc dies i acoloreix les hores bones per llançar.
+Recuperar la primera etapa|Recover the first stage|Recuperar la primera etapa
+primera etapa booster paracaidas separacion recuperar cae tumbos|first stage booster parachute separation recover falls tumbling|primera etapa booster paracaigudes separacio recuperar cau tombs
+Su paracaídas|Its parachute|El seu paracaigudes
+Dimensiónalo y decide a qué altura abre. Más abajo cae más cerca, pero se abre más deprisa.|Size it and decide the opening altitude. Lower lands closer, but opens faster.|Dimensiona'l i decideix a quina alçada s'obre. Més avall cau més a prop, però s'obre més de pressa.
+Qué le pasa|What happens to it|Què li passa
+Si baja de frente o dando tumbos, a qué velocidad llega y a qué distancia cae.|Whether it descends nose-first or tumbling, how fast it lands and how far away.|Si baixa de cara o fent tombs, a quina velocitat arriba i a quina distància cau.
+Y en Monte Carlo|And in Monte Carlo|I a Monte Carlo
+Cambia entre las caídas de la primera y de la segunda etapa.|Switch between first-stage and second-stage landings.|Canvia entre les caigudes de la primera i de la segona etapa.
+Usar un ensayo de motor en banco|Use a static motor test|Fer servir un assaig de motor en banc
+banco ensayo celula carga csv empuje test medir real estatico|static test stand load cell csv thrust measure real firing|banc assaig cel·lula carrega csv empenta test mesurar real estatic
+Tu curva real|Your real curve|La teva corba real
+Abre el CSV de la célula de carga, o mira el ejemplo. Quita el cero, detecta el encendido y calcula impulso y clase.|Open the load-cell CSV, or see the example. It removes the zero, finds ignition and computes impulse and class.|Obre el CSV de la cèl·lula de càrrega, o mira l'exemple. Treu el zero, detecta l'encesa i calcula impuls i classe.
+Dos usos|Two uses|Dos usos
+Volar con esa curva tal cual, o ajustar tu grano para que el cálculo reproduzca lo medido.|Fly that curve as it is, or fit your grain so the calculation reproduces the measurement.|Volar amb aquella corba tal com és, o ajustar el teu gra perquè el càlcul reprodueixi el que s'ha mesurat.
+comparar diferencia dos cohetes versus carrera|compare difference two rockets versus race|comparar diferencia dos coets versus cursa
+Elige los dos|Choose both|Tria'ls tots dos
+El que tienes abierto, uno guardado, un ejemplo o un archivo.|The one you have open, a saved one, an example or a file.|El que tens obert, un de desat, un exemple o un fitxer.
+Lánzalos a la vez|Launch them together|Llança'ls alhora
+Misma escala y mismo reloj.|Same scale and same clock.|Mateixa escala i mateix rellotge.
+En qué gana cada uno|Where each one wins|En què guanya cadascun
+Pulsa una fila y arriba cambia la curva.|Click a row and the curve above changes.|Clica una fila i a dalt canvia la corba.
+Sacar las piezas para fabricar|Get the parts to build|Treure les peces per fabricar
+fabricar imprimir 3d stl dxf corte laser materiales precio coste lista plantilla|build make manufacture print 3d stl dxf cut laser materials price cost list template|fabricar imprimir 3d stl dxf tall laser materials preu cost llista plantilla
+STL para imprimir, DXF para cortar y una plantilla a escala real para marcar las aletas en el tubo.|STL to print, DXF to cut and a full-scale template to mark the fins on the tube.|STL per imprimir, DXF per tallar i una plantilla a escala real per marcar les aletes al tub.
+Con medidas y masas. Escribe los precios y suma el total.|With dimensions and masses. Type the prices and it adds up the total.|Amb mides i masses. Escriu els preus i suma el total.
+Ver la trayectoria sobre el mapa|See the trajectory on the map|Veure la trajectòria sobre el mapa
+trayectoria 3d google earth kml mapa terreno|trajectory path 3d google earth kml map terrain|trajectoria 3d google earth kml mapa terreny
+Arrastra para girar y usa la rueda para acercarte. Si no has elegido lugar, el suelo es una rejilla.|Drag to rotate and scroll to zoom. If you haven't picked a site, the ground is a grid.|Arrossega per girar i fes servir la roda per acostar-t'hi. Si no has triat lloc, el terra és una graella.
+Llévatela a Google Earth|Take it to Google Earth|Emporta-te-la a Google Earth
+Guarda un .kml con las dos etapas, los sucesos y la zona de caída.|Saves a .kml with both stages, the events and the landing area.|Desa un .kml amb les dues etapes, els esdeveniments i la zona de caiguda.
+Compartir o guardar un diseño|Share or save a design|Compartir o desar un disseny
+compartir enlace guardar archivo enviar amigo openrocket exportar pdf informe|share link save file send friend openrocket export pdf report|compartir enllaç desar fitxer enviar amic openrocket exportar pdf informe
+Todo está en Archivo|It's all in File|Tot és a Fitxer
+Un enlace que lleva el cohete dentro, el archivo .json, el de OpenRocket o un informe en PDF.|A link that carries the rocket inside, the .json file, the OpenRocket one or a PDF report.|Un enllaç que porta el coet a dins, el fitxer .json, el d'OpenRocket o un informe en PDF.
+En este navegador|In this browser|En aquest navegador
+«Comprobar y guardar» lo deja en tu lista de configuraciones.|“Check and save” puts it in your list of configurations.|«Comprovar i desar» el deixa a la teva llista de configuracions.
+Usarlo sin conexión en el campo|Use it offline in the field|Fer-lo servir sense connexió al camp
+sin conexion offline internet movil instalar cobertura campo|offline internet phone install coverage field without connection|sense connexio offline internet mobil instal·lar cobertura camp
+Prepáralo en casa|Set it up at home|Prepara-ho a casa
+En Archivo, «Usar sin conexión» guarda el mapa de tu campo de vuelo y te deja instalar la aplicación.|In File, “Use offline” saves the map of your launch field and lets you install the app.|A Fitxer, «Fer servir sense connexió» desa el mapa del teu camp de vol i et deixa instal·lar l'aplicació.
+Escríbelo: estabilidad, dónde cae, imprimir…|Type it: stability, where it lands, printing…|Escriu-ho: estabilitat, on cau, imprimir…
+¿Qué quieres hacer?|What do you want to do?|Què vols fer?
+No tengo una guía para eso. Prueba con otra palabra.|I don't have a guide for that. Try another word.|No tinc una guia per a això. Prova amb una altra paraula.
+Todas las guías|All guides|Totes les guies
+¿Es tu primera vez aquí?|First time here?|És la teva primera vegada aquí?
+Te enseño a diseñar y volar un cohete en dos minutos, señalando cada cosa en la pantalla.|I'll show you how to design and fly a rocket in two minutes, pointing out each thing on the screen.|T'ensenyo a dissenyar i volar un coet en dos minuts, assenyalant cada cosa a la pantalla.
+Empezar el tutorial|Start the tutorial|Començar el tutorial
+Ahora no|Not now|Ara no
+hay muy pocas muestras de tiempo y empuje|there are too few time and thrust samples|hi ha molt poques mostres de temps i empenta
+tiempo en microsegundos|time in microseconds|temps en microsegons
+unidad desconocida|unknown unit|unitat desconeguda
+empuje en *|thrust in *|empenta en *
+signo invertido|sign flipped|signe invertit
+no encuentro el encendido|I can't find the ignition|no trobo l'encesa
+el empuje no se distingue del ruido|the thrust can't be told from the noise|l'empenta no es distingeix del soroll
+el cero se mueve * N y se corrige|the zero drifts * N and is corrected|el zero es mou * N i es corregeix
+* (ajustado en banco)|* (fitted to a static test)|* (ajustat en banc)
+La primera etapa toca el suelo|First stage touches down|La primera etapa toca terra
+raíz *, punta *, envergadura *, espesor * mm|root *, tip *, span *, thickness * mm|arrel *, punta *, envergadura *, gruix * mm
+Ø * × * mm, pared * mm|Ø * × * mm, * mm wall|Ø * × * mm, paret * mm
+Tubo del fuselaje|Body tube|Tub del fuselatge
+Ø * a * × * mm|Ø * to * × * mm|Ø * a * × * mm
+Tubo de la primera etapa|First-stage tube|Tub de la primera etapa
+Cola de la primera etapa|First-stage boattail|Cua de la primera etapa
+Motor de la primera etapa|First-stage motor|Motor de la primera etapa
+Carcasa del motor|Motor case|Carcassa del motor
+Carcasa del motor de la primera etapa|First-stage motor case|Carcassa del motor de la primera etapa
+Propulsante de la primera etapa|First-stage propellant|Propel·lent de la primera etapa
+Oxidante de la primera etapa|First-stage oxidizer|Oxidant de la primera etapa
+Combustible de la primera etapa|First-stage fuel|Combustible de la primera etapa
+garganta * mm, salida * mm|throat * mm, exit * mm|gola * mm, sortida * mm
+segmentos de Ø * × * mm|segments of Ø * × * mm|segments de Ø * × * mm
+Paracaídas de frenado|Drogue parachute|Paracaigudes de frenada
+Cuerda de recuperación|Recovery cord|Corda de recuperació
+Kevlar o nailon tubular|Kevlar or tubular nylon|Kevlar o niló tubular
+rotura * kN, * m|breaking load * kN, * m|ruptura * kN, * m
+Nailon|Nylon|Niló
+Nailon 6/6|Nylon 6/6|Niló 6/6
+Inoxidable A2-70|A2-70 stainless|Inoxidable A2-70
+hueco de Ø * × * mm|space of Ø * × * mm|buit de Ø * × * mm
+↑ *|↑ *|↑ *
+* m, * kg. Al abrirlo sustituye al que tienes en pantalla; si no lo has guardado, compáralo primero.|* m, * kg. Opening it replaces the one on screen; if you haven't saved it, compare them first.|* m, * kg. En obrir-lo substitueix el que tens en pantalla; si no l'has desat, compara'l primer.
+* aviso: *|* warning: *|* avís: *
+* avisos: *|* warnings: *|* avisos: *

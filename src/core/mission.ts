@@ -6,13 +6,14 @@ import { Vehicle, fitLength } from './vehicle.ts';
 import { PROPS } from './liquid.ts';
 import { burnGrain, grainDefault, propellantOf, throatFor } from './grain.ts';
 import { base, boosterDefault, liquidDefault } from './presets.ts';
+import { boosterChute } from './booster.ts';
 import { autoBounds, CONS, defaultVars, optimize, shortlist, variable, type Con, type OptOut, type Problem } from './optimize.ts';
 export type Kind = 'comercial' | 'grano' | 'N2O/Etanol' | 'LOX/Etanol' | 'LOX/RP-1' | 'LOX/CH4';
 export interface Mission { target: number; payload: number; payLen: number; payDia: number; kind: Kind; stages: 1 | 2 | 0; alt: number; wind: number; /** Aceleración máxima admisible [g]. */ gmax?: number }
 export interface Task { P: Problem; budget: number; label: string; sigma?: number }
 export interface Option { stages: 1 | 2; design: Design; ok: boolean; m0: number; apogee: number; len: number; mmax: number; amax: number; miss: string[] }
 /** Paracaídas para 25 m/s con el de frenado y 6 m/s al tocar suelo. */
-export function sizeRecovery(d: Design): void { const V = new Vehicle(d, .15), w = V.dry.m * 9.81, r = atmosphere(d.launch.alt).rho, S = 2 * w / (r * 36), Sd = Math.min(S / 3, 2 * w / (r * 625)); d.rec = { drogueCdS: Sd, mainCdS: S - Sd, mainAlt: d.rec.mainAlt || 450 }; }
+export function sizeRecovery(d: Design): void { const V = new Vehicle(d, .15), w = V.dry.m * 9.81, r = atmosphere(d.launch.alt).rho, S = 2 * w / (r * 36), Sd = Math.min(S / 3, 2 * w / (r * 625)); d.rec = { drogueCdS: Sd, mainCdS: S - Sd, mainAlt: d.rec.mainAlt || 450 }; if (d.booster) d.booster.cds = +boosterChute(V, 7).toFixed(3); }
 /** Grano BATES casi neutro para un impulso y un diámetro dados, con la garganta a 45 bar. */
 export function grainFor(I: number, Dmax: number, prop = 'KNSB', p = 45e5): GrainProp {
   const q = grainDefault({ prop }), rho = propellantOf(q).rho, isp = prop.startsWith('KN') ? 125 : 210, m = I / (isp * 9.81), D = Math.min(Dmax, Math.max(.03, Math.cbrt(m / (rho * .85 * Math.PI / 4 * 5.5)))), core = .34 * D, L = 1.5 * D + .5 * core, seg = Math.max(1, Math.min(10, Math.round(m / (rho * Math.PI / 4 * (D * D - core * core) * L))));

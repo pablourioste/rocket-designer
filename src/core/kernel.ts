@@ -8,9 +8,10 @@ import { flutterConst } from './aero.ts';
 import { windAt } from './wind.ts';
 import { TUMBLE } from './flight.ts';
 import { MATERIALS, heatDepth } from './types.ts';
+import { boosterBody, boosterFall, type BoosterBody, type Env } from './booster.ts';
 import type { Vehicle, Phase } from './vehicle.ts';
 /** Salidas por vuelo. El orden es el del vector de resultados. */
-export const OUT = ['apogee', 'vmax', 'mmax', 'amax', 'qmax', 'vrail', 'tw0', 'tApo', 'minMargin', 'maxMargin', 'minMarginMach', 'marginRail', 'marginM1', 'flutter', 'Tstag', 'dampMin', 'dampMax', 'wnRail', 'aoaRail', 'rollSep', 'vApo', 'xApo', 'yApo', 'range', 'vland', 'tFlight', 'zSep', 'vSep', 'vIgn', 'dragLoss', 'tilt', 'marginQ', 'Tnose', 'Tfin', 'heat', 'aPh', 'aT', 'aM', 'aQ', 'aF', 'aD', 'aAl', 'bPh', 'bT', 'bM', 'bQ', 'bF', 'bD', 'bAl', 'xImp', 'yImp'] as const;
+export const OUT = ['apogee', 'vmax', 'mmax', 'amax', 'qmax', 'vrail', 'tw0', 'tApo', 'minMargin', 'maxMargin', 'minMarginMach', 'marginRail', 'marginM1', 'flutter', 'Tstag', 'dampMin', 'dampMax', 'wnRail', 'aoaRail', 'rollSep', 'vApo', 'xApo', 'yApo', 'range', 'vland', 'tFlight', 'zSep', 'vSep', 'vIgn', 'dragLoss', 'tilt', 'marginQ', 'Tnose', 'Tfin', 'heat', 'aPh', 'aT', 'aM', 'aQ', 'aF', 'aD', 'aAl', 'bPh', 'bT', 'bM', 'bQ', 'bF', 'bD', 'bAl', 'xImp', 'yImp', 'xBst', 'yBst', 'vBst'] as const;
 /** Salidas con sentido para el usuario; las siguientes guardan los dos instantes de carga máxima: q·α (a) y aceleración (b). */
 export const NOUT = 35;
 export type OutKey = typeof OUT[number];
@@ -30,6 +31,8 @@ function atm(dT: number) {
 export interface Pert { thrust: number; mass: number; cdSub: number; cdTr: number; cdSup: number; cp: number; wind: number; windDir: number; angle: number; heading: number; cds: number; rho: number; /** No se abre ningún paracaídas: caída balística. */ fail?: boolean; /** Miembro de la previsión y error local del viento [m/s], solo con perfil. */ mem?: number; uL?: number; vL?: number }
 export const P0: Pert = { thrust: 1, mass: 1, cdSub: 1, cdTr: 1, cdSup: 1, cp: 0, wind: 0, windDir: 0, angle: 0, heading: 0, cds: 1, rho: 1 };
 export class Kernel {
+  /** Con true, sigue también a la primera etapa hasta el suelo (solo hace falta en Monte Carlo). */
+  bst = false; private bb?: BoosterBody | null; private sep = new Float64Array(7);
   tabs: Tab[]; V: Vehicle; a: Float64Array[]; pg: number; out = new Float64Array(OUT.length); private wx = new Float64Array(NZ + 1); private wy = new Float64Array(NZ + 1); private fx = new Float64Array(101); private fy = new Float64Array(101); private wm = new Map<number, Float64Array[]>(); private mDry: number; private Adry: number;
   constructor(V: Vehicle, mmax = 8) {
     this.V = V; const d = V.d; this.a = atm(d.launch.dT); this.pg = atmosphere(d.launch.alt, d.launch.dT).p; this.mDry = V.dry.m; this.Adry = V.phases[V.phases.length - 1].aero.A;
@@ -112,10 +115,11 @@ export class Kernel {
       if (rail && s >= L.rail) { rail = false; const vv = Math.sqrt(vx * vx + vy * vy + vz * vz); o[5] = v + (vv - v) * (L.rail - s0) / (s - s0); const cg = k.cg[it], i = Math.min(NMa - 1, o[5] * S[10] / DM | 0); o[11] = (k.n1[i] / (k.n0[i] || 1e-9) + P.cp * k.len - cg) / k.dref; const C1 = .5 * S[9] * o[5] ** 2 * k.A * k.n0[i] * o[11] * k.dref; o[17] = C1 > 0 ? Math.sqrt(C1 / (k.I[it] * P.mass)) / (2 * Math.PI) : 0; o[18] = Math.atan2(W * .97, o[5]) / D2R; }
       if (on && !rail && tp >= tb) o[30] = Math.acos(Math.max(-1, Math.min(1, nz))) / D2R;
       if (ip > 0 && tp >= k.ign && tp - h < k.ign) o[28] = Math.sqrt(vx * vx + vy * vy + vz * vz);
-      if (tp >= k.dur && ip < this.tabs.length - 1) { o[26] = z; o[27] = o[28] = Math.sqrt(vx * vx + vy * vy + vz * vz); tp = 0; k = this.tabs[++ip]; }
+      if (tp >= k.dur && ip < this.tabs.length - 1) { o[26] = z; o[27] = o[28] = Math.sqrt(vx * vx + vy * vy + vz * vz); tp = 0; k = this.tabs[++ip]; const q = this.sep; q[0] = x; q[1] = y; q[2] = z; q[3] = vx; q[4] = vy; q[5] = vz; q[6] = t; }
       if (lifted && vz <= 0 && !rail && ip === this.tabs.length - 1) { const f = vz1 / Math.max(1e-9, vz1 - vz); z = z1 + vz1 * f * h * .5; break; }
       if (!lifted && t > this.tabs[0].T + .5) break; if (lifted && rail && vz < 0) break; if (z < -5) break;
     }
+    if (this.bst && ip > 0) this.drop(P);
     const zA = lifted ? Math.max(0, z) : 0; o[0] = zA; o[1] = vmax; o[2] = mmax; o[3] = amax / 9.80665; o[4] = qmax; o[7] = t; o[8] = minMg > 1e8 ? 0 : minMg; o[9] = maxMg < -1e8 ? 0 : maxMg; o[10] = mgM; if (!m1seen) o[12] = o[8]; o[13] = fl > 1e8 ? 99 : fl; o[14] = Tst; o[15] = dmin > 1e8 ? 0 : dmin; o[16] = dmax < 0 ? 0 : dmax; o[19] = sep; o[20] = Math.sqrt(vx * vx + vy * vy); o[21] = x; o[22] = y; o[29] = loss; o[31] = mgQ; { let q = 1e9; for (let i = 0; i < sk.length; i++) if (sk[i][3] >= 0) q = Math.min(q, sk[i][0] - (sT[i] || Tw[i])); o[32] = sT[0] || Tw[0]; o[33] = Math.max(sT[1] || Tw[1], sT[2]); o[34] = q > 1e8 ? 500 : q; }
     if (P.fail && zA > 0) { // caída balística: masa puntual con el eje alineado con el viento relativo
       vz = 0; z = zA; for (let g = 0; g < 20000 && z > 0; g++) { const h = .1, lo = z < DZ, wi = lo ? Math.min(100, Math.max(0, z / 2)) | 0 : Math.min(NZ, z / DZ) | 0, ux = vx - (lo ? fx : wx)[wi], uy = vy - (lo ? fy : wy)[wi], n = 1 / Math.max(1e-6, Math.sqrt(ux * ux + uy * uy + vz * vz)); this.rhs(k, P, false, true, k.ign + k.T + 1, z, vx, vy, vz, ux * n, uy * n, vz * n, z0); const f = -vz * h > z && vz < 0 ? z / -vz : h; vx += S[0] * f; vy += S[1] * f; vz += S[2] * f; x += vx * f; y += vy * f; z += vz * f; t += f; if (f < h) break; } o[24] = Math.sqrt(vx * vx + vy * vy + vz * vz); o[23] = Math.sqrt(x * x + y * y); o[49] = x; o[50] = y; o[25] = t; return o; }
@@ -125,6 +129,10 @@ export class Kernel {
     { let uz = 0; for (let g = 0; g < 32 && zd > 0; g++) { const h = .25, ih = Math.min(NZ - 1, (z0 + zd) / DZ | 0), main = zd <= R.mainAlt, cds = (R.drogueCdS + (main ? R.mainCdS : 0)) * Math.min(1, g * h + .125) * P.cds + this.Adry * TUMBLE, lo = zd < DZ, wi = lo ? Math.min(100, zd / 2) | 0 : Math.min(NZ, zd / DZ) | 0, WX = (lo ? fx : wx)[wi], WY = (lo ? fy : wy)[wi], rx = vx - WX, ry = vy - WY, b = aR[ih] * P.rho * cds / (2 * this.mDry * P.mass), den = 1 + b * Math.sqrt(rx * rx + ry * ry + uz * uz) * h; vx = WX + rx / den; vy = WY + ry / den; uz = (uz - 9.80665 * h) / den; x += vx * h; y += vy * h; zd += uz * h; t += h; o[24] = -uz; } if (zd < 0) zd = 0; }
     while (zd > 0) { const main = zd <= R.mainAlt, dz = Math.min(zd, main ? 100 : Math.min(DZ, Math.max(1, zd - R.mainAlt))), zm = zd - dz / 2, ih = Math.min(NZ - 1, (z0 + zm) / DZ | 0), cds = (R.drogueCdS + (main ? R.mainCdS : 0)) * P.cds + this.Adry * TUMBLE, vt = Math.sqrt(2 * w / (aR[ih] * P.rho * cds)), dt = dz / vt, lo = zm < DZ, wi = lo ? Math.min(100, zm / 2) | 0 : Math.min(NZ, zm / DZ) | 0; x += (lo ? fx : wx)[wi] * dt; y += (lo ? fy : wy)[wi] * dt; t += dt; zd -= dz; o[24] = vt; }
     o[23] = Math.sqrt(x * x + y * y); o[49] = x; o[50] = y; o[25] = t; return o;
+  }
+  private drop(P: Pert) {
+    const o = this.out, B = this.bb ??= boosterBody(this.V), b = this.V.d.booster!; if (!B) return; const { wx, wy, fx, fy } = this, z0 = this.V.d.launch.alt, [aR, aA] = this.a, at = (A: Float64Array, z: number) => { const h = Math.min(NZ - 1.001, Math.max(0, z / DZ)), i = h | 0; return A[i] + (A[i + 1] - A[i]) * (h - i); }, w = (lo: Float64Array, hi: Float64Array, z: number) => z < DZ ? lo[Math.min(100, Math.max(0, z / 2)) | 0] : at(hi, z);
+    const E: Env = { rho: z => at(aR, z0 + z), ia: z => at(aA, z0 + z), wx: z => w(fx, wx, z), wy: z => w(fy, wy, z), alt: z0 }, F = boosterFall(B, this.sep, this.sep[6], E, { cds: P.fail ? 0 : b.cds, open: b.open ?? 0, kc: P.cds, km: P.mass, kd: P.cdSub * (this.V.d.cal?.cd ?? 1), kr: P.rho }); o[IX.xBst] = F.x; o[IX.yBst] = F.y; o[IX.vBst] = F.v;
   }
   flight(P?: Pert): Flight { const r = this.fly(P); return Object.fromEntries(OUT.map((k, i) => [k, r[i]])) as Flight; }
 }

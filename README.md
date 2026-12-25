@@ -7,11 +7,11 @@
 ![Simulación de un cohete de dos etapas](web/portada.png)
 
 Diseño, simulación y optimización de cohetes sonda en el navegador. Núcleo propio en TypeScript, sin dependencias en ejecución.
-Interfaz en inglés (por defecto), catalán y castellano. Versión 0.8, para diseño conceptual: no sustituye una revisión de seguridad ni ensayos.
+Interfaz en inglés (por defecto), catalán y castellano. Versión 0.9, para diseño conceptual: no sustituye una revisión de seguridad ni ensayos.
 
 ```bash
 npm install
-npm test           # 32 pruebas (alrededor de 1 min)
+npm test           # 36 pruebas (alrededor de 1 min)
 npm run build      # deja la web en dist/ (sírvela con cualquier servidor estático)
 node validation/aero_wt.ts      # túnel de viento; -v para el detalle
 node validation/free_flight.ts  # 38 modelos de la NASA en vuelo libre
@@ -43,6 +43,10 @@ npm run deploy                  # publica dist/ en la rama gh-pages
 | `src/core/wind.ts`, `window.ts` | Viento por alturas (Open-Meteo, sondeo propio) y qué horas valen para lanzar |
 | `src/core/validate.ts` | Vuelos reales, lectura de altímetros y ajuste del Cd con un vuelo propio |
 | `src/core/ork.ts` | Lectura y escritura de `.ork` de OpenRocket, y curvas `.eng` y `.rse` |
+| `src/core/booster.ts` | Primera etapa tras la separación: estabilidad, volteo, paracaídas, distancia al cohete y dónde cae |
+| `src/core/bench.ts` | Ensayos en banco: lee el CSV de la célula de carga, corrige cero y deriva, y ajusta el grano a lo medido |
+| `src/core/make.ts` | Fabricación: STL, DXF, plantillas a escala real y lista de materiales |
+| `src/core/kml.ts` | Trayectoria y caídas para Google Earth |
 | `src/core/stability.ts` | Estabilidad en cada instante y en cada fase: CG, CP, margen y tramos que fallan |
 | `src/core/metrics.ts` | Catálogo de magnitudes: todas sirven de criterio o de restricción |
 | `src/core/optimize.ts` | Variables, restricciones, Monte Carlo y CMA-ES con reinicios; guía de qué variable o límite tocar cuando no hay solución |
@@ -51,6 +55,10 @@ npm run deploy                  # publica dist/ en la rama gh-pages
 | `web/src/app.js`, `ui.js` | Interfaz y gráficas; el optimizador se reparte entre varios Web Workers |
 | `web/src/lab.js` | Configuraciones guardadas, barridos, comparador, vistas por momento del vuelo y ayuda guiada |
 | `web/src/plan.js` | Optimización por pasos encadenados |
+| `web/src/tour.js` | Tutorial y guías que oscurecen la pantalla y dejan iluminado lo que toca |
+| `web/src/extra.js` | Panel de la primera etapa, ensayo en banco, Fabricar y compartir con un enlace |
+| `web/src/traj.js` | Trayectoria en 3D sobre el mapa |
+| `web/sw.js` | Uso sin conexión |
 | `web/src/gl.js` | Cohete en 3D, entero o abierto (WebGL, sin bibliotecas) |
 | `web/src/plus.js` | Previsión, vuelos reales, OpenRocket e informe en PDF |
 | `web/src/map.js`, `mvt.js` | Mapa de caídas con teselas vectoriales de OpenFreeMap: dibujo, densidad y qué hay debajo de cada caída |
@@ -63,6 +71,9 @@ npm run deploy                  # publica dist/ en la rama gh-pages
 2. En Diseño, pulsa cada momento del vuelo para ver qué etapa vuela, cuánto propulsante queda y si es estable.
 3. Guarda configuraciones con «Comprobar y guardar» y compáralas en Simulación o en Comparar. Un barrido prueba muchas de golpe.
 4. En Optimización, un paso basta; con varios, cada uno sale del mejor cohete del anterior.
+5. El tutorial sale la primera vez y se repite desde Ayuda. En Ayuda también puedes escribir qué quieres hacer: te lleva al sitio y lo ilumina.
+6. En Archivo, «Compartir con un enlace» mete el diseño en la propia dirección. No se sube nada; el enlace incluye las coordenadas de la base.
+7. La aplicación se guarda en el navegador en la primera visita y luego abre sin conexión. La previsión de viento y la foto aérea sí la necesitan.
 
 Los diseños y configuraciones se guardan solo en tu navegador.
 
@@ -100,6 +111,12 @@ Once vuelos con altímetro durante la caída, tres de ellos con paracaídas y GP
 - El CdS publicado suele ser optimista. En 7 de 9 vuelos el real fue entre 0,69 y 0,96 veces el publicado. En Camões y Halcyon sale 1,65 y 2,36: ahí el CdS o la masa publicados no cuadran.
 - Deriva contra GPS, con el viento de reanálisis del día: rumbo a 4–24° del real y distancia final a un 5–6 % de la altura del apogeo en dos vuelos y a un 31 % en Halcyon, que tardó diez minutos en bajar.
 - Dos cohetes que cayeron sin paracaídas abierto bajaron a 75 y 92 m/s: equivale a un Cd de 3,4 sobre el área frontal, que se usa como resistencia del cuerpo.
+
+### Primera etapa tras la separación
+
+Masa puntual con la resistencia de la actitud que le toca. Con menos de medio calibre de margen se supone que voltea, con los coeficientes de volteo de la documentación técnica de OpenRocket (3.5: 0,56 sobre el perfil del cuerpo y 1,42 sobre las aletas; sus ensayos de caída quedaron entre un 3 y un 14 %). Con aletas suficientes cae de morro con la cara delantera plana, que a menos de 10° apenas da sustentación (AEDC-TR-72-180). El vuelo rápido y el de 6 GDL dan el mismo punto de caída a menos del 3 %.
+
+No se ha contrastado con la caída de una primera etapa real.
 
 ### Resistencia
 
@@ -170,6 +187,8 @@ El método de OpenRocket (y de Roketo) es local y con un solo arranque. Reimplem
 - CP subsónico: en el Arcas sale un 4 % de la longitud más atrás de lo medido, 0,7 calibres de margen de más. Deja holgura.
 - Dos etapas en serie como máximo; sin aceleradores laterales; los racimos de un `.ork` se convierten en un motor equivalente.
 - Combustión erosiva: se avisa por garganta/canal, no se simula.
+- Primera etapa: no se calcula el efecto del chorro de la segunda sobre ella. Se avisa si la alcanza o si están a menos de 0,3 m al encender.
+- Fabricar: las piezas salen con 0,3 mm de holgura. La tobera impresa sirve de molde o maqueta, no para encender. Los precios los pones tú.
 - La masa de refrigeración o ablativo no se incluye. Motor, carcasa y depósitos son estimaciones de primer orden.
 - El inyector de N2O supone líquido saturado a la entrada: si la línea ya trae vapor, el caudal real es menor.
 - TVC: solo la primera flexión, con la rigidez de los tubos, y el primer modo de chapoteo en cilindros lisos. Sin ruido ni deriva de sensores. La trayectoria se vuela con cuerpo rígido.

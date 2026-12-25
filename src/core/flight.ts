@@ -5,8 +5,11 @@ import { clamp } from './math.ts';
 import { windAt } from './wind.ts';
 import type { Vehicle } from './vehicle.ts';
 import { MATERIALS } from './types.ts';
+import { boosterBody, boosterFall, type Fall } from './booster.ts';
 export interface Summary { apogee: number; vmax: number; mmax: number; amax: number; qmax: number; vrail: number; tw0: number; tApo: number; minMargin: number; maxMargin: number; flutter: number; Tstag: number; tFlight: number; drift: number; vland: number; vdep: number; mass0: number; maxAoA: number; maxTilt: number; maxGimbal: number; maxRate: number; maxErr: number; endTilt: number; satFrac: number; driftBurn: number; dampMin: number }
 export interface Series { t: number[]; z: number[]; x: number[]; y: number[]; v: number[]; M: number[]; a: number[]; F: number[]; D: number[]; aoa: number[]; margin: number[]; tilt: number[]; ref: number[]; q: number[]; gimbal: number[]; roll: number[]; wn: number[]; zeta: number[]; ph: number[] }
+/** Caída de la primera etapa. gap = distancia a la etapa de arriba al encender; gapMin negativa: la alcanza. */
+export interface BoosterFlight extends Fall { track: { t: number[]; x: number[]; y: number[]; z: number[]; v: number[] }; m: number; gap: number; gapMin: number }
 export interface Pert6 { thrust: number; cd: number; mass: number; cp: number; wind: number; windDir: number; angle: number; heading: number; cds: number }
 export const NOPERT: Pert6 = { thrust: 1, cd: 1, mass: 1, cp: 0, wind: 0, windDir: 0, angle: 0, heading: 0, cds: 1 };
 /** Entradas del control. ref(t) = inclinación deseada respecto a la vertical [rad] en el rumbo de lanzamiento. */
@@ -24,7 +27,7 @@ export function descend(st: number[], t0: number, m: number, A: number, rec: { d
     y[3] = W[0] + rx / den; y[4] = W[1] + ry / den; y[5] = (rz - gravity(alt + y[2]) * h) / den; y[0] += y[3] * h; y[1] += y[4] * h; y[2] += y[5] * h; t += h; vl = v; cb?.(t, y, v, b * v * v * m, m, air, ev);
   } return { t, v: vl };
 }
-export function fly(V: Vehicle, o: FlyOpts = {}): { sum: Summary; ser: Series; events: { t: number; z: number; name: string }[] } {
+export function fly(V: Vehicle, o: FlyOpts = {}): { sum: Summary; ser: Series; events: { t: number; z: number; name: string }[]; bst?: BoosterFlight } {
   const d = V.d, P = o.pert ?? NOPERT, C = o.ctl ?? {}, dt0 = o.dt ?? .01, deg = Math.PI / 180, th = (d.launch.angle + P.angle) * deg, hd = (d.launch.heading + P.heading) * deg, wd = (d.launch.windDir + P.windDir) * deg, W10 = Math.max(0, d.launch.wind + P.wind);
   const gustAt = (t: number) => { const g = C.gust; if (!g || t < g.t0 || t > g.t0 + g.dur) return 0; return g.v / 2 * (1 - Math.cos(2 * Math.PI * (t - g.t0) / g.dur)); };
   const airAt = o.air ?? ((z: number) => atmosphere(d.launch.alt + z, d.launch.dT)), pf = d.launch.prof, kc = d.cal?.cd ?? 1, wind = (z: number, t: number): V3 => { if (pf) { const [u, v] = windAt(pf.z, pf.u, pf.v, z), g = gustAt(t), s = Math.hypot(u, v) || 1; return [u * (1 + g / s), v * (1 + g / s), 0]; } const w = W10 * Math.min(2, (Math.max(z, 1) / 10) ** .14) + gustAt(t); return [-w * Math.sin(wd), -w * Math.cos(wd), 0]; };
@@ -49,7 +52,7 @@ export function fly(V: Vehicle, o: FlyOpts = {}): { sum: Summary; ser: Series; e
     return [y[3], y[4], y[5], ax, ay, az, .5 * (-q1 * w1 - q2 * w2 - q3 * w3), .5 * (q0 * w1 + q2 * w3 - q3 * w2), .5 * (q0 * w2 - q1 * w3 + q3 * w1), .5 * (q0 * w3 + q1 * w2 - q2 * w1), mx / Ix, (my - (Ix - I) * w1 * w3) / I, (mz - (I - Ix) * w1 * w2) / I];
   };
   const add = (y: number[], k: number[], h: number) => { const r = new Array(13); for (let i = 0; i < 13; i++) r[i] = y[i] + k[i] * h; return r; }, p0 = atmosphere(d.launch.alt, d.launch.dT).p; for (let i = 1; i < 12; i++) S.tw0 = Math.max(S.tw0, ph.thrust(i * .04, p0) * P.thrust / S.mass0 / 9.80665);
-  const refT = C.ref ?? (() => 0), kp = C.kp ?? (() => d.tvc.kp), kd = C.kd ?? (() => d.tvc.kd), ka = C.ka ?? (() => 0), tau = C.tau ?? .03; let satT = 0, ctT = 0, burnEnd = 0;
+  const refT = C.ref ?? (() => 0), kp = C.kp ?? (() => d.tvc.kp), kd = C.kd ?? (() => d.tvc.kd), ka = C.ka ?? (() => 0), tau = C.tau ?? .03; let satT = 0, ctT = 0, burnEnd = 0, sepS: number[] | null = null, sepT = 0; const lead: number[][] = [];
   const push = (phase: number, mg: number, tilt: number, ref: number) => { ser.t.push(t); ser.x.push(y[0]); ser.y.push(y[1]); ser.z.push(y[2]); ser.v.push(Math.hypot(y[3], y[4], y[5])); ser.M.push(info.M); ser.a.push(info.a); ser.F.push(info.F); ser.D.push(info.D); ser.aoa.push(info.aoa / deg); ser.margin.push(mg); ser.tilt.push(tilt); ser.ref.push(ref); ser.q.push(info.q); ser.gimbal.push(gy / deg); ser.roll.push(y[10] / (2 * Math.PI)); ser.wn.push(info.wn / (2 * Math.PI)); ser.zeta.push(info.ze); ser.ph.push(phase); };
   const flut = V.phases.map(p => Math.min(Infinity, ...p.aero.g.fins.map(q => flutterConst(q.f, MATERIALS[q.f.mat].G))));
   while (t < 1500 && step < 400000) {
@@ -67,7 +70,8 @@ export function fly(V: Vehicle, o: FlyOpts = {}): { sum: Summary; ser: Series; e
     for (let i = 0; i < 13; i++) y[i] += h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]); const n = Math.hypot(y[6], y[7], y[8], y[9]); for (let i = 6; i < 10; i++) y[i] /= n; const wasOn = tp < ph.burnEnd && tp >= ph.ign, pre = tp < ph.ign; t += h; tp += h; step++;
     if (rail && Math.hypot(y[0], y[1], y[2]) >= d.launch.rail - 1e-4) { rail = false; S.vrail = Math.hypot(y[3], y[4], y[5]); events.push({ t, z: y[2], name: 'Salida del raíl' }); }
     if (pre && tp >= ph.ign && ip > 0) events.push({ t, z: y[2], name: 'Encendido de la 2.ª etapa' }); if (wasOn && tp >= ph.burnEnd) events.push({ t, z: y[2], name: V.phases.length > 1 ? `Fin de combustión (${ph.name})` : 'Fin de combustión' });
-    if (tp >= ph.dur && ip < V.phases.length - 1) { ph = V.phases[++ip]; tp = 0; events.push({ t, z: y[2], name: 'Separación' }); }
+    if (tp >= ph.dur && ip < V.phases.length - 1) { ph = V.phases[++ip]; tp = 0; events.push({ t, z: y[2], name: 'Separación' }); sepS = y.slice(0, 6); sepT = t; }
+    if (sepS && t - sepT <= ph.ign + .05) lead.push([t, y[0], y[1], y[2]]);
     S.apogee = Math.max(S.apogee, y[2]); if (C.until && t >= C.until) break;
     if (!rail && y[5] <= 0 && (ip === V.phases.length - 1)) { events.push({ t, z: y[2], name: 'Apogeo' }); break; } if (rail && t > V.phases[0].motor.tEnd + 1) break; if (y[2] < -5 || !Number.isFinite(y[2])) break;
   }
@@ -77,5 +81,13 @@ export function fly(V: Vehicle, o: FlyOpts = {}): { sum: Summary; ser: Series; e
     info.F = 0; let k = 0; const e = descend([y[0], y[1], y[2], y[3], y[4], y[5]], t, V.dry.m * P.mass, ph.aero.A, d.rec, airAt, wind, d.launch.alt, P.cds, (t1, q, v, D, m, air, ev) => { t = t1; for (let i = 0; i < 6; i++) y[i] = q[i]; if (ev) events.push({ t, z: y[2], name: ev }); info.v = v; info.M = v / air.a; info.a = D / m; info.D = D; info.aoa = info.wn = info.ze = 0; info.q = .5 * air.rho * v * v; y[10] = 0; if (o.log !== false && k++ % 10 === 0) push(9, NaN, NaN, NaN); }); vland = e.v; t = e.t;
     events.push({ t, z: 0, name: 'Aterrizaje' });
   }
-  S.vland = vland; S.tFlight = t; S.drift = Math.hypot(y[0], y[1]); return { sum: S, ser, events };
+  S.vland = vland; S.tFlight = t; S.drift = Math.hypot(y[0], y[1]);
+  const bst = sepS && o.descent !== false ? fallOf(sepS, sepT) : undefined; if (bst) { const i = events.findIndex(e => e.t > bst.t); events.splice(i < 0 ? events.length : i, 0, { t: bst.t, z: 0, name: 'La primera etapa toca el suelo' }); }
+  return { sum: S, ser, events, bst };
+  function fallOf(st: number[], ts: number): BoosterFlight | undefined {
+    const B = boosterBody(V), b = d.booster!; if (!B) return undefined; const T = { t: [] as number[], x: [] as number[], y: [] as number[], z: [] as number[], v: [] as number[] }, near: number[][] = []; let k = 0; const u = Math.hypot(st[3], st[4], st[5]) || 1, ig = V.phases[1].ign;
+    const F = boosterFall(B, st, ts, { rho: z => airAt(z).rho, ia: z => 1 / airAt(z).a, wx: z => wind(z, 1e9)[0], wy: z => wind(z, 1e9)[1], alt: d.launch.alt }, { cds: b.cds, open: b.open ?? 0, kc: P.cds, km: P.mass, kd: P.cd * kc, fine: ig + .1, cb: (t, x, y, z, v) => { if (t - ts <= ig + .06) near.push([t, x, y, z]); if (k++ % 4 === 0 || z <= 0) { T.t.push(t); T.x.push(x); T.y.push(y); T.z.push(z); T.v.push(v); } } });
+    let gap = 0, gapMin = 1e9, j = 0; for (const q of lead) { while (j < near.length - 2 && near[j + 1][0] < q[0]) j++; const a = near[j], c = near[Math.min(near.length - 1, j + 1)], w = c[0] > a[0] ? clamp((q[0] - a[0]) / (c[0] - a[0]), 0, 1) : 0; gap = [0, 1, 2].reduce((s, i) => s + (q[i + 1] - a[i + 1] - (c[i + 1] - a[i + 1]) * w) * st[i + 3] / u, 0); gapMin = Math.min(gapMin, gap); }
+    return { ...F, track: T, m: B.m, gap, gapMin: gapMin > 1e8 ? 0 : gapMin };
+  }
 }
