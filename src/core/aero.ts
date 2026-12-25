@@ -34,7 +34,7 @@ export interface Geometry { len: number; dref: number; noseLen: number; noseShap
 export interface Seg { len: number; d0: number; d1: number }
 export function geometry(shape: NoseShape, noseLen: number, segs: Seg[], fins: FinSet[], rough: number): Geometry {
   segs = segs.filter(q => q.len > 1e-6); const R0 = (segs[0]?.d0 ?? .1) / 2, brk = [noseLen]; for (const q of segs) brk.push(brk[brk.length - 1] + q.len);
-  const r = (x: number) => { if (x <= noseLen) return noseLen > 0 ? noseRadius(shape, x, noseLen, R0) : R0; for (let i = 0; i < segs.length; i++) if (x <= brk[i + 1] + 1e-9) return (segs[i].d0 + (segs[i].d1 - segs[i].d0) * (x - brk[i]) / segs[i].len) / 2; return segs[segs.length - 1].d1 / 2; };
+  const r = (x: number) => { if (x <= noseLen) return noseLen > 0 ? noseRadius(shape, x, noseLen, R0) : R0; for (let i = 0; i < segs.length; i++) if (x <= brk[i + 1] + 1e-9) return (segs[i].d0 + (segs[i].d1 - segs[i].d0) * (x - brk[i]) / segs[i].len) / 2; return segs.length ? segs[segs.length - 1].d1 / 2 : R0; };
   return { len: brk[brk.length - 1], dref: Math.max(2 * R0, ...segs.map(q => Math.max(q.d0, q.d1))), noseLen, noseShape: shape, r, brk, fins: fins.filter(q => q.f.n > 0 && q.f.span > 0), rough };
 }
 

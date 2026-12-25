@@ -5,11 +5,11 @@
 ![Simulación de un cohete de dos etapas](web/portada.png)
 
 Diseño, simulación y optimización de cohetes sonda en el navegador. Núcleo propio en TypeScript, sin dependencias en ejecución.
-Versión 0.6, para diseño conceptual: no sustituye una revisión de seguridad ni ensayos.
+Versión 0.7, para diseño conceptual: no sustituye una revisión de seguridad ni ensayos.
 
 ```bash
 npm install
-npm test           # 29 pruebas (alrededor de 1 min)
+npm test           # 31 pruebas (alrededor de 1 min)
 npm run build      # deja la web en dist/ (sírvela con cualquier servidor estático)
 node validation/aero_wt.ts      # túnel de viento; -v para el detalle
 node validation/free_flight.ts  # 38 modelos de la NASA en vuelo libre
@@ -40,14 +40,27 @@ npm run deploy                  # publica dist/ en la rama gh-pages
 | `src/core/wind.ts`, `window.ts` | Viento por alturas (Open-Meteo, sondeo propio) y qué horas valen para lanzar |
 | `src/core/validate.ts` | Vuelos reales, lectura de altímetros y ajuste del Cd con un vuelo propio |
 | `src/core/ork.ts` | Lectura y escritura de `.ork` de OpenRocket, y curvas `.eng` y `.rse` |
+| `src/core/stability.ts` | Estabilidad en cada instante y en cada fase: CG, CP, margen y tramos que fallan |
 | `src/core/metrics.ts` | Catálogo de magnitudes: todas sirven de criterio o de restricción |
 | `src/core/optimize.ts` | Variables, restricciones, Monte Carlo y CMA-ES con reinicios; guía de qué variable o límite tocar cuando no hay solución |
 | `src/core/mission.ts` | De la misión al cohete, y elección entre una y dos etapas |
 | `src/core/advisor.ts` | Asistente: cada arreglo se vuelve a volar antes de proponerlo |
 | `web/src/app.js`, `ui.js` | Interfaz y gráficas; el optimizador se reparte entre varios Web Workers |
-| `web/src/plus.js` | Previsión, vuelos reales, comparación de dos diseños, OpenRocket e informe en PDF |
-| `web/src/map.js` | Mapa de caídas: teselas, brújula, bases de lanzamiento y clasificación de cada punto (habitado, vías, agua) |
+| `web/src/lab.js` | Configuraciones guardadas, barridos, comparador, vistas por momento del vuelo y ayuda guiada |
+| `web/src/plan.js` | Optimización por pasos encadenados |
+| `web/src/gl.js` | Cohete en 3D, entero o abierto (WebGL, sin bibliotecas) |
+| `web/src/plus.js` | Previsión, vuelos reales, OpenRocket e informe en PDF |
+| `web/src/map.js`, `mvt.js` | Mapa de caídas con teselas vectoriales de OpenFreeMap: dibujo, densidad y qué hay debajo de cada caída |
 | `web/src/draw.js`, `scene.js` | Dibujos acotados y arrastrables; animaciones del vuelo, el grano y el chorro |
+
+## Cómo se usa
+
+1. Elige una altura y deja que el programa proponga un cohete, o empieza en blanco: el botón Ayuda dice qué falta y lo pone si se lo pides.
+2. En Diseño, pulsa cada momento del vuelo para ver qué etapa vuela, cuánto propulsante queda y si es estable.
+3. Guarda configuraciones con «Comprobar y guardar» y compáralas en Simulación o en Comparar. Un barrido prueba muchas de golpe.
+4. En Optimización, un paso basta; con varios, cada uno sale del mejor cohete del anterior.
+
+Los diseños y configuraciones se guardan solo en tu navegador.
 
 ## Añadir una variable o una magnitud
 

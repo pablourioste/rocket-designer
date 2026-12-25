@@ -1,7 +1,9 @@
 /** Todo lo pesado corre aquí. La página abre varios de estos hilos y reparte cada generación del optimizador entre ellos. */
 import * as T from '../src/index.ts';
+// @ts-expect-error módulo en JavaScript
+import { tile } from './src/mvt.js';
 let motors: T.SolidProp[] = [], f: ((x: number[]) => T.Score) | null = null;
-const post = (m: unknown) => (self as unknown as { postMessage(m: unknown): void }).postMessage(m);
+const post = (m: unknown, t: Transferable[] = []) => (self as unknown as { postMessage(m: unknown, t: Transferable[]): void }).postMessage(m, t);
 const H: Record<string, (a: any) => unknown> = {
   motors: a => { motors = (a as T.MotorRow[]).map(T.toSolid); return a.length; },
   setup: (P: T.Problem) => { f = T.makeEval(P); return 1; },
@@ -19,6 +21,9 @@ const H: Record<string, (a: any) => unknown> = {
   flexfix: ({ d, m, A }) => T.suggestFlex(d, m, A),
   sens: ({ d, ids, ms }) => T.sensitivity(d, ids, ms),
   tvc: ({ d, m, A }) => { const s = T.study(d, m, A); return s; },
+  tile: a => tile(a),
+  fan: ({ d, disp, n, seed, from, to, fail, Z }) => { const V = new T.Vehicle(d), K = new T.Kernel(V), P = T.draws(n, disp, seed, d.launch.prof).slice(from, to), o: Float32Array[] = []; for (const p of P) { const a = new Float32Array(Z.length).fill(NaN); let j = 0, t0 = 0, z0 = 0; K.fly(fail ? { ...p, fail } : p, q => { while (j < Z.length && Z[j] <= q[0]) { const u = q[0] > t0 ? (Z[j] - t0) / (q[0] - t0) : 1; a[j++] = z0 + (q[1] - z0) * u; } t0 = q[0]; z0 = q[1]; }); while (j < Z.length) a[j++] = z0; o.push(a); } return o; },
+  runs: ({ ds }) => ds.map((d: T.Design) => { try { const V = new T.Vehicle(d, .1), K = new T.Kernel(V), tr: number[][] = Array.from({ length: 8 }, () => []); let top = -1; const f = d.prop.type === 'ninguno' ? new Float64Array(T.OUT.length) : Float64Array.from(K.fly(T.P0, q => { if (q[1] < top) return; top = q[1]; [0, 1, 4, 5, 6, 7, 8, 12].forEach((k, i) => tr[i].push(q[k])); })); return { f, tr, m: Object.fromEntries(T.METRICS.map(m => [m.id, m.get(V, f) * m.k])), bad: [...T.physical(V), ...T.limitsOf(V, f, T.CONS)].filter(g => g.g > 1e-6).map(g => g.label) }; } catch (e) { return { err: String((e as Error).message) }; } }),
   nozzle: ({ d, stage, crit }) => T.nozzleStudy(d, stage, crit),
 };
-self.onmessage = (e: MessageEvent) => { const { id, cmd, a } = e.data; try { post({ id, ok: H[cmd](a) }); } catch (x) { post({ id, err: String((x as Error)?.message ?? x) }); } };
+self.onmessage = async (e: MessageEvent) => { const { id, cmd, a } = e.data; try { const ok = await H[cmd](a) as { bmp?: Transferable }; post({ id, ok }, ok?.bmp ? [ok.bmp] : []); } catch (x) { post({ id, err: String((x as Error)?.message ?? x) }); } };
