@@ -1,0 +1,2 @@
+{ "name": "Rocket Designer", "short_name": "Rocket Designer", "description": "Design, simulate and optimize sounding rockets", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#071420", "theme_color": "#0f2433", "categories": ["engineering", "education"],
+  "icons": [{ "src": "icono-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }] }
